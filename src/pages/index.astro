@@ -2,15 +2,6 @@
 // src/pages/index.astro — design A "Archive": even grid, poster stills, video on hover/in view
 import Analytics from '@vercel/analytics/astro';
 
-const experience = [
-  { year: "2013–now", title: "Independent Spatial Audio Consultant", org: "12 Hz Sound Laboratories, Bengaluru" },
-  { year: "2025", title: "Sound Technician", org: "Royal Caribbean International · Icon of the Seas, Quantum of the Seas" },
-  { year: "2024–2025", title: "Sound Technician", org: "Royal Caribbean International · Explorer of the Seas" },
-  { year: "2023–2024", title: "Head Sound & Light Technician", org: "Royal Caribbean International · Serenade of the Seas" },
-  { year: "2011–2017", title: "Recording Engineer", org: "Basement Tapes Studios, Bengaluru" },
-  { year: "2009–2014", title: "Sound Designer", org: "Freelance" }
-];
-
 const awards = [
   { title: "Best Sound Design", event: "Golden Crane Award, Asian American Podcasters Association", year: "2021" },
   { title: "Coproduction Grant", event: "Internationaler Koproduktionsfonds (DE)", year: "2020" },
@@ -382,7 +373,6 @@ const projects = [
       .awards .y { white-space: nowrap; font-family: var(--mono); font-size: 12px; color: var(--muted); }
       .awards .t { font-weight: 600; letter-spacing: -0.01em; }
       .awards .e { color: var(--muted); }
-      .touring { max-width: 760px; margin-top: 16px; font-size: 14px; line-height: 1.55; color: var(--muted); }
 
       footer {
         display: flex;
@@ -474,7 +464,6 @@ const projects = [
       <a href="/">Nikhil Nagaraj</a>
       <nav>
         <a href="#works" class="active">Works</a>
-        <a href="#experience">Experience</a>
         <a href="#awards">Awards</a>
         <a href="/contact">Contact</a>
       </nav>
@@ -520,20 +509,6 @@ const projects = [
         </a>
       ))}
     </main>
-
-    <div class="awards-head mono" id="experience">
-      <span>Experience</span>
-    </div>
-    <div class="awards">
-      {experience.map((x) => (
-        <>
-          <span class="y">{x.year}</span>
-          <span class="t">{x.title}</span>
-          <span class="e">{x.org}</span>
-        </>
-      ))}
-    </div>
-    <p class="touring">Sound design and operation for touring Indian theatre and dance companies at Zürcher Theater Spektakel (CH), India Week (DE), Made in Hessen (DE), Serendipity Arts Festival (IN), Theatre on the Square (ZA), Secondo Festival (CH), India by the Bay (HK), Festival Quartiers Danses (CA) and the Nepal International Theatre Festival.</p>
 
     <div class="awards-head mono" id="awards">
       <span>Awards &amp; grants</span>
