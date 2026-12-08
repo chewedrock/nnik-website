@@ -119,6 +119,10 @@ const portrait = "/media/about/nikhil-nagaraj.webp?v=1";
         </aside>
       </div>
 
+      <figure class="wide">
+        <img src="/media/about/at-the-console.webp?v=1" alt="Nikhil Nagaraj mixing a show at a DiGiCo console" width="1400" height="788" loading="lazy" decoding="async" />
+      </figure>
+
       <section class="block">
         <table class="list">
           <thead><tr><th>Experience</th><th class="hide-sm">where</th><th class="y">years</th></tr></thead>
@@ -289,6 +293,9 @@ const portrait = "/media/about/nikhil-nagaraj.webp?v=1";
   .copy .br { color: var(--accent); font-weight: 700; margin: 0 .35em; }
   .copy:hover { color: var(--accent); }
 
+  .wide { position: relative; margin-top: 72px; aspect-ratio: 16 / 9; max-height: 640px; width: 100%; overflow: hidden; background: var(--surface); }
+  .wide img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1) contrast(1.05); }
+  .wide::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(to bottom, rgba(0,0,0,.28) 0 1px, transparent 1px 3px); }
   .block { margin-top: 64px; }
   .block.two { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 80px); align-items: start; }
   .list { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.5; }
