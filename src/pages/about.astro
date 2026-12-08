@@ -113,7 +113,7 @@ const portrait = "/media/about/nikhil-nagaraj.webp?v=2";
 
       <section class="lists">
         <table class="list">
-          <caption>{experience.length > PREVIEW ? <button type="button" class="toggle" aria-expanded="false">Experience <span class="plus" aria-hidden="true">+</span></button> : "Experience"}</caption>
+          <caption>{experience.length > PREVIEW ? <button type="button" class="toggle" aria-expanded="false">Experience <span class="plus" aria-hidden="true">+</span><span class="more-n">{experience.length - PREVIEW} more</span></button> : "Experience"}</caption>
           <colgroup><col class="c1" /><col class="c2" /><col class="c3" /></colgroup>
           <tbody>
             {experience.map((e, i) => (
@@ -127,7 +127,7 @@ const portrait = "/media/about/nikhil-nagaraj.webp?v=2";
         </table>
 
         <table class="list" id="awards">
-          <caption>{sortedAwards.length > PREVIEW ? <button type="button" class="toggle" aria-expanded="false">Awards &amp; grants <span class="plus" aria-hidden="true">+</span></button> : "Awards &amp; grants"}</caption>
+          <caption>{sortedAwards.length > PREVIEW ? <button type="button" class="toggle" aria-expanded="false">Awards &amp; grants <span class="plus" aria-hidden="true">+</span><span class="more-n">{sortedAwards.length - PREVIEW} more</span></button> : "Awards &amp; grants"}</caption>
           <colgroup><col class="c1" /><col class="c2" /><col class="c3" /></colgroup>
           <tbody>
             {sortedAwards.map((a, i) => (
@@ -137,7 +137,7 @@ const portrait = "/media/about/nikhil-nagaraj.webp?v=2";
         </table>
 
         <table class="list">
-          <caption>{festivals.length > PREVIEW ? <button type="button" class="toggle" aria-expanded="false">Selected festivals <span class="plus" aria-hidden="true">+</span></button> : "Selected festivals"}</caption>
+          <caption>{festivals.length > PREVIEW ? <button type="button" class="toggle" aria-expanded="false">Selected festivals <span class="plus" aria-hidden="true">+</span><span class="more-n">{festivals.length - PREVIEW} more</span></button> : "Selected festivals"}</caption>
           <colgroup><col class="c1" /><col class="c2" /><col class="c3" /></colgroup>
           <tbody>
             {festivals.map(([f, c], i) => (
@@ -147,7 +147,7 @@ const portrait = "/media/about/nikhil-nagaraj.webp?v=2";
         </table>
 
         <table class="list">
-          <caption>{certifications.length > PREVIEW ? <button type="button" class="toggle" aria-expanded="false">Certifications <span class="plus" aria-hidden="true">+</span></button> : "Certifications"}</caption>
+          <caption>{certifications.length > PREVIEW ? <button type="button" class="toggle" aria-expanded="false">Certifications <span class="plus" aria-hidden="true">+</span><span class="more-n">{certifications.length - PREVIEW} more</span></button> : "Certifications"}</caption>
           <colgroup><col class="c1" /><col class="c2" /><col class="c3" /></colgroup>
           <tbody>
             {certifications.map((c, i) => (
@@ -171,6 +171,7 @@ const portrait = "/media/about/nikhil-nagaraj.webp?v=2";
         const open = b.closest('.list').classList.toggle('open');
         b.setAttribute('aria-expanded', open);
         b.querySelector('.plus').textContent = open ? '\u2212' : '+';
+        b.querySelector('.more-n').hidden = open;
       }));
     </script>
 
@@ -256,7 +257,7 @@ const portrait = "/media/about/nikhil-nagaraj.webp?v=2";
   .list .c1 { width: 40%; }
   .list .c2 { width: auto; }
   .list .c3 { width: 88px; }
-  .list caption { text-align: left; font-family: var(--mono); font-size: 12px; font-weight: 400; letter-spacing: 0.06em; color: var(--accent); padding-bottom: 14px; }
+  .list caption { text-align: left; font-family: var(--sans, inherit); font-size: 19px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; color: var(--text); padding-bottom: 18px; }
   .list td { padding: 7px 24px 7px 0; vertical-align: baseline; }
   .list tr:first-child td { padding-top: 0; }
   .list .t { font-weight: 600; letter-spacing: -0.01em; color: var(--text); }
@@ -266,9 +267,11 @@ const portrait = "/media/about/nikhil-nagaraj.webp?v=2";
   .list tr.more { display: none; }
   .list.open tr.more { display: table-row; animation: rowin .35s ease both; }
   @keyframes rowin { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
-  .list .toggle { all: unset; cursor: pointer; display: inline-flex; align-items: baseline; gap: 10px; color: inherit; font: inherit; letter-spacing: inherit; }
-  .list .toggle .plus { display: inline-block; width: 1ch; color: var(--text); transition: color .2s ease; }
-  .list .toggle:hover .plus, .list .toggle:focus-visible .plus { color: var(--accent); }
+  .list .toggle { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 12px; color: inherit; font: inherit; letter-spacing: inherit; }
+  .list .toggle .plus { display: inline-grid; place-items: center; width: 24px; height: 24px; border: 1px solid var(--accent); border-radius: 50%; color: var(--accent); font-family: var(--mono); font-size: 16px; font-weight: 400; line-height: 1; letter-spacing: 0; transition: background .2s ease, color .2s ease; }
+  .list .toggle .more-n { font-family: var(--mono); font-size: 12px; font-weight: 400; letter-spacing: 0.06em; color: var(--muted); }
+  .list .toggle:hover .plus, .list .toggle:focus-visible .plus { background: var(--accent); color: #0c0c0c; }
+  .list .toggle:hover .more-n { color: var(--text); }
   .list .toggle:focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; }
   .list td.y { font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; color: var(--muted); text-align: right; padding-right: 0; white-space: nowrap; }
 
