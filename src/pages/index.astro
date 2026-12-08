@@ -44,10 +44,14 @@ const projects = [
     video: "/media/videos/scrolls-and-leaves.mp4",
     poster: "/media/posters/scrolls-and-leaves.jpg",
     fallbackVideo: "https://12hz.in/wp-content/uploads/2020/10/SL1untitled.m4v",
-    credits: "sound design & audio engineering by nikhil nagaraj for ncbs",
-    support: "national centre for biological sciences",
-    description: "scrolls & leaves is a world-class spatial sound design experience and podcast project telling untold histories of science, trade, and culture across the indian ocean world. utilizing complex binaural audio spatialization and field recordings, it brings historical soundscapes vividly back to life for global listeners.",
-    performances: ["global podcast release 2020-2022", "featured across international audio & science archives"],
+    credits: "written and hosted by: mary-rose abraham and gayathri vaidyanathan · sound design and 3d audio spatialisation: nikhil nagaraj, 12 hz sound laboratories",
+    support: "produced in collaboration with the archives at ncbs, with support from indiabioscience, dbt/wellcome trust india alliance and ncbs",
+    description: "scrolls & leaves is an immersive audio podcast featuring stories from the margins of history. there are amazing histories from the margins, from latin america, asia, africa and oceania that we rarely hear about. by scouring these historical records, we hope to find alternate ways of knowing and contextualizing our present, and to learn about lesser-known tales of triumphs, scandals, contests, excursions and exploits.\n\nthe first season is called trade winds. it explores themes centred in south asia, from the time of muziris more than 2000 years ago to european colonialism in the 20th century. season 1 begins with two documentary-style episodes on pandemics and borders, and on traditional medicine. the season is set on the indian subcontinent, and merges non-fiction storytelling with fictional soundscapes (designed by nikhil nagaraj) to immerse the listener in the past. main episodes will be released monthly, and interview-style episodes will be released biweekly. episodes 3-6 of season 1 will return in 2021.",
+    performances: ["season 1: trade winds, 2020–2021", "scrollsandleaves.com"],
+    gallery: [
+      { src: "/media/gallery/scrolls-and-leaves/cholera.jpg", w: 1100, h: 888, wide: true },
+      { src: "/media/gallery/scrolls-and-leaves/hortus.jpg", w: 760, h: 609, wide: true },
+    ],
   },
   {
     id: "shizukesa",
@@ -639,7 +643,7 @@ const sortedAwards = [...awards].sort(byYear);
           <div id="modalDesc" class="modal-text"></div>
         </div>
         <div id="modalPhotosSection" class="modal-section" hidden>
-          <div class="mono">Photos</div>
+          <div class="mono">Images</div>
           <div id="modalPhotos" class="modal-photos"></div>
         </div>
         <div class="modal-section">
