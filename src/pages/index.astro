@@ -420,7 +420,7 @@ const sortedAwards = [...awards].sort(byYear);
         margin: 44px 0 0;
         padding-top: 14px;
       }
-      .awards { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.5; }
+      .awards { margin-top: 58px; width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.5; }
       .awards th {
         text-align: left;
         font-family: var(--mono);
@@ -532,7 +532,8 @@ const sortedAwards = [...awards].sort(byYear);
         .topbar nav { gap: 18px; }
         .intro { flex-direction: column; align-items: flex-start; }
         .grid { grid-template-columns: 1fr; gap: 36px; }
-        .awards thead { display: none; }
+        .awards thead, .awards thead tr { display: block; }
+        .awards thead th:not(:first-child) { display: none; }
         .awards tr { display: grid; grid-template-columns: 1fr auto; column-gap: 12px; padding: 6px 0; }
         .awards td, .awards .t, .awards .y { padding: 0; width: auto; }
         .awards .t { grid-column: 1; grid-row: 1; }
@@ -607,11 +608,8 @@ const sortedAwards = [...awards].sort(byYear);
       ))}
     </main>
 
-    <div class="awards-head mono" id="awards">
-      <span>Awards &amp; grants</span>
-    </div>
-    <table class="awards">
-      <thead><tr><th><span class="sr-only">award</span></th><th>from</th><th class="y">year</th></tr></thead>
+    <table class="awards" id="awards">
+      <thead><tr><th>Awards &amp; grants</th><th>from</th><th class="y">year</th></tr></thead>
       <tbody>
         {sortedAwards.map((a) => (
           <tr>
