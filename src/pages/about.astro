@@ -220,13 +220,13 @@ const portrait = "/media/about/nikhil-nagaraj.webp?v=2";
   .bio p:first-of-type + p { margin-top: 1.4em; }
   .bio p:first-of-type { margin-top: -0.3em; font-size: clamp(17px, 1.4vw, 20px); font-weight: 500; line-height: 1.45; letter-spacing: -0.01em; color: var(--text); }
 
-  .side { position: sticky; top: 28px; }
+  .side { position: sticky; top: 28px; justify-self: end; width: 100%; max-width: 280px; }
   .frame { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--surface); }
   .frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
   .frame img { filter: grayscale(1) contrast(1.1) brightness(0.9); }
   .frame::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(to bottom, rgba(0,0,0,.35) 0 1px, transparent 1px 3px); }
 
-  .pair { margin-top: 96px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .pair { margin-top: 72px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   .shot { margin: 0; }
   .shot > img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; display: block; background: var(--surface); filter: grayscale(1) contrast(1.05); }
   .shot { position: relative; }
@@ -253,7 +253,8 @@ const portrait = "/media/about/nikhil-nagaraj.webp?v=2";
   @media (max-width: 860px) {
     .about-grid { grid-template-columns: 1fr; gap: 40px; }
     .side { position: static; order: -1; }
-    .frame { max-width: 420px; }
+    .frame { max-width: 220px; }
+    .side { justify-self: start; }
   }
   @media (max-width: 640px) {
     .topbar nav { gap: 18px; }
