@@ -14,16 +14,25 @@ const bio = [
   "In 2014 he won the Mahindra Excellence in Theatre Award for his sound design for the production C Sharp C Blunt. In 2018 he was Goethe-Institut artist in residence at WISP Kollektiv in Leipzig, and his work has since been supported by the Prince Claus Fund (Artistic Responses to Environmental Change) and the Goethe-Institut's Internationaler Koproduktionsfonds.",
 ];
 
-// from Nik's LinkedIn; latest first
+// from Nik's 2025 CV (+ LinkedIn); order doesn't matter, lists sort newest first
 const experience = [
   { role: "Spatial audio & sound design", place: "12 Hz Sound Laboratories, Bangalore", note: "multi-channel sound systems, binaural productions, sound design and operation for touring theatre and dance", year: "2013–now" },
   { role: "Sound technician, head sound & light technician", place: "Royal Caribbean International", note: "Icon, Quantum, Explorer and Serenade of the Seas", year: "2023–2025" },
-  { role: "Recording engineer", place: "Basement Tapes Studios, Bangalore", note: "", year: "2011–2017" },
+  { role: "Touring mix engineer & recording mix engineer", place: "Clown With a Frown", note: "", year: "2014–2019" },
+  { role: "Recording engineer", place: "Basement Tapes Recording Studios, Bangalore", note: "", year: "2012–2017" },
   { role: "Sound designer", place: "Freelance", note: "", year: "2009–2014" },
 ];
 
-// lists show the first PREVIEW rows; a + reveals the rest (it only appears when a list is longer)
-const PREVIEW = 3;
+// selected works from the CV: [title, role · with, year]
+const works = [
+  ["Strange Undertones", "Project director · Arts House, Melbourne", "2023"],
+  ["Scrolls and Leaves", "Sound designer · National Centre for Biological Sciences", "2020–2022"],
+  ["If We Vanish", "Project director · Prince Claus Fonds & Goethe-Institut", "2019–2022"],
+  ["Eidgah ke Jinnat", "Sound designer · Bhasha Centre for Performing Arts", "2019"],
+  ["No Rest in the Kingdom", "Sound designer · Sandbox Collective", "2017–2019"],
+  ["I Am Not Here", "Sound designer · Deepika Arwind, Goethe-Institut", "2018"],
+  ["C sharp C blunt", "Sound designer · Flinn Works, Berlin", "2013–2018"],
+];
 
 // [festival, country code, optional year]: with a year it sorts newest first
 const festivals = [
@@ -38,12 +47,18 @@ const festivals = [
   ["Nepal International Theatre Festival", "NP"],
 ];
 
-const certifications = [
+// teaching (no years in the CV) + trainings & qualifications
+const workshops = [
+  { title: "Guest faculty, theatrical sound design", from: "National School of Drama, New Delhi", teaching: true },
+  { title: "Guest lecture, theatrical sound design", from: "The Drama School Mumbai", teaching: true },
+  { title: "Guest lecture, immersive sound design webinar", from: "New York University Abu Dhabi", teaching: true },
   { title: "Dante Domain Manager Administrator, Dante Level 3", from: "Audinate", year: "2025" },
   { title: "Wireless Workbench 7, Axient Digital", from: "Shure", year: "2023–2024" },
   { title: "Installed Audio, Cabling and Audio Essentials", from: "HARMAN", year: "2024" },
-  { title: "d&b Systems Reality", from: "ANSATA", year: "2024" },
+  { title: "d&b System Reality training", from: "d&b audiotechnik, ANSATA", year: "2024" },
   { title: "Portable System Deployment", from: "Meyer Sound", year: "2018" },
+  { title: "QLab programming & basics", from: "Figure 53" },
+  { title: "Sound engineering", from: "Resonance Academy, Bangalore" },
 ];
 
 // every list is shown newest first, whatever order entries are added in:
@@ -57,8 +72,23 @@ const byYear = (a, b) => {
 const newestFirst = (list) => list.map((x, i) => ({ x, i })).sort((p, q) => byYear(p.x, q.x) || p.i - q.i).map((p) => p.x);
 const sortedAwards = newestFirst(awards);
 const sortedExperience = newestFirst(experience);
-const sortedCertifications = newestFirst(certifications);
+// teaching first, then trainings newest first (undated trainings last)
+const sortedWorkshops = [...workshops.filter((w) => w.teaching), ...newestFirst(workshops.filter((w) => !w.teaching))];
+const sortedWorks = newestFirst(works.map(([t, e, year]) => ({ t, e, year })));
 const sortedFestivals = newestFirst(festivals.map(([name, country, year]) => ({ name, country, year })));
+
+// press: { title, outlet, year, href? } — the section appears once it has an entry
+const press = [];
+const sortedPress = newestFirst(press);
+
+// the big +/− sections on the about page, in this order; empty ones are left out
+const sections = [
+  { id: "experience", title: "Experience", rows: sortedExperience.map((e) => ({ t: e.role, e: e.place, y: e.year })) },
+  { id: "awards", title: "Awards & grants", rows: sortedAwards.map((a) => ({ t: a.title, e: a.event, y: a.year })) },
+  { id: "exhibitions", title: "Exhibitions, theatre & festivals", rows: [...sortedWorks.map((w) => { const [role, withWho] = w.e.split(" · "); return { t: `${role}, ${w.t}`, e: withWho, y: w.year }; }), ...sortedFestivals.map((f) => ({ t: f.name, cc: f.country, y: f.year ?? "" }))] },
+  { id: "workshops", title: "Workshops & seminars", rows: sortedWorkshops.map((c) => ({ t: c.title, e: c.from, y: c.year ?? "" })) },
+  { id: "press", title: "Press", rows: sortedPress.map((p) => ({ t: p.title, e: p.outlet, y: p.year, href: p.href })) },
+].filter((sec) => sec.rows.length);
 
 // photo mosaic under the bio: add a photo by adding a line here.
 // shape: "tall" (3:4, one column), "wide" (16:9, full row) or "square"; focus = optional object-position
@@ -123,49 +153,26 @@ const portrait = "/media/about/nikhil-nagaraj.webp?v=2";
       </div>
 
       <section class="lists">
-        <table class="list">
-          <caption>{sortedExperience.length > PREVIEW ? <button type="button" class="toggle" aria-expanded="false">Experience <span class="br" aria-hidden="true">[</span><span class="plus" aria-hidden="true">+</span><span class="br" aria-hidden="true">]</span><span class="more-n">{sortedExperience.length - PREVIEW} more</span></button> : "Experience"}</caption>
-          <colgroup><col class="c1" /><col class="c2" /><col class="c3" /></colgroup>
-          <tbody>
-            {sortedExperience.map((e, i) => (
-              <tr class={i >= PREVIEW ? "more" : undefined}>
-                <td class="t">{e.role}{e.note && <span class="note">{e.note}</span>}</td>
-                <td class="e">{e.place}</td>
-                <td class="y">{e.year}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-
-        <table class="list" id="awards">
-          <caption>{sortedAwards.length > PREVIEW ? <button type="button" class="toggle" aria-expanded="false">Awards &amp; grants <span class="br" aria-hidden="true">[</span><span class="plus" aria-hidden="true">+</span><span class="br" aria-hidden="true">]</span><span class="more-n">{sortedAwards.length - PREVIEW} more</span></button> : "Awards &amp; grants"}</caption>
-          <colgroup><col class="c1" /><col class="c2" /><col class="c3" /></colgroup>
-          <tbody>
-            {sortedAwards.map((a, i) => (
-              <tr class={i >= PREVIEW ? "more" : undefined}><td class="t">{a.title}</td><td class="e">{a.event}</td><td class="y">{a.year}</td></tr>
-            ))}
-          </tbody>
-        </table>
-
-        <table class="list">
-          <caption>{sortedFestivals.length > PREVIEW ? <button type="button" class="toggle" aria-expanded="false">Selected festivals <span class="br" aria-hidden="true">[</span><span class="plus" aria-hidden="true">+</span><span class="br" aria-hidden="true">]</span><span class="more-n">{sortedFestivals.length - PREVIEW} more</span></button> : "Selected festivals"}</caption>
-          <colgroup><col class="c1" /><col class="c2" /><col class="c3" /></colgroup>
-          <tbody>
-            {sortedFestivals.map((f, i) => (
-              <tr class={i >= PREVIEW ? "more" : undefined}><td class="t">{f.name}</td><td class="e"></td><td class="y cc">{f.country}</td></tr>
-            ))}
-          </tbody>
-        </table>
-
-        <table class="list">
-          <caption>{sortedCertifications.length > PREVIEW ? <button type="button" class="toggle" aria-expanded="false">Certifications <span class="br" aria-hidden="true">[</span><span class="plus" aria-hidden="true">+</span><span class="br" aria-hidden="true">]</span><span class="more-n">{sortedCertifications.length - PREVIEW} more</span></button> : "Certifications"}</caption>
-          <colgroup><col class="c1" /><col class="c2" /><col class="c3" /></colgroup>
-          <tbody>
-            {sortedCertifications.map((c, i) => (
-              <tr class={i >= PREVIEW ? "more" : undefined}><td class="t">{c.title}</td><td class="e">{c.from}</td><td class="y">{c.year}</td></tr>
-            ))}
-          </tbody>
-        </table>
+        {sections.map((sec) => (
+          <div class="acc" id={sec.id}>
+            <h2 class="acc-h">
+              <button type="button" class="acc-head" aria-expanded="false" aria-controls={`${sec.id}-list`}>
+                <span class="acc-sign" aria-hidden="true">+</span>
+                <span class="acc-title">{sec.title}</span>
+              </button>
+            </h2>
+            <div class="acc-body" id={`${sec.id}-list`} hidden>
+              <ul class="list">
+                {sec.rows.map((r) => (
+                  <li>
+                    <span class="y">{r.y}</span>
+                    <span class="w">{r.href ? <a href={r.href} target="_blank" rel="noopener">{r.t}</a> : r.t}{r.e && <span class="e"><span class="sep" aria-hidden="true">/</span>{r.e}</span>}{r.cc && <span class="e cc"> ({r.cc})</span>}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        ))}
       </section>
 
     </main>
@@ -177,13 +184,19 @@ const portrait = "/media/about/nikhil-nagaraj.webp?v=2";
 
 
     <script is:inline>
-      // + / − toggles: show the rest of a list
-      document.querySelectorAll('.list .toggle').forEach((b) => b.addEventListener('click', () => {
-        const open = b.closest('.list').classList.toggle('open');
+      // big + / − sections (after felixdeufel.net/about); a link like /about#awards opens that one
+      const setOpen = (acc, open) => {
+        const b = acc.querySelector('.acc-head');
+        acc.classList.toggle('open', open);
         b.setAttribute('aria-expanded', open);
-        b.querySelector('.plus').textContent = open ? '\u2212' : '+';
-        b.querySelector('.more-n').hidden = open;
-      }));
+        acc.querySelector('.acc-body').hidden = !open;
+        b.querySelector('.acc-sign').textContent = open ? '\u2212' : '+';
+      };
+      document.querySelectorAll('.acc').forEach((acc) => {
+        acc.querySelector('.acc-head').addEventListener('click', () => setOpen(acc, !acc.classList.contains('open')));
+      });
+      const fromHash = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (fromHash && fromHash.classList.contains('acc')) setOpen(fromHash, true);
     </script>
 
     <Analytics />
@@ -262,31 +275,24 @@ const portrait = "/media/about/nikhil-nagaraj.webp?v=2";
   @media (min-width: 1100px) { .mosaic:has(> .shot:nth-child(3)) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (max-width: 640px) { .mosaic { grid-template-columns: 1fr; gap: 12px; margin-top: 56px; } }
   /* four lists on one shared grid: name · where · year line up down the page */
-  .lists { margin-top: 56px; display: flex; flex-direction: column; gap: 64px; }
-  .list { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 15px; line-height: 1.45; }
-  .list { max-width: 980px; }
-  .list .c1 { width: 40%; }
-  .list .c2 { width: auto; }
-  .list .c3 { width: 88px; }
-  .list caption { text-align: left; font-family: var(--mono); font-size: 12px; font-weight: 400; letter-spacing: 0.06em; color: var(--accent); padding-bottom: 14px; }
-  .list td { padding: 7px 24px 7px 0; vertical-align: baseline; }
-  .list tr:first-child td { padding-top: 0; }
-  .list .t { font-weight: 600; letter-spacing: -0.01em; color: var(--text); }
-  .list .note { display: block; font-weight: 400; font-size: 13px; line-height: 1.45; color: var(--muted); letter-spacing: 0; margin-top: 2px; }
+  .lists { margin-top: 72px; display: flex; flex-direction: column; gap: 0; }
+  .acc-h { margin: 0; font-size: inherit; font-weight: inherit; }
+  .acc-head { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: baseline; gap: 0.32em; width: 100%; padding: 6px 0; font-family: var(--sans); font-size: clamp(24px, 3vw, 36px); font-weight: 800; letter-spacing: -0.035em; line-height: 1.08; color: var(--text); }
+  .acc-sign { display: inline-block; width: 0.62em; text-align: center; color: var(--accent); transition: transform .3s ease; }
+  .acc-head:hover .acc-title, .acc-head:focus-visible .acc-title { color: var(--accent); }
+  .acc-head:hover .acc-sign { transform: rotate(90deg); }
+  .acc.open .acc-head:hover .acc-sign { transform: none; }
+  .acc-head:focus-visible { outline: 1px solid var(--accent); outline-offset: 6px; }
+  .list { list-style: none; margin: 0; padding: 0; max-width: 980px; font-size: 15px; line-height: 1.5; }
+  .list li { display: grid; grid-template-columns: 92px 1fr; column-gap: 16px; padding: 3px 0; }
+  .list .y { font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; color: var(--muted); padding-top: 2px; white-space: nowrap; }
+  .list .w { color: var(--text); }
   .list .e { color: var(--muted); }
-  .list td.cc { text-transform: uppercase; }
-  .list tr.more { display: none; }
-  .list.open tr.more { display: table-row; animation: rowin .35s ease both; }
-  @keyframes rowin { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
-  .list .toggle { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 0; color: inherit; font: inherit; letter-spacing: inherit; }
-  .list .toggle .br { margin-left: 10px; font-family: var(--sans); font-size: 18px; font-weight: 800; line-height: 1; color: var(--accent); }
-  .list .toggle .br + .plus { margin: 0 0.3em; }
-  .list .toggle .plus + .br { margin-left: 0; }
-  .list .toggle .plus { display: inline-block; width: 1ch; text-align: center; font-family: var(--sans); font-size: 18px; font-weight: 700; line-height: 1; color: var(--text); transition: color .2s ease, transform .25s ease; }
-  .list .toggle .more-n { margin-left: 10px; color: var(--muted); }
-  .list .toggle:hover .plus, .list .toggle:focus-visible .plus { color: var(--accent); }
-  .list .toggle:focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; }
-  .list td.y { font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; color: var(--muted); text-align: right; padding-right: 0; white-space: nowrap; }
+  .list .cc { text-transform: uppercase; }
+  .list .sep { color: var(--accent); font-family: var(--mono); font-size: 12px; padding: 0 0.5em; }
+  .list a { color: inherit; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+  .acc-body { padding: 14px 0 36px calc(clamp(24px, 3vw, 36px) * 0.94); animation: accin .35s ease both; }
+  @keyframes accin { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 
   footer { display: flex; justify-content: space-between; gap: 12px; margin-top: 96px; padding-top: 14px; }
 
@@ -298,17 +304,7 @@ const portrait = "/media/about/nikhil-nagaraj.webp?v=2";
   }
   @media (max-width: 640px) {
     .topbar nav { gap: 18px; }
-    .list, .list tbody { display: block; }
-    .list colgroup { display: none; }
-    .list caption { display: block; }
-    .list tr { display: grid; grid-template-columns: 1fr auto; column-gap: 16px; padding: 7px 0; }
-    .list.open tr.more { display: grid; }
-    .list tr:first-child { padding-top: 0; }
-    .list td, .list tr:first-child td { padding: 0; }
-    .list .t { grid-column: 1; grid-row: 1; }
-    .list td.y { grid-column: 2; grid-row: 1; }
-    .list .e { grid-column: 1 / -1; font-size: 13px; }
-    .lists { gap: 48px; }
+    .acc-body { padding-bottom: 32px; }
     footer { flex-direction: column; }
   }
 </style>
