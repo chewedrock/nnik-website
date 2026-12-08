@@ -18,9 +18,9 @@ const projects = [
     subtitle: "Immersive audio-visual & contemporary dance",
     year: "2019–2022",
     category: "project director",
-    video: "/media/videos/if-we-vanish.mp4",
-    poster: null,
-    fallbackVideo: "https://12hz.in/wp-content/uploads/2020/01/EKJ-thumbnail3.mp4",
+    video: null,
+    poster: "/media/posters/if-we-vanish.jpg",
+    fallbackVideo: null,
     credits: "nikhil nagaraj, felix deufel, ronita mookerji, tobias feldmeier, aruna ganesh ram, spriha nakhare, niranjan gokhale",
     support: "supported by international coproduction fund goethe-institut & goethe-institut bangalore",
     description: "if we vanish is an immersive audio-visual and contemporary dance performance presenting an artistic study about some of the most quiet and secluded places in the world. the project was initiated by nikhil nagaraj and felix deufel due to a series of audio field recordings of these isolated spots. the two sound artists, a visual artist along with a solo performer explore the aesthetic representation of these endangered soundscapes and further scout its potential of mutations, which can be caused by the impact and presence of mankind. in the performance this second layer of transforming the space and its characterisation is deriving by tracking the body and gestures of the dancer. it can be seen as the interactive variable, which interpolates in a purely natural dataset and which of course will appear in several states of awareness.\n\nwe are living in a visually dominated society, where sound, hearing and its impact is underestimated. sonic led performances perhaps reduce the audience to hearing only and thereby intensifies this sense in a situation. pure listening can cause crucial and intense experiences. those pure listening experiences are also used in medical context for therapy, like for alzheimer’s or burn out or overload of stress. we want to give the chance to experience the positive influence of naturally quiet places on health and well-being through its natural and spatial perception through our composition and performances and want to create awareness of the importance of auditory perception and the influence of its disturbance on health of humans and the environment.",
@@ -312,6 +312,14 @@ const sortedAwards = [...awards].sort(byYear);
 
       .card.is-active .thumb img { filter: none; transform: scale(1.04); }
       .card.is-playing .thumb video { opacity: 1; transform: scale(1.04); }
+
+      /* every thumbnail (still or clip) is redrawn through a glitch layer on hover */
+      .thumb canvas.thumb-glitch {
+        position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+        opacity: 0; transform: scale(1.04); transition: opacity 0.25s ease;
+        image-rendering: pixelated;
+      }
+      .card.is-glitch .thumb canvas.thumb-glitch { opacity: 1; }
 
       /* light that follows the cursor */
       .thumb::after {
@@ -629,6 +637,67 @@ const sortedAwards = [...awards].sort(byYear);
           const thumb = card.querySelector('.thumb');
           let raf = 0;
 
+          // ---------- glitch layer: applies to any poster image or clip by default ----------
+          const still = thumb.querySelector('img');
+          let gc = null, gx = null, gRaf = 0, gLast = 0, gBurst = 0, gDead = false, gImg = null;
+          function glitchSource() {
+            if (video.src && !video.paused && video.readyState >= 2 && video.videoWidth) return [video, video.videoWidth, video.videoHeight];
+            if (still && still.complete && still.naturalWidth) return [still, still.naturalWidth, still.naturalHeight];
+            return null;
+          }
+          function glitchFrame(t) {
+            gRaf = requestAnimationFrame(glitchFrame);
+            if (t - gLast < 1000 / 18) return;
+            gLast = t;
+            const src = glitchSource();
+            if (!src) return;
+            const [el, sw, sh] = src, W = gc.width, H = gc.height;
+            const sc = Math.max(W / sw, H / sh), dw = sw * sc, dh = sh * sc;
+            gx.drawImage(el, (W - dw) / 2, (H - dh) / 2, dw, dh);
+            let d;
+            try { d = gx.getImageData(0, 0, W, H).data; } catch (e) { gDead = true; glitchStop(); return; }
+            if (gBurst === 0 && Math.random() < 0.07) gBurst = 2 + ((Math.random() * 5) | 0);
+            const g = gBurst > 0;
+            const split = g ? 3 + ((Math.random() * 8) | 0) : 1;
+            const o = gImg.data;
+            let shift = 0, band = 0;
+            for (let y = 0; y < H; y++) {
+              if (g && band-- <= 0) { band = (Math.random() * 12) | 0; shift = Math.random() < 0.4 ? ((Math.random() - 0.5) * 70) | 0 : 0; }
+              const row = y * W, dim = y % 3 === 0 ? 0.78 : 1;
+              for (let x = 0; x < W; x++) {
+                const xs = Math.min(W - 1, Math.max(0, x + shift));
+                const xr = Math.min(W - 1, xs + split), xb = Math.max(0, xs - split);
+                const k = (row + x) * 4, n = (Math.random() - 0.5) * 22;
+                o[k] = d[(row + xr) * 4] * dim + n;
+                o[k + 1] = d[(row + xs) * 4 + 1] * dim + n;
+                o[k + 2] = d[(row + xb) * 4 + 2] * dim + n;
+                o[k + 3] = 255;
+              }
+            }
+            if (gBurst > 0) gBurst--;
+            gx.putImageData(gImg, 0, 0);
+            card.classList.add('is-glitch');
+          }
+          function glitchStart() {
+            if (reduceMotion || gDead) return;
+            if (!gc) {
+              gc = document.createElement('canvas');
+              gc.className = 'thumb-glitch';
+              gc.width = 400; gc.height = 250;
+              gc.setAttribute('aria-hidden', 'true');
+              thumb.insertBefore(gc, bar);
+              gx = gc.getContext('2d', { willReadFrequently: true });
+              gImg = gx.createImageData(gc.width, gc.height);
+            }
+            gBurst = 6;
+            cancelAnimationFrame(gRaf);
+            gRaf = requestAnimationFrame(glitchFrame);
+          }
+          function glitchStop() {
+            cancelAnimationFrame(gRaf);
+            card.classList.remove('is-glitch');
+          }
+
           function attach() {
             if (video.src || !video.dataset.src) return;
             video.addEventListener('error', () => {
@@ -647,6 +716,7 @@ const sortedAwards = [...awards].sort(byYear);
 
           function start() {
             card.classList.add('is-active');
+            glitchStart();
             if (saveData) return;
             attach();
             video.play().then(() => {
@@ -660,6 +730,7 @@ const sortedAwards = [...awards].sort(byYear);
           function stop() {
             card.classList.remove('is-active', 'is-playing');
             cancelAnimationFrame(raf);
+            glitchStop();
             bar.style.transform = 'scaleX(0)';
             if (!video.paused) video.pause();
             thumb.style.removeProperty('--rx');
@@ -843,7 +914,8 @@ const sortedAwards = [...awards].sort(byYear);
         const img = out.createImageData(W, H);
 
         const cards = Array.from(document.querySelectorAll('.project-card'));
-        const local = cards.map((c) => JSON.parse(c.dataset.project)).filter((p) => p.poster && p.video);
+        // every project with a thumbnail image joins the backdrop; clips play when there is one
+        const local = cards.map((c) => JSON.parse(c.dataset.project)).filter((p) => p.poster);
         if (!local.length) return;
 
         // The video must live in the DOM: iOS Safari won't decode frames of a detached element.
@@ -870,6 +942,7 @@ const sortedAwards = [...awards].sort(byYear);
           const still = poster(p);
           if (still.complete) wrap.classList.add('is-on'); else still.onload = () => wrap.classList.add('is-on');
           if (!videoOk) return;
+          if (!p.video) { video.pause(); video.removeAttribute('src'); video.load(); return; }
           video.src = p.video;
           const tryPlay = video.play();
           if (tryPlay) tryPlay.then(() => wrap.classList.add('is-on')).catch(() => { videoOk = false; });
@@ -878,6 +951,7 @@ const sortedAwards = [...awards].sort(byYear);
         // If autoplay was refused, one tap anywhere is a user gesture: try the video again.
         addEventListener('touchend', () => {
           if (videoOk || saveData || !current) return;
+          if (!current.video) return;
           videoOk = true; video.src = current.video;
           video.play().catch(() => { videoOk = false; });
         }, { once: true, passive: true });
@@ -913,7 +987,7 @@ const sortedAwards = [...awards].sort(byYear);
 
         function draw() {
           let el = null, ew = 0, eh = 0;
-          if (videoOk && video.readyState >= 2 && video.videoWidth) { el = video; ew = video.videoWidth; eh = video.videoHeight; }
+          if (videoOk && current && current.video && video.readyState >= 2 && video.videoWidth) { el = video; ew = video.videoWidth; eh = video.videoHeight; }
           else if (current) { const im = poster(current); if (im.complete && im.naturalWidth) { el = im; ew = im.naturalWidth; eh = im.naturalHeight; } }
           if (!el) return;
           const s = Math.max(W / ew, H / eh), dw = ew * s, dh = eh * s;
