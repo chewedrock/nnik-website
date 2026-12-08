@@ -37,6 +37,7 @@ const projects = [
   },
   {
     id: "scrolls-and-leaves",
+    spotifyShow: "2Bb9WhycQuerRZcJu0IDIh",
     title: "Scrolls & Leaves",
     subtitle: "Spatial sound & historical audio storytelling",
     year: "2020–2022",
@@ -521,6 +522,8 @@ const sortedAwards = [...awards].sort(byYear);
       .lb-count { position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); }
       @media (max-width: 700px) { .lightbox { padding: 56px 8px; } .lb-prev, .lb-next { top: auto; bottom: 8px; transform: none; } }
 
+      .modal-audio iframe { display: block; width: 100%; height: 352px; border: 0; background: #121212; }
+
       .performance-list { list-style: none; }
       .performance-list li { font-size: 15px; line-height: 1.5; padding: 2px 0; }
 
@@ -636,6 +639,10 @@ const sortedAwards = [...awards].sort(byYear);
           <div id="modalSub" class="modal-sub mono"></div>
         </div>
         <div id="modalVideo" class="modal-video" hidden></div>
+        <div id="modalAudioSection" class="modal-section modal-audio" hidden>
+          <div class="mono">Listen</div>
+          <div id="modalAudio"></div>
+        </div>
         <div class="modal-section">
           <div class="mono">About the work</div>
           <div id="modalDesc" class="modal-text"></div>
@@ -889,6 +896,16 @@ const sortedAwards = [...awards].sort(byYear);
             return b;
           }));
           photosSec.hidden = gal.length === 0;
+          const audSec = document.getElementById('modalAudioSection');
+          const aud = document.getElementById('modalAudio');
+          if (data.spotifyShow) {
+            const sf = document.createElement('iframe');
+            sf.src = `https://open.spotify.com/embed/show/${encodeURIComponent(data.spotifyShow)}?theme=0`;
+            sf.title = `${data.title}, podcast on spotify`;
+            sf.loading = 'lazy';
+            sf.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
+            aud.replaceChildren(sf); audSec.hidden = false;
+          } else { aud.replaceChildren(); audSec.hidden = true; }
           const vid = document.getElementById('modalVideo');
           if (data.youtube) {
             const id = encodeURIComponent(data.youtube);
@@ -931,6 +948,7 @@ const sortedAwards = [...awards].sort(byYear);
           const vid = document.getElementById('modalVideo');
           vid.replaceChildren();
           vid.hidden = true;
+          document.getElementById('modalAudio').replaceChildren();
           if (history.replaceState) history.replaceState(null, '', location.pathname);
           if (lastFocus) lastFocus.focus();
         }
