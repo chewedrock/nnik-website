@@ -20,6 +20,15 @@ const projects = [
     category: "project director",
     video: null,
     poster: "/media/posters/if-we-vanish.jpg",
+    // photos for the project popup; wide = spans both columns
+    gallery: [
+      { src: "/media/gallery/if-we-vanish/iwv-1.jpg", w: 1497, h: 1000, wide: true },
+      { src: "/media/gallery/if-we-vanish/iwv-2.jpg", w: 1000, h: 1497 },
+      { src: "/media/gallery/if-we-vanish/iwv-3.jpg", w: 855, h: 1280 },
+      { src: "/media/gallery/if-we-vanish/iwv-5.jpg", w: 1280, h: 855, wide: true },
+      { src: "/media/gallery/if-we-vanish/iwv-6.jpg", w: 1280, h: 854 },
+      { src: "/media/gallery/if-we-vanish/iwv-7.jpg", w: 1280, h: 854 },
+    ],
     fallbackVideo: null,
     credits: "nikhil nagaraj, felix deufel, ronita mookerji, tobias feldmeier, aruna ganesh ram, spriha nakhare, niranjan gokhale",
     support: "supported by international coproduction fund goethe-institut & goethe-institut bangalore",
@@ -485,6 +494,29 @@ const sortedAwards = [...awards].sort(byYear);
       .modal-section { padding-top: 16px; margin-top: 20px; border-top: 1px solid var(--line); }
       .modal-section .mono { margin-bottom: 8px; }
       .modal-text { font-size: 15px; line-height: 1.5; color: #d6d4cf; white-space: pre-line; }
+      /* photos: plain archive grid, b&w at rest, colour on hover (like the thumbnails) */
+      .modal-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .modal-photos button { position: relative; display: block; padding: 0; border: 0; background: #000; cursor: zoom-in; overflow: hidden; }
+      .modal-photos button.wide { grid-column: 1 / -1; }
+      .modal-photos img { display: block; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.1) brightness(0.85); transition: filter 0.4s ease, transform 0.6s ease; }
+      .modal-photos button:not(.wide) img { aspect-ratio: 2 / 3; }
+      .modal-photos button.land img { aspect-ratio: 3 / 2; }
+      .modal-photos button::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0 1px, transparent 1px 3px); opacity: 0; transition: opacity .3s ease; }
+      .modal-photos button:hover img, .modal-photos button:focus-visible img { filter: none; transform: scale(1.03); }
+      .modal-photos button:hover::after, .modal-photos button:focus-visible::after { opacity: 1; }
+
+      .lightbox { position: fixed; inset: 0; z-index: 200; background: rgba(6,6,6,.96); display: flex; align-items: center; justify-content: center; padding: 56px 72px; }
+      .lightbox[hidden] { display: none; }
+      .lightbox img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+      .lb-btn { position: absolute; background: none; border: 0; color: var(--text); cursor: pointer; padding: 10px; }
+      .lb-btn:hover, .lb-btn:focus-visible { color: var(--accent); }
+      .lb-btn .br { color: var(--accent); font-weight: 700; margin: 0 .4em; }
+      .lb-close { top: 16px; right: 20px; }
+      .lb-prev { left: 12px; top: 50%; transform: translateY(-50%); }
+      .lb-next { right: 12px; top: 50%; transform: translateY(-50%); }
+      .lb-count { position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); }
+      @media (max-width: 700px) { .lightbox { padding: 56px 8px; } .lb-prev, .lb-next { top: auto; bottom: 8px; transform: none; } }
+
       .performance-list { list-style: none; }
       .performance-list li { font-size: 15px; line-height: 1.5; padding: 6px 0; border-bottom: 1px solid #1f1f1f; }
       .performance-list li:last-child { border-bottom: none; }
@@ -607,6 +639,10 @@ const sortedAwards = [...awards].sort(byYear);
           <div class="mono">About the work</div>
           <div id="modalDesc" class="modal-text"></div>
         </div>
+        <div id="modalPhotosSection" class="modal-section" hidden>
+          <div class="mono">Photos</div>
+          <div id="modalPhotos" class="modal-photos"></div>
+        </div>
         <div class="modal-section">
           <div class="mono">Credits</div>
           <div id="modalCredits" class="modal-text"></div>
@@ -620,6 +656,14 @@ const sortedAwards = [...awards].sort(byYear);
           <ul id="modalPerformances" class="performance-list"></ul>
         </div>
       </div>
+    </div>
+
+    <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="photo">
+      <img id="lightboxImg" alt="" />
+      <button type="button" class="lb-btn lb-close mono" id="lbClose">close ×</button>
+      <button type="button" class="lb-btn lb-prev mono" id="lbPrev" aria-label="previous photo"><span class="br">[</span>←<span class="br">]</span></button>
+      <button type="button" class="lb-btn lb-next mono" id="lbNext" aria-label="next photo"><span class="br">[</span>→<span class="br">]</span></button>
+      <div class="lb-count mono" id="lbCount"></div>
     </div>
 
     <script is:inline>
@@ -828,6 +872,22 @@ const sortedAwards = [...awards].sort(byYear);
             frag.appendChild(li);
           });
           list.replaceChildren(frag);
+          const photosSec = document.getElementById('modalPhotosSection');
+          const photos = document.getElementById('modalPhotos');
+          const gal = Array.isArray(data.gallery) ? data.gallery : [];
+          photos.replaceChildren(...gal.map((g, i) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = g.wide ? 'wide' : (g.w > g.h ? 'land' : '');
+            b.setAttribute('aria-label', `open photo ${i + 1} of ${gal.length}`);
+            const im = document.createElement('img');
+            im.src = g.src; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async';
+            im.width = g.w; im.height = g.h;
+            b.appendChild(im);
+            b.addEventListener('click', () => openLightbox(gal, i));
+            return b;
+          }));
+          photosSec.hidden = gal.length === 0;
           const vid = document.getElementById('modalVideo');
           if (data.youtube) {
             const id = encodeURIComponent(data.youtube);
@@ -890,7 +950,45 @@ const sortedAwards = [...awards].sort(byYear);
 
         closeBtn.addEventListener('click', closeModal);
         modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+        // ---------- photo lightbox ----------
+        const lb = document.getElementById('lightbox');
+        const lbImg = document.getElementById('lightboxImg');
+        const lbCount = document.getElementById('lbCount');
+        let lbList = [], lbIdx = 0, lbReturn = null;
+        function showLb() {
+          const g = lbList[lbIdx];
+          lbImg.src = g.src;
+          lbCount.textContent = `${lbIdx + 1} / ${lbList.length}`;
+        }
+        function openLightbox(list, i) {
+          lbList = list; lbIdx = i; lbReturn = document.activeElement;
+          showLb(); lb.hidden = false;
+          document.getElementById('lbClose').focus();
+        }
+        function closeLightbox() {
+          lb.hidden = true; lbImg.removeAttribute('src');
+          if (lbReturn) lbReturn.focus();
+        }
+        const stepLb = (d) => { lbIdx = (lbIdx + d + lbList.length) % lbList.length; showLb(); };
+        document.getElementById('lbClose').addEventListener('click', closeLightbox);
+        document.getElementById('lbPrev').addEventListener('click', () => stepLb(-1));
+        document.getElementById('lbNext').addEventListener('click', () => stepLb(1));
+        lb.addEventListener('click', (e) => { if (e.target === lb) closeLightbox(); });
+        let lbX = null;
+        lb.addEventListener('touchstart', (e) => { lbX = e.touches[0].clientX; }, { passive: true });
+        lb.addEventListener('touchend', (e) => {
+          if (lbX === null) return;
+          const dx = e.changedTouches[0].clientX - lbX; lbX = null;
+          if (Math.abs(dx) > 40) stepLb(dx < 0 ? 1 : -1);
+        }, { passive: true });
+
         document.addEventListener('keydown', (e) => {
+          if (!lb.hidden) {
+            if (e.key === 'Escape') { e.stopImmediatePropagation(); closeLightbox(); }
+            else if (e.key === 'ArrowRight') stepLb(1);
+            else if (e.key === 'ArrowLeft') stepLb(-1);
+            return;
+          }
           if (e.key === 'Escape' && modal.classList.contains('active')) closeModal();
         });
       });
