@@ -23,15 +23,15 @@ const experience = [
 ];
 
 const festivals = [
-  ["Zürcher Theater Spektakel", "Switzerland"],
-  ["India Week", "Germany"],
-  ["Made in Hessen", "Germany"],
-  ["Secondo Festival", "Switzerland"],
-  ["Serendipity Arts Festival", "India"],
-  ["Theatre on the Square", "South Africa"],
-  ["India by the Bay", "Hong Kong"],
-  ["Festival Quartiers Danses", "Canada"],
-  ["Nepal International Theatre Festival", "Nepal"],
+  ["Zürcher Theater Spektakel", "CH"],
+  ["India Week", "DE"],
+  ["Made in Hessen", "DE"],
+  ["Secondo Festival", "CH"],
+  ["Serendipity Arts Festival", "IN"],
+  ["Theatre on the Square", "ZA"],
+  ["India by the Bay", "HK"],
+  ["Festival Quartiers Danses", "CA"],
+  ["Nepal International Theatre Festival", "NP"],
 ];
 
 const certifications = [
@@ -138,7 +138,7 @@ const portrait = "/media/about/nikhil-nagaraj.webp?v=2";
           <colgroup><col class="c1" /><col class="c2" /><col class="c3" /></colgroup>
           <tbody>
             {festivals.map(([f, c]) => (
-              <tr><td class="t">{f}</td><td class="e">{c}</td><td class="y"></td></tr>
+              <tr><td class="t">{f}</td><td class="e"></td><td class="y">{c}</td></tr>
             ))}
           </tbody>
         </table>
@@ -240,9 +240,9 @@ const portrait = "/media/about/nikhil-nagaraj.webp?v=2";
   /* four lists on one shared grid: name · where · year line up down the page */
   .lists { margin-top: 56px; display: flex; flex-direction: column; gap: 64px; }
   .list { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 15px; line-height: 1.45; }
-  .list .c1 { width: 52%; }
+  .list .c1 { width: 42%; }
   .list .c2 { width: auto; }
-  .list .c3 { width: 96px; }
+  .list .c3 { width: 112px; }
   .list caption { text-align: left; font-family: var(--mono); font-size: 12px; font-weight: 400; letter-spacing: 0.06em; color: var(--accent); padding-bottom: 14px; }
   .list td { padding: 7px 24px 7px 0; vertical-align: baseline; }
   .list tr:first-child td { padding-top: 0; }
