@@ -21,7 +21,6 @@ import Analytics from '@vercel/analytics/astro';
   </head>
   <body>
     <header class="topbar mono">
-      <a href="/">Nikhil Nagaraj</a>
       <nav>
         <a href="/">Index</a>
         <a href="/#awards">Awards</a>
@@ -277,10 +276,11 @@ import Analytics from '@vercel/analytics/astro';
     justify-content: space-between;
     align-items: center;
     padding-bottom: 16px;
-    border-bottom: 1px solid var(--line);
   }
+  .topbar { justify-content: flex-end; }
   .topbar nav { display: flex; gap: 28px; }
-  .topbar nav a.active { color: var(--text); }
+  .topbar nav a { color: var(--text); }
+  .topbar nav a.active { color: var(--accent); }
 
   .name {
     margin-top: clamp(32px, 4.5vw, 56px);
@@ -296,7 +296,6 @@ import Analytics from '@vercel/analytics/astro';
   .intro {
     margin-top: 20px;
     padding-bottom: 36px;
-    border-bottom: 1px solid var(--line);
   }
   .intro p { max-width: 560px; font-size: clamp(17px, 1.4vw, 20px); font-weight: 500; line-height: 1.4; letter-spacing: -0.01em; color: #c9c7c2; }
 
@@ -316,6 +315,7 @@ import Analytics from '@vercel/analytics/astro';
     padding: 11px 0;
     border-bottom: 1px solid #1f1f1f;
   }
+  .spec-row span:first-child { color: var(--accent); }
   .spec-row span:last-child { color: var(--text); }
 
   .contact-form { display: flex; flex-direction: column; gap: 24px; }
@@ -324,7 +324,9 @@ import Analytics from '@vercel/analytics/astro';
   label {
     font-family: var(--mono);
     font-size: 12px;
+    font-weight: 400;
     letter-spacing: 0.06em;
+    text-transform: lowercase;
     color: var(--accent);
   }
 
@@ -352,7 +354,6 @@ import Analytics from '@vercel/analytics/astro';
     gap: 12px;
     margin-top: 44px;
     padding-top: 14px;
-    border-top: 1px solid var(--line);
   }
 
   /* Human check: a moment of silence */

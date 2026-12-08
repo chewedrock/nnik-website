@@ -13,20 +13,69 @@ const awards = [
 const projects = [
   {
     id: "if-we-vanish",
+    youtube: "3-1xRqxF2vc",
     title: "If We Vanish",
     subtitle: "Immersive audio-visual & contemporary dance",
     year: "2019–2022",
     category: "project director",
-    video: "/media/videos/if-we-vanish.mp4",
-    poster: null,
-    fallbackVideo: "https://12hz.in/wp-content/uploads/2020/01/EKJ-thumbnail3.mp4",
+    video: null,
+    poster: "/media/posters/if-we-vanish.jpg",
+    // photos for the project popup; wide = spans both columns
+    gallery: [
+      { src: "/media/gallery/if-we-vanish/iwv-1.jpg", w: 1497, h: 1000, wide: true },
+      { src: "/media/gallery/if-we-vanish/iwv-2.jpg", w: 1000, h: 1497 },
+      { src: "/media/gallery/if-we-vanish/iwv-3.jpg", w: 855, h: 1280 },
+      { src: "/media/gallery/if-we-vanish/iwv-5.jpg", w: 1280, h: 855, wide: true },
+      { src: "/media/gallery/if-we-vanish/iwv-6.jpg", w: 1280, h: 854 },
+      { src: "/media/gallery/if-we-vanish/iwv-7.jpg", w: 1280, h: 854 },
+    ],
+    fallbackVideo: null,
     credits: "nikhil nagaraj, felix deufel, ronita mookerji, tobias feldmeier, aruna ganesh ram, spriha nakhare, niranjan gokhale",
     support: "supported by international coproduction fund goethe-institut & goethe-institut bangalore",
-    description: "if we vanish is an immersive audio-visual and contemporary dance performance presenting an artistic study about some of the most quiet and secluded places in the world. initiated by nikhil nagaraj and felix deufel from a series of isolated audio field recordings, the performance explores endangered soundscapes. in performance, tracking the dancer's body interpolates into pure natural datasets. pure listening causes crucial, intense therapeutic experiences, offering positive health impacts while raising environmental acoustic awareness.",
+    description: "if we vanish is an immersive audio-visual and contemporary dance performance presenting an artistic study about some of the most quiet and secluded places in the world. the project was initiated by nikhil nagaraj and felix deufel due to a series of audio field recordings of these isolated spots. the two sound artists, a visual artist along with a solo performer explore the aesthetic representation of these endangered soundscapes and further scout its potential of mutations, which can be caused by the impact and presence of mankind. in the performance this second layer of transforming the space and its characterisation is deriving by tracking the body and gestures of the dancer. it can be seen as the interactive variable, which interpolates in a purely natural dataset and which of course will appear in several states of awareness.\n\nwe are living in a visually dominated society, where sound, hearing and its impact is underestimated. sonic led performances perhaps reduce the audience to hearing only and thereby intensifies this sense in a situation. pure listening can cause crucial and intense experiences. those pure listening experiences are also used in medical context for therapy, like for alzheimer’s or burn out or overload of stress. we want to give the chance to experience the positive influence of naturally quiet places on health and well-being through its natural and spatial perception through our composition and performances and want to create awareness of the importance of auditory perception and the influence of its disturbance on health of humans and the environment.",
     performances: ["13.11.2021 zimmt leipzig", "14.11.2021 zimmt leipzig", "20.11.2021 city club augsburg", "11.12.2021 shoonya bangalore", "12.12.2021 shoonya bangalore", "16.12.2021 g5a warehouse mumbai", "19.12.2021 the box pune"],
   },
   {
     id: "scrolls-and-leaves",
+    spotifyShow: "2Bb9WhycQuerRZcJu0IDIh",
+    // every episode, newest first (spotify's show embed only plays the latest)
+    episodes: [
+      { id: "13gKUnoJWaKm0N99fIqMPX", title: "Arthur C. Clarke’s Treasure Ship" },
+      { id: "5ryhTDi3xm1LfR7NPllhzM", title: "Rerun: Nature's Voice - Tuvan Throat Singing" },
+      { id: "6KtdyG6jO6sExOZic6JW36", title: "Ayurveda to Big Pharma: the Wonder of Healing Plants" },
+      { id: "751RNbvONswoLmglQTQBLB", title: "A Gripping Saga of Indian Indentured Labour" },
+      { id: "43ShFLyllbqr9MJOnVTsuW", title: "Pandemics & Borders" },
+      { id: "5CPYwkE9zQsqUqXt9NvDn7", title: "The Curse of the Kohinoor" },
+      { id: "1YgL4W5p9YIdhlvznL9cPJ", title: "The Jewels of the Maharajas" },
+      { id: "1TEIg8L8vKfpqHeNJsN93j", title: "The Lost Port of Muziris" },
+      { id: "5sCebcG4BV3liV948UhvG7", title: "Season 1: Trade Winds Trailer" },
+      { id: "1oFq3OMWmE2UUt45ggHFeh", title: "3 Ways Indigenous Knowledge Saves Biodiversity" },
+      { id: "7wB8X7ZD7cacJM8xsOdjXd", title: "Rerun: An Ancient Pandemic Story -- an Ayurveda Text Warns of Environmental Degradation" },
+      { id: "2RfLtl8UPeMfx8VlLBJswL", title: "Bonus Episode: The Shameful Legacy of Indigenous Residential Schools" },
+      { id: "4bCmWMRELfHRwMGqxGdD7q", title: "Rerun: Crooked Cats - Why is there Human Animal Conflict?" },
+      { id: "0DWsE2SvFfVxK0yDK17vQB", title: "Rerun: Sir Ronald Ross learns about cholera, mosquitoes in Bangalore" },
+      { id: "4uaYvJpxcitZaCRVyrZGAT", title: "Rerun: Ayurveda & Science" },
+      { id: "6YPSV6PJSyc0oOdFWwu6QG", title: "We're Going on a Brief Hiatus" },
+      { id: "3OPv4WsbkyFe4uLoIOpSPB", title: "Chatroom 18: Drawing Famine, History of Science" },
+      { id: "4XpvrHGLLtGeYKY2jyyIXS", title: "Chatroom 17: Nature's Voice - Tuvan Throat Singing" },
+      { id: "424a3xSH98jQqoVog6z1dl", title: "Chatroom 16: Decolonizing a Maharaja" },
+      { id: "1xeOR5Kfr82nVOXlCHXiKu", title: "Chatroom 15: New World Coins Flows to Mughal India" },
+      { id: "4LL8G3kJbqgTgZSnvy52Rj", title: "Chatroom 14: The Rise of Desi Hip Hop" },
+      { id: "3vkPOpsm35JQ97aqU4Qi2E", title: "Chatroom 13: The Case of the Severed Breasts on the Windowsill" },
+      { id: "4ka8VmkPm61u92yVjh1kbE", title: "Chatroom 12: The Evolution of Indian Blues, or Bidesia" },
+      { id: "7HvqHB69qfIsTtbKIWNzbI", title: "Chatroom 11: When Technology Meets Ayurveda" },
+      { id: "7zAMYeWxaXsI4apqjq5fVQ", title: "Chatroom 10: Encounters with India's Maneaters" },
+      { id: "13HCZyD5kDYZ2oYx3LbYYl", title: "Chatroom 9: Disease Goddesses and Scapegoats" },
+      { id: "1pPkezVpOoqZ0IiB3su49v", title: "Chatroom 8: A disease sleuth in Bangalore" },
+      { id: "5MNohzJqetBRVxut6qnxkQ", title: "Chatroom 7: An Ancient Pandemic Story" },
+      { id: "63tmp1kBFxuo1Se5aEQ7hn", title: "Chatroom 6: You're being tracked: Pandemic Capitalism" },
+      { id: "123i2BsaqWaoMc0bOBCPjh", title: "Chatroom 5: Ayurveda & Science" },
+      { id: "7wxLUaiGnOlSloK07vKQFW", title: "Chatroom 4: The water carriers of Calcutta and other matters" },
+      { id: "4TbnISGflN72NI82GkYGYl", title: "The Most Ancient Medicine (Chatroom #3)" },
+      { id: "5HjxQ9PO2RzMvUaIKrcq9A", title: "When Plague Hit Bombay (Chatroom 2)" },
+      { id: "001Yeqa7r3vMw5VY7h9RAU", title: "Medicine at the Border (Chatroom #1)" },
+      { id: "7GhiXWqQRGGbgA3xcXZy6Y", title: "Trailer" },
+    ],
     title: "Scrolls & Leaves",
     subtitle: "Spatial sound & historical audio storytelling",
     year: "2020–2022",
@@ -34,10 +83,20 @@ const projects = [
     video: "/media/videos/scrolls-and-leaves.mp4",
     poster: "/media/posters/scrolls-and-leaves.jpg",
     fallbackVideo: "https://12hz.in/wp-content/uploads/2020/10/SL1untitled.m4v",
-    credits: "sound design & audio engineering by nikhil nagaraj for ncbs",
-    support: "national centre for biological sciences",
-    description: "scrolls & leaves is a world-class spatial sound design experience and podcast project telling untold histories of science, trade, and culture across the indian ocean world. utilizing complex binaural audio spatialization and field recordings, it brings historical soundscapes vividly back to life for global listeners.",
-    performances: ["global podcast release 2020-2022", "featured across international audio & science archives"],
+    credits: "written and hosted by: mary-rose abraham and gayathri vaidyanathan · sound design and 3d audio spatialisation: nikhil nagaraj, 12 hz sound laboratories",
+    support: "produced in collaboration with the archives at ncbs, with support from indiabioscience, dbt/wellcome trust india alliance and ncbs",
+    description: "scrolls & leaves is an immersive audio podcast featuring stories from the margins of history. there are amazing histories from the margins, from latin america, asia, africa and oceania that we rarely hear about. by scouring these historical records, we hope to find alternate ways of knowing and contextualizing our present, and to learn about lesser-known tales of triumphs, scandals, contests, excursions and exploits.\n\nthe first season is called trade winds. it explores themes centred in south asia, from the time of muziris more than 2000 years ago to european colonialism in the 20th century. season 1 begins with two documentary-style episodes on pandemics and borders, and on traditional medicine. the season is set on the indian subcontinent, and merges non-fiction storytelling with fictional soundscapes (designed by nikhil nagaraj) to immerse the listener in the past. main episodes will be released monthly, and interview-style episodes will be released biweekly. episodes 3-6 of season 1 will return in 2021.",
+    performancesLabel: "Releases",
+    performances: [
+      "2020–2022 · season 1: trade winds · 35 episodes in 3d sound",
+      { text: "spotify", href: "https://open.spotify.com/show/2Bb9WhycQuerRZcJu0IDIh" },
+      { text: "apple podcasts", href: "https://podcasts.apple.com/us/podcast/scrolls-%26-leaves%3A-world-history-podcast/id1524135867" },
+      { text: "scrollsandleaves.com", href: "https://scrollsandleaves.com/" },
+    ],
+    gallery: [
+      { src: "/media/gallery/scrolls-and-leaves/cholera.jpg", w: 1100, h: 888, wide: true },
+      { src: "/media/gallery/scrolls-and-leaves/hortus.jpg", w: 760, h: 609, wide: true },
+    ],
   },
   {
     id: "shizukesa",
@@ -110,6 +169,20 @@ const projects = [
     performances: ["live 3d concert series 2020"],
   },
   {
+    id: "songs-of-sleep",
+    title: "Songs of Sleep",
+    subtitle: "3D binaural lullaby concert",
+    year: "2020",
+    category: "3d sound",
+    video: "/media/videos/songs-of-sleep.mp4",
+    poster: "/media/posters/songs-of-sleep.jpg",
+    fallbackVideo: null,
+    credits: "artists: deepthi bhaskar, akash narendran · 3d binaural audio: nikhil nagaraj, 12 hz sound laboratories · poster: natalia rebecca isaac",
+    support: "12 hz sound laboratories",
+    description: "an intimate show of lullabies from across india. inviting you to put to bed the worries off the top of your head for now: your expectations, disappointments, and even your resolutions and high points.\n\nthis time, a new and heightened listening experience, with songs of sleep creating a hyper-realistic soundscape in 3d binaural audio.",
+    performances: ["28.11.2020 streaming live from bangalore, india"],
+  },
+  {
     id: "i-am-not-here",
     title: "I Am Not Here",
     subtitle: "Goethe-Institut sound production",
@@ -124,6 +197,11 @@ const projects = [
     performances: ["goethe-institut / national tour 2018-2019"],
   }
 ];
+// latest first; ranges sort by end year, then start year
+const yr = (y) => y.split(/[–-]/).map(Number);
+const byYear = (a, b) => { const [as, ae = as] = yr(a.year), [bs, be = bs] = yr(b.year); return be - ae || bs - as; };
+const sortedProjects = [...projects].sort(byYear);
+const sortedAwards = [...awards].sort(byYear);
 ---
 
 <!doctype html>
@@ -180,18 +258,17 @@ const projects = [
         text-transform: lowercase;
         color: var(--muted);
       }
-      .num { color: var(--accent); margin-right: 6px; }
-      .section-head, .awards-head { font-weight: 400; }
 
       .topbar {
         display: flex;
         justify-content: space-between;
         align-items: center;
         padding-bottom: 16px;
-        border-bottom: 1px solid var(--line);
       }
+      .topbar { justify-content: flex-end; }
       .topbar nav { display: flex; gap: 28px; }
-      .topbar nav a.active { color: var(--text); }
+      .topbar nav a { color: var(--text); }
+      .topbar nav a.active { color: var(--accent); }
 
       .name {
         margin-top: clamp(32px, 4.5vw, 56px);
@@ -211,16 +288,10 @@ const projects = [
         gap: 24px;
         margin-top: 20px;
         padding-bottom: 36px;
-        border-bottom: 1px solid var(--line);
       }
       .intro p .formats { color: var(--muted); }
       .intro p { max-width: 560px; font-size: clamp(17px, 1.4vw, 20px); font-weight: 500; line-height: 1.4; letter-spacing: -0.01em; color: #c9c7c2; }
 
-      .section-head {
-        display: flex;
-        justify-content: space-between;
-        margin: 36px 0 16px;
-      }
 
 
       /* ---------- glitch backdrop (after susana moyaho; full-bleed video like felix; grid stays clean like schubert) ---------- */
@@ -293,6 +364,14 @@ const projects = [
       .card.is-active .thumb img { filter: none; transform: scale(1.04); }
       .card.is-playing .thumb video { opacity: 1; transform: scale(1.04); }
 
+      /* every thumbnail (still or clip) is redrawn through a glitch layer on hover */
+      .thumb canvas.thumb-glitch {
+        position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+        opacity: 0; transform: scale(1.04); transition: opacity 0.25s ease;
+        image-rendering: pixelated;
+      }
+      .card.is-glitch .thumb canvas.thumb-glitch { opacity: 1; }
+
       /* light that follows the cursor */
       .thumb::after {
         content: "";
@@ -328,7 +407,6 @@ const projects = [
         z-index: 2;
         display: flex;
         align-items: center;
-        gap: 8px;
         background: var(--bg);
         color: var(--text);
         padding: 4px 8px;
@@ -337,13 +415,6 @@ const projects = [
         letter-spacing: 0.06em;
       }
 
-      /* tiny level meter that wakes up while the clip plays */
-      .eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 9px; }
-      .eq i { width: 2px; height: 3px; background: var(--muted); }
-      .card.is-playing .eq i { background: var(--accent); animation: eq 0.9s ease-in-out infinite; }
-      .card.is-playing .eq i:nth-child(2) { animation-delay: -0.3s; }
-      .card.is-playing .eq i:nth-child(3) { animation-delay: -0.6s; }
-      @keyframes eq { 0%, 100% { height: 3px; } 50% { height: 9px; } }
 
       /* playhead along the bottom edge */
       .playhead {
@@ -383,19 +454,14 @@ const projects = [
       .cursor.is-on { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 
       /* ---------- awards: compact table, after Schubert's works list ---------- */
-      .awards-head {
-        margin: 44px 0 0;
-        padding-top: 14px;
-        border-top: 1px solid var(--line);
-      }
-      .awards { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.5; }
+      .awards { margin-top: 58px; width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.5; }
       .awards th {
         text-align: left;
         font-family: var(--mono);
         font-size: 12px;
         font-weight: 400;
         letter-spacing: 0.06em;
-        color: var(--muted);
+        color: var(--accent);
         padding: 10px 12px 6px 0;
       }
       .awards th.y { text-align: right; padding-right: 0; }
@@ -411,7 +477,6 @@ const projects = [
         gap: 16px;
         margin-top: 44px;
         padding-top: 14px;
-        border-top: 1px solid var(--line);
       }
 
       /* ---------- project overlay ---------- */
@@ -454,12 +519,64 @@ const projects = [
       .modal-header { margin-bottom: 28px; padding-right: 90px; }
       .modal-title { font-size: 36px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.05; }
       .modal-sub { margin-top: 10px; }
-      .modal-section { padding-top: 16px; margin-top: 20px; border-top: 1px solid var(--line); }
-      .modal-section .mono { margin-bottom: 8px; }
-      .modal-text { font-size: 15px; line-height: 1.5; color: #d6d4cf; }
+      .modal-video { position: relative; aspect-ratio: 16 / 9; background: #000; margin-bottom: 8px; }
+      .modal-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+      .yt-cover { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: #000; cursor: pointer; overflow: hidden; }
+      .yt-cover img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1) contrast(1.1) brightness(.7); transition: filter .4s ease, transform .6s ease; }
+      .yt-cover::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(0,0,0,.22) 0 1px, transparent 1px 3px); pointer-events: none; }
+      .yt-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 1; color: var(--text, #e8e6e1); font-size: 12px; padding: 8px 14px; background: rgba(12,12,12,.6); }
+      .yt-play .br { color: var(--accent); font-weight: 700; margin: 0 .5em; }
+      .yt-cover:hover img, .yt-cover:focus-visible img { filter: grayscale(0) contrast(1.05) brightness(.85); transform: scale(1.02); }
+      .yt-cover:hover .yt-play, .yt-cover:focus-visible .yt-play { color: var(--accent); }
+      .modal-section { margin-top: 32px; }
+      .modal-section .mono { margin-bottom: 8px; color: var(--accent); }
+      .modal-text { font-size: 15px; line-height: 1.5; color: #d6d4cf; white-space: pre-line; }
+      /* photos: plain archive grid, b&w at rest, colour on hover (like the thumbnails) */
+      .modal-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .modal-photos button { position: relative; display: block; padding: 0; border: 0; background: #000; cursor: zoom-in; overflow: hidden; }
+      .modal-photos button.wide { grid-column: 1 / -1; }
+      .modal-photos img { display: block; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.1) brightness(0.85); transition: filter 0.4s ease, transform 0.6s ease; }
+      .modal-photos button:not(.wide) img { aspect-ratio: 2 / 3; }
+      .modal-photos button.land img { aspect-ratio: 3 / 2; }
+      .modal-photos button::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0 1px, transparent 1px 3px); opacity: 0; transition: opacity .3s ease; }
+      .modal-photos button:hover img, .modal-photos button:focus-visible img { filter: none; transform: scale(1.03); }
+      .modal-photos button:hover::after, .modal-photos button:focus-visible::after { opacity: 1; }
+
+      .lightbox { position: fixed; inset: 0; z-index: 200; background: rgba(6,6,6,.96); display: flex; align-items: center; justify-content: center; padding: 56px 72px; }
+      .lightbox[hidden] { display: none; }
+      .lightbox img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+      .lb-btn { position: absolute; background: none; border: 0; color: var(--text); cursor: pointer; padding: 10px; }
+      .lb-btn:hover, .lb-btn:focus-visible { color: var(--accent); }
+      .lb-btn .br { color: var(--accent); font-weight: 700; margin: 0 .4em; }
+      .lb-close { top: 16px; right: 20px; }
+      .lb-prev { left: 12px; top: 50%; transform: translateY(-50%); }
+      .lb-next { right: 12px; top: 50%; transform: translateY(-50%); }
+      .lb-count { position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); }
+      @media (max-width: 700px) { .lightbox { padding: 56px 8px; } .lb-prev, .lb-next { top: auto; bottom: 8px; transform: none; } }
+
+      /* spotify player dressed like the thumbnails: b&w + scanlines at rest, colour on hover */
+      .sp-player { position: relative; background: var(--bg); overflow: hidden; }
+      .sp-player iframe { display: block; width: 100%; height: 152px; border: 0; background: var(--bg); filter: grayscale(1) contrast(1.05) brightness(0.9); transition: filter 0.4s ease; }
+      .sp-player::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0,0,0,.16) 0 1px, transparent 1px 3px); transition: opacity .3s ease; }
+      .sp-player:hover iframe, .sp-player:focus-within iframe { filter: none; }
+      .sp-player:hover::after, .sp-player:focus-within::after { opacity: 0; }
+      .episode-list { list-style: none; margin-top: 12px; }
+      .episode-list li.is-extra { display: none; }
+      .episode-list.is-open li.is-extra { display: list-item; }
+      .ep-more { margin-top: 8px; padding: 6px 0; background: none; border: 0; color: var(--text); cursor: pointer; }
+      .ep-more .br { color: var(--accent); font-weight: 700; margin: 0 .4em; }
+      .ep-more:hover, .ep-more:focus-visible { color: var(--accent); }
+      .episode-list button { display: flex; gap: 12px; align-items: baseline; width: 100%; padding: 6px 0; background: none; border: 0; color: var(--muted); font: inherit; font-size: 15px; line-height: 1.5; text-align: left; text-transform: lowercase; cursor: pointer; }
+      .episode-list button .n { font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; color: var(--muted); min-width: 2.2em; }
+      .episode-list button:hover, .episode-list button:focus-visible { color: var(--text); }
+      .episode-list button[aria-current="true"] { color: var(--accent); }
+      .episode-list button[aria-current="true"] .n { color: var(--accent); }
+
       .performance-list { list-style: none; }
-      .performance-list li { font-size: 15px; line-height: 1.5; padding: 6px 0; border-bottom: 1px solid #1f1f1f; }
-      .performance-list li:last-child { border-bottom: none; }
+      .performance-list a.ext { text-decoration: underline; text-decoration-color: #3a3a3a; text-underline-offset: 3px; }
+      .performance-list a.ext::after { content: " ↗"; color: var(--accent); }
+      .performance-list a.ext:hover { text-decoration-color: var(--accent); }
+      .performance-list li { font-size: 15px; line-height: 1.5; padding: 2px 0; }
 
       @media (max-width: 1000px) {
         .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -469,7 +586,8 @@ const projects = [
         .topbar nav { gap: 18px; }
         .intro { flex-direction: column; align-items: flex-start; }
         .grid { grid-template-columns: 1fr; gap: 36px; }
-        .awards thead { display: none; }
+        .awards thead, .awards thead tr { display: block; }
+        .awards thead th:not(:first-child) { display: none; }
         .awards tr { display: grid; grid-template-columns: 1fr auto; column-gap: 12px; padding: 6px 0; }
         .awards td, .awards .t, .awards .y { padding: 0; width: auto; }
         .awards .t { grid-column: 1; grid-row: 1; }
@@ -488,7 +606,6 @@ const projects = [
 
       @media (prefers-reduced-motion: reduce) {
         .thumb, .thumb img, .thumb video { transition: none; transform: none !important; }
-        .card.is-playing .eq i { animation: none; height: 9px; }
       }
     </style>
   </head>
@@ -498,7 +615,6 @@ const projects = [
       <div class="backdrop-lines"></div>
     </div>
     <header class="topbar mono">
-      <a href="/">Nikhil Nagaraj</a>
       <nav>
         <a href="#works" class="active">Index</a>
         <a href="#awards">Awards</a>
@@ -513,7 +629,7 @@ const projects = [
     </div>
 
     <main class="grid" id="works">
-      {projects.map((item) => (
+      {sortedProjects.map((item) => (
         <a
           href={`#${item.id}`}
           class="card project-card"
@@ -535,7 +651,7 @@ const projects = [
               preload="none"
               aria-hidden="true">
             </video>
-            <span class="chip"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>{item.year}</span>
+            <span class="chip">{item.year}</span>
             <span class="playhead" aria-hidden="true"></span>
           </div>
           <div>
@@ -546,13 +662,10 @@ const projects = [
       ))}
     </main>
 
-    <div class="awards-head mono" id="awards">
-      <span>Awards &amp; grants</span>
-    </div>
-    <table class="awards">
-      <thead><tr><th>award</th><th>from</th><th class="y">year</th></tr></thead>
+    <table class="awards" id="awards">
+      <thead><tr><th>Awards &amp; grants</th><th>from</th><th class="y">year</th></tr></thead>
       <tbody>
-        {awards.map((a) => (
+        {sortedAwards.map((a) => (
           <tr>
             <td class="t">{a.title}</td>
             <td class="e">{a.event}</td>
@@ -576,23 +689,40 @@ const projects = [
           <div id="modalTitle" class="modal-title"></div>
           <div id="modalSub" class="modal-sub mono"></div>
         </div>
-        <div class="modal-section">
-          <div class="mono"><span class="num">01</span>About the work</div>
-          <div id="modalDesc" class="modal-text"></div>
+        <div id="modalVideo" class="modal-video" hidden></div>
+        <div id="modalAudioSection" class="modal-section modal-audio" hidden>
+          <div class="mono">Listen</div>
+          <div id="modalAudio"></div>
         </div>
         <div class="modal-section">
-          <div class="mono"><span class="num">02</span>Credits</div>
+          <div class="mono">About the work</div>
+          <div id="modalDesc" class="modal-text"></div>
+        </div>
+        <div id="modalPhotosSection" class="modal-section" hidden>
+          <div class="mono">Images</div>
+          <div id="modalPhotos" class="modal-photos"></div>
+        </div>
+        <div class="modal-section">
+          <div class="mono">Credits</div>
           <div id="modalCredits" class="modal-text"></div>
         </div>
         <div class="modal-section">
-          <div class="mono"><span class="num">03</span>Support</div>
+          <div class="mono">Support</div>
           <div id="modalSupport" class="modal-text"></div>
         </div>
         <div class="modal-section">
-          <div class="mono"><span class="num">04</span>Performances &amp; exhibitions</div>
+          <div class="mono" id="modalPerfLabel">Performances &amp; exhibitions</div>
           <ul id="modalPerformances" class="performance-list"></ul>
         </div>
       </div>
+    </div>
+
+    <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="photo">
+      <img id="lightboxImg" alt="" />
+      <button type="button" class="lb-btn lb-close mono" id="lbClose">close ×</button>
+      <button type="button" class="lb-btn lb-prev mono" id="lbPrev" aria-label="previous photo"><span class="br">[</span>←<span class="br">]</span></button>
+      <button type="button" class="lb-btn lb-next mono" id="lbNext" aria-label="next photo"><span class="br">[</span>→<span class="br">]</span></button>
+      <div class="lb-count mono" id="lbCount"></div>
     </div>
 
     <script is:inline>
@@ -609,6 +739,67 @@ const projects = [
           const bar = card.querySelector('.playhead');
           const thumb = card.querySelector('.thumb');
           let raf = 0;
+
+          // ---------- glitch layer: applies to any poster image or clip by default ----------
+          const still = thumb.querySelector('img');
+          let gc = null, gx = null, gRaf = 0, gLast = 0, gBurst = 0, gDead = false, gImg = null;
+          function glitchSource() {
+            if (video.src && !video.paused && video.readyState >= 2 && video.videoWidth) return [video, video.videoWidth, video.videoHeight];
+            if (still && still.complete && still.naturalWidth) return [still, still.naturalWidth, still.naturalHeight];
+            return null;
+          }
+          function glitchFrame(t) {
+            gRaf = requestAnimationFrame(glitchFrame);
+            if (t - gLast < 1000 / 18) return;
+            gLast = t;
+            const src = glitchSource();
+            if (!src) return;
+            const [el, sw, sh] = src, W = gc.width, H = gc.height;
+            const sc = Math.max(W / sw, H / sh), dw = sw * sc, dh = sh * sc;
+            gx.drawImage(el, (W - dw) / 2, (H - dh) / 2, dw, dh);
+            let d;
+            try { d = gx.getImageData(0, 0, W, H).data; } catch (e) { gDead = true; glitchStop(); return; }
+            if (gBurst === 0 && Math.random() < 0.07) gBurst = 2 + ((Math.random() * 5) | 0);
+            const g = gBurst > 0;
+            const split = g ? 3 + ((Math.random() * 8) | 0) : 1;
+            const o = gImg.data;
+            let shift = 0, band = 0;
+            for (let y = 0; y < H; y++) {
+              if (g && band-- <= 0) { band = (Math.random() * 12) | 0; shift = Math.random() < 0.4 ? ((Math.random() - 0.5) * 70) | 0 : 0; }
+              const row = y * W, dim = y % 3 === 0 ? 0.78 : 1;
+              for (let x = 0; x < W; x++) {
+                const xs = Math.min(W - 1, Math.max(0, x + shift));
+                const xr = Math.min(W - 1, xs + split), xb = Math.max(0, xs - split);
+                const k = (row + x) * 4, n = (Math.random() - 0.5) * 22;
+                o[k] = d[(row + xr) * 4] * dim + n;
+                o[k + 1] = d[(row + xs) * 4 + 1] * dim + n;
+                o[k + 2] = d[(row + xb) * 4 + 2] * dim + n;
+                o[k + 3] = 255;
+              }
+            }
+            if (gBurst > 0) gBurst--;
+            gx.putImageData(gImg, 0, 0);
+            card.classList.add('is-glitch');
+          }
+          function glitchStart() {
+            if (reduceMotion || gDead) return;
+            if (!gc) {
+              gc = document.createElement('canvas');
+              gc.className = 'thumb-glitch';
+              gc.width = 400; gc.height = 250;
+              gc.setAttribute('aria-hidden', 'true');
+              thumb.insertBefore(gc, bar);
+              gx = gc.getContext('2d', { willReadFrequently: true });
+              gImg = gx.createImageData(gc.width, gc.height);
+            }
+            gBurst = 6;
+            cancelAnimationFrame(gRaf);
+            gRaf = requestAnimationFrame(glitchFrame);
+          }
+          function glitchStop() {
+            cancelAnimationFrame(gRaf);
+            card.classList.remove('is-glitch');
+          }
 
           function attach() {
             if (video.src || !video.dataset.src) return;
@@ -628,6 +819,7 @@ const projects = [
 
           function start() {
             card.classList.add('is-active');
+            glitchStart();
             if (saveData) return;
             attach();
             video.play().then(() => {
@@ -641,6 +833,7 @@ const projects = [
           function stop() {
             card.classList.remove('is-active', 'is-playing');
             cancelAnimationFrame(raf);
+            glitchStop();
             bar.style.transform = 'scaleX(0)';
             if (!video.paused) video.pause();
             thumb.style.removeProperty('--rx');
@@ -732,12 +925,118 @@ const projects = [
           document.getElementById('modalSupport').textContent = data.support;
           const list = document.getElementById('modalPerformances');
           const frag = document.createDocumentFragment();
+          document.getElementById('modalPerfLabel').textContent = data.performancesLabel || 'performances & exhibitions';
           data.performances.forEach((p) => {
             const li = document.createElement('li');
-            li.textContent = p;
+            if (p && typeof p === 'object' && p.href) {
+              const a = document.createElement('a');
+              a.href = p.href; a.target = '_blank'; a.rel = 'noopener';
+              a.className = 'ext';
+              a.textContent = p.text;
+              li.appendChild(a);
+            } else li.textContent = p;
             frag.appendChild(li);
           });
           list.replaceChildren(frag);
+          const photosSec = document.getElementById('modalPhotosSection');
+          const photos = document.getElementById('modalPhotos');
+          const gal = Array.isArray(data.gallery) ? data.gallery : [];
+          photos.replaceChildren(...gal.map((g, i) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = g.wide ? 'wide' : (g.w > g.h ? 'land' : '');
+            b.setAttribute('aria-label', `open photo ${i + 1} of ${gal.length}`);
+            const im = document.createElement('img');
+            im.src = g.src; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async';
+            im.width = g.w; im.height = g.h;
+            b.appendChild(im);
+            b.addEventListener('click', () => openLightbox(gal, i));
+            return b;
+          }));
+          photosSec.hidden = gal.length === 0;
+          const audSec = document.getElementById('modalAudioSection');
+          const aud = document.getElementById('modalAudio');
+          if (data.spotifyShow || (data.episodes && data.episodes.length)) {
+            const sf = document.createElement('iframe');
+            const embed = (kind, id) => `https://open.spotify.com/embed/${kind}/${encodeURIComponent(id)}?theme=0`;
+            const eps = data.episodes || [];
+            sf.src = eps.length ? embed('episode', eps[0].id) : embed('show', data.spotifyShow);
+            sf.title = `${data.title}, podcast on spotify`;
+            sf.loading = 'lazy';
+            sf.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
+            const wrapP = document.createElement('div');
+            wrapP.className = 'sp-player';
+            wrapP.appendChild(sf);
+            const kids = [wrapP];
+            const SHOW = 8;
+            if (eps.length) {
+              const ul = document.createElement('ul');
+              ul.className = 'episode-list';
+              eps.forEach((ep, i) => {
+                const li = document.createElement('li');
+                const b = document.createElement('button');
+                b.type = 'button';
+                const n = document.createElement('span'); n.className = 'n'; n.textContent = String(eps.length - i).padStart(2, '0');
+                const t = document.createElement('span'); t.textContent = ep.title;
+                b.append(n, t);
+                if (i === 0) b.setAttribute('aria-current', 'true');
+                if (i >= SHOW) li.className = 'is-extra';
+                b.addEventListener('click', () => {
+                  ul.querySelectorAll('[aria-current]').forEach((x) => x.removeAttribute('aria-current'));
+                  b.setAttribute('aria-current', 'true');
+                  sf.src = embed('episode', ep.id);
+                });
+                li.appendChild(b); ul.appendChild(li);
+              });
+              kids.push(ul);
+              if (eps.length > SHOW) {
+                const more = document.createElement('button');
+                more.type = 'button';
+                more.className = 'ep-more mono';
+                const label = (open) => `<span class="br">[</span>${open ? 'fewer episodes' : `all ${eps.length} episodes`}<span class="br">]</span>`;
+                more.innerHTML = label(false);
+                more.setAttribute('aria-expanded', 'false');
+                more.addEventListener('click', () => {
+                  const open = ul.classList.toggle('is-open');
+                  more.innerHTML = label(open);
+                  more.setAttribute('aria-expanded', String(open));
+                });
+                kids.push(more);
+              }
+            }
+            aud.replaceChildren(...kids); audSec.hidden = false;
+          } else { aud.replaceChildren(); audSec.hidden = true; }
+          const vid = document.getElementById('modalVideo');
+          if (data.youtube) {
+            const id = encodeURIComponent(data.youtube);
+            const cover = document.createElement('button');
+            cover.type = 'button';
+            cover.className = 'yt-cover';
+            cover.setAttribute('aria-label', `play ${data.title} video`);
+            const img = document.createElement('img');
+            img.alt = '';
+            img.src = `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
+            img.onerror = () => { img.onerror = null; img.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`; };
+            const lbl = document.createElement('span');
+            lbl.className = 'yt-play mono';
+            lbl.innerHTML = '<span class="br">[</span>play<span class="br">]</span>';
+            cover.append(img, lbl);
+            cover.addEventListener('click', () => {
+              const f = document.createElement('iframe');
+              f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&iv_load_policy=3&playsinline=1&color=white`;
+              f.title = `${data.title}, video`;
+              f.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+              f.allowFullscreen = true;
+              f.referrerPolicy = 'strict-origin-when-cross-origin';
+              vid.replaceChildren(f);
+            });
+            const f = cover;
+            vid.replaceChildren(f);
+            vid.hidden = false;
+          } else {
+            vid.replaceChildren();
+            vid.hidden = true;
+          }
           modal.classList.add('active');
           document.body.style.overflow = 'hidden';
           closeBtn.focus();
@@ -746,6 +1045,10 @@ const projects = [
         function closeModal() {
           modal.classList.remove('active');
           document.body.style.overflow = '';
+          const vid = document.getElementById('modalVideo');
+          vid.replaceChildren();
+          vid.hidden = true;
+          document.getElementById('modalAudio').replaceChildren();
           if (history.replaceState) history.replaceState(null, '', location.pathname);
           if (lastFocus) lastFocus.focus();
         }
@@ -766,7 +1069,45 @@ const projects = [
 
         closeBtn.addEventListener('click', closeModal);
         modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+        // ---------- photo lightbox ----------
+        const lb = document.getElementById('lightbox');
+        const lbImg = document.getElementById('lightboxImg');
+        const lbCount = document.getElementById('lbCount');
+        let lbList = [], lbIdx = 0, lbReturn = null;
+        function showLb() {
+          const g = lbList[lbIdx];
+          lbImg.src = g.src;
+          lbCount.textContent = `${lbIdx + 1} / ${lbList.length}`;
+        }
+        function openLightbox(list, i) {
+          lbList = list; lbIdx = i; lbReturn = document.activeElement;
+          showLb(); lb.hidden = false;
+          document.getElementById('lbClose').focus();
+        }
+        function closeLightbox() {
+          lb.hidden = true; lbImg.removeAttribute('src');
+          if (lbReturn) lbReturn.focus();
+        }
+        const stepLb = (d) => { lbIdx = (lbIdx + d + lbList.length) % lbList.length; showLb(); };
+        document.getElementById('lbClose').addEventListener('click', closeLightbox);
+        document.getElementById('lbPrev').addEventListener('click', () => stepLb(-1));
+        document.getElementById('lbNext').addEventListener('click', () => stepLb(1));
+        lb.addEventListener('click', (e) => { if (e.target === lb) closeLightbox(); });
+        let lbX = null;
+        lb.addEventListener('touchstart', (e) => { lbX = e.touches[0].clientX; }, { passive: true });
+        lb.addEventListener('touchend', (e) => {
+          if (lbX === null) return;
+          const dx = e.changedTouches[0].clientX - lbX; lbX = null;
+          if (Math.abs(dx) > 40) stepLb(dx < 0 ? 1 : -1);
+        }, { passive: true });
+
         document.addEventListener('keydown', (e) => {
+          if (!lb.hidden) {
+            if (e.key === 'Escape') { e.stopImmediatePropagation(); closeLightbox(); }
+            else if (e.key === 'ArrowRight') stepLb(1);
+            else if (e.key === 'ArrowLeft') stepLb(-1);
+            return;
+          }
           if (e.key === 'Escape' && modal.classList.contains('active')) closeModal();
         });
       });
@@ -790,7 +1131,8 @@ const projects = [
         const img = out.createImageData(W, H);
 
         const cards = Array.from(document.querySelectorAll('.project-card'));
-        const local = cards.map((c) => JSON.parse(c.dataset.project)).filter((p) => p.poster && p.video);
+        // every project with a thumbnail image joins the backdrop; clips play when there is one
+        const local = cards.map((c) => JSON.parse(c.dataset.project)).filter((p) => p.poster);
         if (!local.length) return;
 
         // The video must live in the DOM: iOS Safari won't decode frames of a detached element.
@@ -817,16 +1159,18 @@ const projects = [
           const still = poster(p);
           if (still.complete) wrap.classList.add('is-on'); else still.onload = () => wrap.classList.add('is-on');
           if (!videoOk) return;
+          if (!p.video) { video.pause(); video.removeAttribute('src'); video.load(); return; }
           video.src = p.video;
           const tryPlay = video.play();
-          if (tryPlay) tryPlay.then(() => wrap.classList.add('is-on')).catch(() => { videoOk = false; });
+          if (tryPlay) tryPlay.then(() => wrap.classList.add('is-on')).catch((e) => { if (e && e.name === 'NotAllowedError') videoOk = false; });
         }
 
         // If autoplay was refused, one tap anywhere is a user gesture: try the video again.
         addEventListener('touchend', () => {
           if (videoOk || saveData || !current) return;
+          if (!current.video) return;
           videoOk = true; video.src = current.video;
-          video.play().catch(() => { videoOk = false; });
+          video.play().catch((e) => { if (e && e.name === 'NotAllowedError') videoOk = false; });
         }, { once: true, passive: true });
 
         function cycle() {
@@ -860,7 +1204,7 @@ const projects = [
 
         function draw() {
           let el = null, ew = 0, eh = 0;
-          if (videoOk && video.readyState >= 2 && video.videoWidth) { el = video; ew = video.videoWidth; eh = video.videoHeight; }
+          if (videoOk && current && current.video && video.readyState >= 2 && video.videoWidth) { el = video; ew = video.videoWidth; eh = video.videoHeight; }
           else if (current) { const im = poster(current); if (im.complete && im.naturalWidth) { el = im; ew = im.naturalWidth; eh = im.naturalHeight; } }
           if (!el) return;
           const s = Math.max(W / ew, H / eh), dw = ew * s, dh = eh * s;
