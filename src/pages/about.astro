@@ -85,7 +85,7 @@ const sortedPress = newestFirst(press);
 const sections = [
   { id: "experience", title: "Experience", rows: sortedExperience.map((e) => ({ t: e.role, e: e.place, y: e.year })) },
   { id: "awards", title: "Awards & grants", rows: sortedAwards.map((a) => ({ t: a.title, e: a.event, y: a.year })) },
-  { id: "exhibitions", title: "Exhibitions, concerts & festivals", rows: [...sortedWorks.map((w) => { const [role, withWho] = w.e.split(" · "); return { t: `${role}, ${w.t}`, e: withWho, y: w.year }; }), ...sortedFestivals.map((f) => ({ t: f.name, cc: f.country, y: f.year ?? "" }))] },
+  { id: "exhibitions", title: "Exhibitions, theatre & festivals", rows: [...sortedWorks.map((w) => { const [role, withWho] = w.e.split(" · "); return { t: `${role}, ${w.t}`, e: withWho, y: w.year }; }), ...sortedFestivals.map((f) => ({ t: f.name, cc: f.country, y: f.year ?? "" }))] },
   { id: "workshops", title: "Workshops & seminars", rows: sortedWorkshops.map((c) => ({ t: c.title, e: c.from, y: c.year ?? "" })) },
   { id: "press", title: "Press", rows: sortedPress.map((p) => ({ t: p.title, e: p.outlet, y: p.year, href: p.href })) },
 ].filter((sec) => sec.rows.length);
