@@ -491,8 +491,8 @@ const sortedAwards = [...awards].sort(byYear);
       .yt-play .br { color: var(--accent); font-weight: 700; margin: 0 .5em; }
       .yt-cover:hover img, .yt-cover:focus-visible img { filter: grayscale(0) contrast(1.05) brightness(.85); transform: scale(1.02); }
       .yt-cover:hover .yt-play, .yt-cover:focus-visible .yt-play { color: var(--accent); }
-      .modal-section { padding-top: 16px; margin-top: 20px; border-top: 1px solid var(--line); }
-      .modal-section .mono { margin-bottom: 8px; }
+      .modal-section { margin-top: 32px; }
+      .modal-section .mono { margin-bottom: 8px; color: var(--accent); }
       .modal-text { font-size: 15px; line-height: 1.5; color: #d6d4cf; white-space: pre-line; }
       /* photos: plain archive grid, b&w at rest, colour on hover (like the thumbnails) */
       .modal-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -518,8 +518,7 @@ const sortedAwards = [...awards].sort(byYear);
       @media (max-width: 700px) { .lightbox { padding: 56px 8px; } .lb-prev, .lb-next { top: auto; bottom: 8px; transform: none; } }
 
       .performance-list { list-style: none; }
-      .performance-list li { font-size: 15px; line-height: 1.5; padding: 6px 0; border-bottom: 1px solid #1f1f1f; }
-      .performance-list li:last-child { border-bottom: none; }
+      .performance-list li { font-size: 15px; line-height: 1.5; padding: 2px 0; }
 
       @media (max-width: 1000px) {
         .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
