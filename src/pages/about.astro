@@ -87,9 +87,9 @@ const sortedPress = newestFirst(press);
 
 // the big +/− sections on the about page, in this order; empty ones are left out
 const sections = [
-  { id: "experience", title: "Experience", rows: sortedExperience.map((e) => ({ t: e.role, note: e.note, e: e.place, y: e.year })) },
+  { id: "experience", title: "Experience", rows: sortedExperience.map((e) => ({ t: e.place === "Royal Caribbean International" && e.note ? `${e.role}, ${e.note}` : e.role, e: e.place, y: e.year })) },
   { id: "awards", title: "Awards & grants", rows: sortedAwards.map((a) => ({ t: a.title, e: a.event, y: a.year })) },
-  { id: "exhibitions", title: "Exhibitions, concerts & festivals", rows: [...sortedWorks.map((w) => ({ t: w.t, e: w.e, y: w.year })), ...sortedFestivals.map((f) => ({ t: f.name, e: f.year ?? "", y: f.country, cc: true }))] },
+  { id: "exhibitions", title: "Exhibitions, concerts & festivals", rows: [...sortedWorks.map((w) => { const [role, withWho] = w.e.split(" · "); return { t: `${role}, ${w.t}`, e: withWho, y: w.year }; }), ...sortedFestivals.map((f) => ({ t: f.name, cc: f.country, y: f.year ?? "" }))] },
   { id: "workshops", title: "Workshops & seminars", rows: sortedWorkshops.map((c) => ({ t: c.title, e: c.from, y: c.year ?? "" })) },
   { id: "press", title: "Press", rows: sortedPress.map((p) => ({ t: p.title, e: p.outlet, y: p.year, href: p.href })) },
 ].filter((sec) => sec.rows.length);
@@ -166,18 +166,14 @@ const portrait = "/media/about/nikhil-nagaraj.webp?v=2";
               </button>
             </h2>
             <div class="acc-body" id={`${sec.id}-list`} hidden>
-              <table class="list">
-                <colgroup><col class="c1" /><col class="c2" /><col class="c3" /></colgroup>
-                <tbody>
-                  {sec.rows.map((r) => (
-                    <tr>
-                      <td class="t">{r.href ? <a href={r.href} target="_blank" rel="noopener">{r.t}</a> : r.t}{r.note && <span class="note">{r.note}</span>}</td>
-                      <td class="e">{r.e}</td>
-                      <td class={r.cc ? "y cc" : "y"}>{r.y}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+              <ul class="list">
+                {sec.rows.map((r) => (
+                  <li>
+                    <span class="y">{r.y}</span>
+                    <span class="w">{r.href ? <a href={r.href} target="_blank" rel="noopener">{r.t}</a> : r.t}{r.e && <span class="e"> @ {r.e}</span>}{r.cc && <span class="e cc"> ({r.cc})</span>}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         ))}
@@ -291,21 +287,15 @@ const portrait = "/media/about/nikhil-nagaraj.webp?v=2";
   .acc-head:hover .acc-sign { transform: rotate(90deg); }
   .acc.open .acc-head:hover .acc-sign { transform: none; }
   .acc-head:focus-visible { outline: 1px solid var(--accent); outline-offset: 6px; }
+  .list { list-style: none; margin: 0; padding: 0; max-width: 980px; font-size: 15px; line-height: 1.5; }
+  .list li { display: grid; grid-template-columns: 92px 1fr; column-gap: 16px; padding: 3px 0; }
+  .list .y { font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; color: var(--muted); padding-top: 2px; white-space: nowrap; }
+  .list .w { color: var(--text); }
+  .list .e { color: var(--muted); }
+  .list .cc { text-transform: uppercase; }
+  .list a { color: inherit; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
   .acc-body { padding: 18px 0 44px calc(clamp(30px, 4.4vw, 52px) * 0.94); animation: accin .35s ease both; }
   @keyframes accin { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
-  .list a { color: inherit; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
-  .list { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 15px; line-height: 1.45; }
-  .list { max-width: 980px; }
-  .list .c1 { width: 40%; }
-  .list .c2 { width: auto; }
-  .list .c3 { width: 88px; }
-  .list td { padding: 7px 24px 7px 0; vertical-align: baseline; }
-  .list tr:first-child td { padding-top: 0; }
-  .list .t { font-weight: 600; letter-spacing: -0.01em; color: var(--text); }
-  .list .note { display: block; font-weight: 400; font-size: 13px; line-height: 1.45; color: var(--muted); letter-spacing: 0; margin-top: 2px; }
-  .list .e { color: var(--muted); }
-  .list td.cc { text-transform: uppercase; }
-  .list td.y { font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; color: var(--muted); text-align: right; padding-right: 0; white-space: nowrap; }
 
   footer { display: flex; justify-content: space-between; gap: 12px; margin-top: 96px; padding-top: 14px; }
 
@@ -317,14 +307,6 @@ const portrait = "/media/about/nikhil-nagaraj.webp?v=2";
   }
   @media (max-width: 640px) {
     .topbar nav { gap: 18px; }
-    .list, .list tbody { display: block; }
-    .list colgroup { display: none; }
-      .list tr { display: grid; grid-template-columns: 1fr auto; column-gap: 16px; padding: 7px 0; }
-      .list tr:first-child { padding-top: 0; }
-    .list td, .list tr:first-child td { padding: 0; }
-    .list .t { grid-column: 1; grid-row: 1; }
-    .list td.y { grid-column: 2; grid-row: 1; }
-    .list .e { grid-column: 1 / -1; font-size: 13px; }
     .acc-body { padding-bottom: 32px; }
     footer { flex-direction: column; }
   }
