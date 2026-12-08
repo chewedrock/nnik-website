@@ -416,19 +416,6 @@ const sortedAwards = [...awards].sort(byYear);
       }
 
 
-      /* playhead along the bottom edge */
-      .playhead {
-        position: absolute;
-        left: 0;
-        bottom: 0;
-        height: 2px;
-        width: 100%;
-        background: var(--accent);
-        transform-origin: left;
-        transform: scaleX(0);
-        z-index: 2;
-      }
-
       .card-title { font-size: 19px; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; transition: color 0.2s ease; }
       .card-sub { font-size: 13px; line-height: 1.45; color: var(--muted); margin-top: 3px; }
       .card.is-active .card-title { color: var(--accent); }
@@ -491,6 +478,12 @@ const sortedAwards = [...awards].sort(byYear);
         padding: 24px;
       }
       .modal-backdrop.active { display: flex; }
+
+      /* popup open: only the glitch backdrop and the popup remain, the backdrop comes forward */
+      body.modal-open .modal-backdrop { background: rgba(0, 0, 0, 0.35); }
+      body.modal-open .backdrop.is-on .backdrop-canvas { opacity: 0.6; }
+      body.modal-open > :not(.backdrop):not(.modal-backdrop):not(.lightbox):not(script) { visibility: hidden; }
+      body.modal-open .modal-content { background: rgba(12, 12, 12, 0.84); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
       .modal-content {
         background: var(--bg);
         border: 1px solid var(--line);
@@ -652,7 +645,6 @@ const sortedAwards = [...awards].sort(byYear);
               aria-hidden="true">
             </video>
             <span class="chip">{item.year}</span>
-            <span class="playhead" aria-hidden="true"></span>
           </div>
           <div>
             <div class="card-title">{item.title}</div>
@@ -736,9 +728,8 @@ const sortedAwards = [...awards].sort(byYear);
         // ---------- per-card playback ----------
         function setup(card) {
           const video = card.querySelector('video');
-          const bar = card.querySelector('.playhead');
+          const chip = card.querySelector('.chip');
           const thumb = card.querySelector('.thumb');
-          let raf = 0;
 
           // ---------- glitch layer: applies to any poster image or clip by default ----------
           const still = thumb.querySelector('img');
@@ -788,7 +779,7 @@ const sortedAwards = [...awards].sort(byYear);
               gc.className = 'thumb-glitch';
               gc.width = 400; gc.height = 250;
               gc.setAttribute('aria-hidden', 'true');
-              thumb.insertBefore(gc, bar);
+              thumb.insertBefore(gc, chip);
               gx = gc.getContext('2d', { willReadFrequently: true });
               gImg = gx.createImageData(gc.width, gc.height);
             }
@@ -812,11 +803,6 @@ const sortedAwards = [...awards].sort(byYear);
             video.src = video.dataset.src;
           }
 
-          function tick() {
-            if (video.duration) bar.style.transform = `scaleX(${video.currentTime / video.duration})`;
-            raf = requestAnimationFrame(tick);
-          }
-
           function start() {
             card.classList.add('is-active');
             glitchStart();
@@ -825,16 +811,12 @@ const sortedAwards = [...awards].sort(byYear);
             video.play().then(() => {
               if (!card.classList.contains('is-active')) return video.pause();
               card.classList.add('is-playing');
-              cancelAnimationFrame(raf);
-              raf = requestAnimationFrame(tick);
             }).catch(() => {});
           }
 
           function stop() {
             card.classList.remove('is-active', 'is-playing');
-            cancelAnimationFrame(raf);
             glitchStop();
-            bar.style.transform = 'scaleX(0)';
             if (!video.paused) video.pause();
             thumb.style.removeProperty('--rx');
             thumb.style.removeProperty('--ry');
@@ -918,6 +900,8 @@ const sortedAwards = [...awards].sort(byYear);
         let lastFocus = null;
 
         function openModal(data) {
+          document.body.classList.add('modal-open');
+          document.dispatchEvent(new CustomEvent('project:open', { detail: data.id }));
           document.getElementById('modalTitle').textContent = data.title;
           document.getElementById('modalSub').textContent = `${data.year} · ${data.subtitle}`;
           document.getElementById('modalDesc').textContent = data.description;
@@ -1044,6 +1028,8 @@ const sortedAwards = [...awards].sort(byYear);
 
         function closeModal() {
           modal.classList.remove('active');
+          document.body.classList.remove('modal-open');
+          document.dispatchEvent(new CustomEvent('project:close'));
           document.body.style.overflow = '';
           const vid = document.getElementById('modalVideo');
           vid.replaceChildren();
@@ -1173,8 +1159,19 @@ const sortedAwards = [...awards].sort(byYear);
           video.play().catch((e) => { if (e && e.name === 'NotAllowedError') videoOk = false; });
         }, { once: true, passive: true });
 
+        // while a project popup is open, the backdrop stays on that project
+        let pinned = false;
+        document.addEventListener('project:open', (e) => {
+          pinned = true;
+          clearTimeout(cycleTimer);
+          const p = local.find((l) => l.id === e.detail);
+          if (p) load(p);
+        });
+        document.addEventListener('project:close', () => { pinned = false; cycle(); });
+
         function cycle() {
           clearTimeout(cycleTimer);
+          if (pinned) return;
           cycleTimer = setTimeout(() => {
             const i = local.indexOf(current);
             load(local[(i + 1) % local.length]);
