@@ -18,20 +18,32 @@ const projects = [
     subtitle: "Immersive audio-visual & contemporary dance",
     year: "2019–2022",
     category: "project director",
-    video: null,
-    poster: "/media/posters/if-we-vanish.jpg",
+    video: "/media/videos/if-we-vanish.mp4",
+    poster: "/media/posters/if-we-vanish.webp",
     // photos for the project popup; wide = spans both columns
     gallery: [
-      { src: "/media/gallery/if-we-vanish/iwv-1.jpg", w: 1497, h: 1000, wide: true },
-      { src: "/media/gallery/if-we-vanish/iwv-2.jpg", w: 1000, h: 1497 },
-      { src: "/media/gallery/if-we-vanish/iwv-3.jpg", w: 855, h: 1280 },
-      { src: "/media/gallery/if-we-vanish/iwv-5.jpg", w: 1280, h: 855, wide: true },
-      { src: "/media/gallery/if-we-vanish/iwv-6.jpg", w: 1280, h: 854 },
-      { src: "/media/gallery/if-we-vanish/iwv-7.jpg", w: 1280, h: 854 },
+      { src: "/media/gallery/if-we-vanish/iwv-1.webp", w: 1497, h: 1000, wide: true },
+      { src: "/media/gallery/if-we-vanish/iwv-2.webp", w: 1000, h: 1497 },
+      { src: "/media/gallery/if-we-vanish/iwv-3.webp", w: 855, h: 1280 },
+      { src: "/media/gallery/if-we-vanish/iwv-5.webp", w: 1280, h: 855, wide: true },
+      { src: "/media/gallery/if-we-vanish/iwv-6.webp", w: 1280, h: 854 },
+      { src: "/media/gallery/if-we-vanish/iwv-7.webp", w: 1280, h: 854 },
     ],
     fallbackVideo: null,
-    credits: "nikhil nagaraj, felix deufel, ronita mookerji, tobias feldmeier, aruna ganesh ram, spriha nakhare, niranjan gokhale",
+    credits: [
+      "nikhil nagaraj",
+      "felix deufel",
+      "ronita mookerji",
+      "tobias feldmeier",
+      "aruna ganesh ram",
+      "spriha nakhare",
+      "niranjan gokhale",
+    ],
     support: "supported by international coproduction fund goethe-institut & goethe-institut bangalore",
+    links: [
+      ["felix deufel", "https://felixdeufel.net/"],
+      ["goethe-institut bangalore", "https://www.goethe.de/ins/in/en/sta/ban.html"],
+    ],
     description: "if we vanish is an immersive audio-visual and contemporary dance performance presenting an artistic study about some of the most quiet and secluded places in the world. the project was initiated by nikhil nagaraj and felix deufel due to a series of audio field recordings of these isolated spots. the two sound artists, a visual artist along with a solo performer explore the aesthetic representation of these endangered soundscapes and further scout its potential of mutations, which can be caused by the impact and presence of mankind. in the performance this second layer of transforming the space and its characterisation is deriving by tracking the body and gestures of the dancer. it can be seen as the interactive variable, which interpolates in a purely natural dataset and which of course will appear in several states of awareness.\n\nwe are living in a visually dominated society, where sound, hearing and its impact is underestimated. sonic led performances perhaps reduce the audience to hearing only and thereby intensifies this sense in a situation. pure listening can cause crucial and intense experiences. those pure listening experiences are also used in medical context for therapy, like for alzheimer’s or burn out or overload of stress. we want to give the chance to experience the positive influence of naturally quiet places on health and well-being through its natural and spatial perception through our composition and performances and want to create awareness of the importance of auditory perception and the influence of its disturbance on health of humans and the environment.",
     performances: ["13.11.2021 zimmt leipzig", "14.11.2021 zimmt leipzig", "20.11.2021 city club augsburg", "11.12.2021 shoonya bangalore", "12.12.2021 shoonya bangalore", "16.12.2021 g5a warehouse mumbai", "19.12.2021 the box pune"],
   },
@@ -81,64 +93,129 @@ const projects = [
     year: "2020–2022",
     category: "sound design",
     video: "/media/videos/scrolls-and-leaves.mp4",
-    poster: "/media/posters/scrolls-and-leaves.jpg",
+    poster: "/media/posters/scrolls-and-leaves.webp",
     fallbackVideo: "https://12hz.in/wp-content/uploads/2020/10/SL1untitled.m4v",
-    credits: "written and hosted by: mary-rose abraham and gayathri vaidyanathan · sound design and 3d audio spatialisation: nikhil nagaraj, 12 hz sound laboratories",
-    support: "produced in collaboration with the archives at ncbs, with support from indiabioscience, dbt/wellcome trust india alliance and ncbs",
+    credits: [
+      "written and hosted by: mary-rose abraham and gayathri vaidyanathan",
+      "sound design and 3d audio spatialisation: nikhil nagaraj",
+    ],
+    support: [
+      "in collaboration with: the archives at ncbs",
+      "supported by: indiabioscience",
+      "dbt/wellcome trust india alliance",
+      "ncbs",
+    ],
     description: "scrolls & leaves is an immersive audio podcast featuring stories from the margins of history. there are amazing histories from the margins, from latin america, asia, africa and oceania that we rarely hear about. by scouring these historical records, we hope to find alternate ways of knowing and contextualizing our present, and to learn about lesser-known tales of triumphs, scandals, contests, excursions and exploits.\n\nthe first season is called trade winds. it explores themes centred in south asia, from the time of muziris more than 2000 years ago to european colonialism in the 20th century. season 1 begins with two documentary-style episodes on pandemics and borders, and on traditional medicine. the season is set on the indian subcontinent, and merges non-fiction storytelling with fictional soundscapes (designed by nikhil nagaraj) to immerse the listener in the past. main episodes will be released monthly, and interview-style episodes will be released biweekly. episodes 3-6 of season 1 will return in 2021.",
+    links: [
+      ["scrolls & leaves", "https://scrollsandleaves.com/"],
+      ["ncbs", "https://www.ncbs.res.in/"],
+      ["indiabioscience", "https://indiabioscience.org/"],
+      ["wellcome trust india alliance", "https://www.indiaalliance.org/"],
+    ],
     performancesLabel: "Releases",
     performances: [
       "2020–2022 · season 1: trade winds · 35 episodes in 3d sound",
       { text: "spotify", href: "https://open.spotify.com/show/2Bb9WhycQuerRZcJu0IDIh" },
       { text: "apple podcasts", href: "https://podcasts.apple.com/us/podcast/scrolls-%26-leaves%3A-world-history-podcast/id1524135867" },
-      { text: "scrollsandleaves.com", href: "https://scrollsandleaves.com/" },
     ],
     gallery: [
-      { src: "/media/gallery/scrolls-and-leaves/cholera.jpg", w: 1100, h: 888, wide: true },
-      { src: "/media/gallery/scrolls-and-leaves/hortus.jpg", w: 760, h: 609, wide: true },
+      { src: "/media/gallery/scrolls-and-leaves/cholera.webp", w: 1100, h: 888, wide: true },
+      { src: "/media/gallery/scrolls-and-leaves/hortus.webp", w: 760, h: 609, wide: true },
     ],
   },
   {
     id: "shizukesa",
     title: "Shizukesa",
-    subtitle: "Experimental sound project & silence study",
+    subtitle: "Audio-visual experiment on silence",
     year: "2020",
     category: "composition",
     video: "/media/videos/shizukesa.mp4",
-    poster: "/media/posters/shizukesa.jpg",
-    fallbackVideo: "https://12hz.in/wp-content/uploads/2020/05/t_video6170384741691293905_mod.mp4",
-    credits: "concept, field recording & sound design by nikhil nagaraj",
-    support: "12 hz sound laboratories",
-    description: "shizukesa (japanese for tranquility / serene quietness) is an experimental electroacoustic acoustic study exploring micro-dynamics, silence, and environmental reverberations in controlled acoustic spaces.",
-    performances: ["12 hz sound laboratories listening session 2020"],
+    poster: "/media/posters/shizukesa.webp",
+    fallbackVideo: null,
+    youtube: "USmPgP6B-cY",
+    gallery: [
+      { src: "/media/gallery/shizukesa/shizukesa-1.webp", w: 1100, h: 619, wide: true },
+      { src: "/media/gallery/shizukesa/shizukesa-2.webp", w: 1100, h: 619, wide: true },
+    ],
+    credits: [
+      "spatial music, field recordings & generative noise: nikhil nagaraj",
+      "generative coding & video art: vishal kumaraswamy",
+      "format: single channel video, 12m10s, 4k, binaural audio",
+    ],
+    support: "oddbird theatre and foundation",
+    links: [
+      ["vishal kumaraswamy", "https://vishalkswamy.com/shizukesa"],
+      ["oddbird theatre and foundation", "https://www.oddbird.org/"],
+    ],
+    description: "shizukesa is a collaborative experiment between nikhil nagaraj and vishal kumaraswamy. what began as a conversation about the dearth of natural silence in the urban environment contrasted with the sudden disappearance of humans in these spaces quickly turned into an opportunity to interpret both sonically and visually, our immediate surroundings and that of the city.\n\nthe work draws extensively from nikhil's bank of field recordings, generative noise textures and couples them with vishal's explorations into generative coding and video art as it invites the viewer to observe the unfolding of time and the notion of stillness during this period of uncertainty. the viewer is placed in the interstice created by the duality of spatial music and transformed urban visual impressions with no clear distinction between a beginning and an end. the work is meant to highlight the importance of auditory perception and the influence of its disturbance on health of humans and the environment.",
+    performances: ["2020 · oddbird theatre, delhi & ranga shankara, bangalore"],
   },
   {
     id: "once-upon-a-time",
     title: "Once Upon a Time",
-    subtitle: "Acoustic architecture & spatial sound",
-    year: "2020",
-    category: "sound design",
+    subtitle: "Multidisciplinary performance in 3d sound",
+    year: "2019",
+    category: "3d sound",
     video: "/media/videos/once-upon-a-time.mp4",
-    poster: "/media/posters/once-upon-a-time.jpg",
-    fallbackVideo: "https://12hz.in/wp-content/uploads/2020/01/once-upon-thumbnail_new.mp4",
-    credits: "sound design & spatial engineering by nikhil nagaraj",
-    support: "flinn works & contemporary theatre collaborations",
-    description: "an architectural sound design installation using multi-channel spatialization to reframe acoustic storytelling in unconventional performance spaces.",
-    performances: ["international touring exhibition 2020"],
+    poster: "/media/posters/once-upon-a-time.webp",
+    fallbackVideo: null,
+    gallery: [
+      { src: "/media/gallery/once-upon-a-time/ouat-12.webp", w: 1100, h: 733, wide: true },
+      { src: "/media/gallery/once-upon-a-time/ouat-2.webp", w: 1100, h: 733 },
+      { src: "/media/gallery/once-upon-a-time/ouat-37.webp", w: 1100, h: 733 },
+    ],
+    credits: [
+      "created by: pia bunglowala",
+      "artists: pia bunglowala and gagan kumar",
+      "sound design & composition: nikhil nagaraj",
+      "design, planning and playback with a custom 3d sound rendering system: nikhil nagaraj",
+      "photos: © serendipity arts festival",
+    ],
+    description: "once upon a time is a concept that brings together multiple art forms under one roof: dance, storytelling, music, craft, puppetry, illustration and magic. the theme unfolds in a household space, and travels with three dance artistes, each supported by a unique collaborator, narrating a known fairy tale in an unfamiliar fashion.",
+    performances: [{ text: "serendipity arts festival 2019 · old pwd complex, panjim, india", href: "https://www.serendipityartsfestival.com/once-upon-a-time-86" }],
   },
   {
     id: "eidgah-ke-jinnat",
     title: "Eidgah ke Jinnat",
-    subtitle: "Theatrical sound design",
+    subtitle: "Theatre sound design & composition",
     year: "2019",
     category: "sound design",
     video: "/media/videos/eidgah-ke-jinnat.mp4",
-    poster: null,
-    fallbackVideo: "https://12hz.in/wp-content/uploads/2020/01/EKJ-thumbnail3.mp4",
-    credits: "sound designer: nikhil nagaraj | bhasha centre for performing arts",
-    support: "bhasha centre for performing arts",
-    description: "comprehensive theatrical sound design for the acclaimed stage adaptation of eidgah ke jinnat. blending visceral atmospheric textures, emotional scoring, and dynamic live spatial cues.",
-    performances: ["national theatre tour (india) 2019"],
+    poster: "/media/posters/eidgah-ke-jinnat.webp",
+    fallbackVideo: null,
+    // album tracks in order; played one at a time in the compact player (no inner scrolling)
+    tracks: [
+      { id: "1do0QbTAAuAv8nFDU2wTdJ", title: "Ko" },
+      { id: "4XcvmhV3VlWplu5S6lyDOX", title: "Parvz" },
+      { id: "3XjM5wgh6vIQ579x5MRIs8", title: "Te" },
+      { id: "0k21EvEDhOhACo9Y0J40Wj", title: "Osh" },
+      { id: "47TsKtwaUtYDVqfuYwSKb6", title: "At" },
+      { id: "3pgaEVlYYfWZaN2xZYCYTq", title: "Si" },
+      { id: "2mIClqEmeT2XXY4by1AtF4", title: "Hu" },
+      { id: "3zlwbW7QgEUYiVhlNJ2dVp", title: "Sho" },
+    ],
+    gallery: [
+      { src: "/media/gallery/eidgah-ke-jinnat/ekj-2.webp", w: 1100, h: 733, wide: true },
+      { src: "/media/gallery/eidgah-ke-jinnat/ekj-1.webp", w: 733, h: 1100 },
+      { src: "/media/gallery/eidgah-ke-jinnat/ekj-3.webp", w: 1100, h: 733 },
+    ],
+    credits: [
+      "written and directed by: abhishek majumdar",
+      "sound design and composition: nikhil nagaraj",
+      "system design, playback, custom dsp and quadraphonic rendering: nikhil nagaraj",
+      "photos: © serendipity arts festival and the lumiere project",
+    ],
+    support: [
+      "bhasha centre for performing arts",
+      "commissioned by jawahar kala kendra",
+    ],
+    description: "bhasha centre's premier production commissioned by jawahar kala kendra is eidgah ke jinnat. this is the first hindi production of the play and features an ensemble cast mostly from rajasthan, india.\n\nashrafi and bilal are orphaned siblings stranded and defined by the troubles in kashmir. 18 year old bilal is the pride of the region, part of a teenage football team set for great heights, and pushed to the limits by the violence around them. haunted by hope, his sister is caught in the past, and bilal is torn between escaping the myths of war and the cycles of resistance. interweaving true stories and testimonies with islamic storytelling, the play paints a magical portrait of a generation of radicalised kids, and a beautiful landscape lost to conflict.",
+    links: [
+      ["bhasha centre", "https://www.facebook.com/bhashacentre"],
+      ["eidgah ke jinnat", "https://open.spotify.com/album/1GmDH36Ah6RQfTKlc61C5A"],
+      ["serendipity arts festival", "https://www.serendipityartsfestival.com/"],
+    ],
+    performances: [],
   },
   {
     id: "zllll",
@@ -147,10 +224,9 @@ const projects = [
     year: "2020",
     category: "experiment",
     video: "/media/videos/zllll.mp4",
-    poster: "/media/posters/zllll.jpg",
+    poster: "/media/posters/zllll.webp",
     fallbackVideo: "https://12hz.in/wp-content/uploads/2020/01/zlll-thumbnail_new.mp4",
-    credits: "generative audio & sound art by nikhil nagaraj",
-    support: "12 hz sound laboratories",
+    credits: ["generative audio & sound art: nikhil nagaraj"],
     description: "an experimental sound synthesis project using low-frequency oscillation (lfo) manipulation, custom feedback loops, and sub-bass resonance research.",
     performances: ["experimental sound archive 2020"],
   },
@@ -161,9 +237,9 @@ const projects = [
     year: "2020",
     category: "3d sound",
     video: "/media/videos/the-threshold.mp4",
-    poster: "/media/posters/the-threshold.jpg",
+    poster: "/media/posters/the-threshold.webp",
     fallbackVideo: "https://12hz.in/wp-content/uploads/2020/01/threshold-thumbnail_new.mp4",
-    credits: "3d sound design & live audio mix by nikhil nagaraj",
+    credits: ["3d sound design & live audio mix: nikhil nagaraj"],
     support: "the threshold ensemble",
     description: "an immersive 3d spatial audio concert experience, placing audience members in the center of multi-layered vocal, instrumental, and electronic soundscapes.",
     performances: ["live 3d concert series 2020"],
@@ -175,32 +251,60 @@ const projects = [
     year: "2020",
     category: "3d sound",
     video: "/media/videos/songs-of-sleep.mp4",
-    poster: "/media/posters/songs-of-sleep.jpg",
+    poster: "/media/posters/songs-of-sleep.webp",
     fallbackVideo: null,
-    credits: "artists: deepthi bhaskar, akash narendran · 3d binaural audio: nikhil nagaraj, 12 hz sound laboratories · poster: natalia rebecca isaac",
-    support: "12 hz sound laboratories",
+    credits: [
+      "artists: deepthi bhaskar, akash narendran",
+      "3d binaural audio: nikhil nagaraj",
+      "poster: natalia rebecca isaac",
+    ],
     description: "an intimate show of lullabies from across india. inviting you to put to bed the worries off the top of your head for now: your expectations, disappointments, and even your resolutions and high points.\n\nthis time, a new and heightened listening experience, with songs of sleep creating a hyper-realistic soundscape in 3d binaural audio.",
     performances: ["28.11.2020 streaming live from bangalore, india"],
   },
   {
     id: "i-am-not-here",
     title: "I Am Not Here",
-    subtitle: "Goethe-Institut sound production",
+    subtitle: "Theatre sound design & composition",
     year: "2018",
     category: "sound design",
     video: "/media/videos/i-am-not-here.mp4",
-    poster: null,
-    fallbackVideo: "https://12hz.in/wp-content/uploads/2020/01/i-am-not-here-trailer.mp4",
-    credits: "sound design: nikhil nagaraj | director: deepika arwind",
+    poster: "/media/posters/i-am-not-here.webp",
+    fallbackVideo: null,
+    bandcampAlbum: "1284040462",
+    tracks: [
+      { id: "1347355579", title: "Satish, I Love You" },
+      { id: "3511060146", title: "The Solo" },
+      { id: "2990574862", title: "Lotus Pond" },
+      { id: "1210135405", title: "Fish In The Pond" },
+    ],
+    gallery: [
+      { src: "/media/gallery/i-am-not-here/ianh-1.webp", w: 1100, h: 733, wide: true },
+      { src: "/media/gallery/i-am-not-here/ianh-2.webp", w: 779, h: 1080 },
+    ],
+    credits: [
+      "director: deepika arwind",
+      "performers: sharanya ramprakash, ronita mookerji",
+      "sound design and composition: nikhil nagaraj, pallavi md",
+      "system design, playback operation, custom dsp and quadraphonic rendering: nikhil nagaraj",
+      "photos: © aparna nori",
+    ],
     support: "goethe-institut bangalore",
-    description: "sound design for deepika arwind's critically acclaimed production i am not here. a stark, high-tension acoustic landscape exploring presence, vulnerability, and sound dynamics.",
+    links: [
+      ["i am not here", "https://nikhilnagaraj.bandcamp.com/album/i-am-not-here-original-theatre-soundtrack-2"],
+      ["aparna nori", "http://aparnanori.com/"],
+      ["goethe-institut bangalore", "https://www.goethe.de/ins/in/en/sta/ban.html"],
+    ],
+    description: "\"i am not here\" is designed as an 8-step guide in how to censor women's writing. in parts dark, funny and brutal, the dance-theatre production looks at the subtle, almost-invisible and insidious ways in which women's writing has often been flicked to the fringes. women sit uncomfortably just out of the history of literature, while their male counterparts are accorded the status of geniuses, rebels and folk-heroes.",
     performances: ["goethe-institut / national tour 2018-2019"],
   }
 ];
 // latest first; ranges sort by end year, then start year
 const yr = (y) => y.split(/[–-]/).map(Number);
 const byYear = (a, b) => { const [as, ae = as] = yr(a.year), [bs, be = bs] = yr(b.year); return be - ae || bs - as; };
-const sortedProjects = [...projects].sort(byYear);
+// media is cached for a week: bump this when a clip or poster is replaced under the same name
+const MEDIA_V = "9";
+const bust = (u) => (u && u.startsWith('/media/') ? `${u}?v=${MEDIA_V}` : u);
+const sortedProjects = [...projects].sort(byYear).map((p) => ({ ...p, video: bust(p.video), poster: bust(p.poster) }));
 const sortedAwards = [...awards].sort(byYear);
 ---
 
@@ -209,14 +313,18 @@ const sortedAwards = [...awards].sort(byYear);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>nikhil nagaraj · sound designer | spatial audio</title>
+    <title>nikhil nagaraj · sound designer, spatial audio</title>
     <meta name="description" content="Nikhil Nagaraj is a sound designer working in spatial audio, based in Bangalore." />
     <link rel="icon" href="/favicon.ico?v=7" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=7" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=7" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+    <!-- self-hosted variable fonts (latin), no render-blocking trip to google -->
+    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <style is:inline>
+      @font-face { font-family: 'Inter'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/fonts/inter-latin.woff2) format('woff2'); }
+      @font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 100 800; font-display: swap; src: url(/fonts/jetbrains-mono-latin.woff2) format('woff2'); }
+    </style>
     <link rel="prefetch" href="/contact" />
     <style is:global>
       :root {
@@ -304,7 +412,6 @@ const sortedAwards = [...awards].sort(byYear);
         opacity: 0; transition: opacity 1.2s ease;
       }
       .backdrop.is-on .backdrop-canvas { opacity: 0.34; }
-      .backdrop-canvas { filter: brightness(0.72) contrast(1.15); }
       .backdrop-lines {
         position: absolute; inset: 0;
         background:
@@ -335,7 +442,7 @@ const sortedAwards = [...awards].sort(byYear);
         overflow: hidden;
         background: var(--surface);
         transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-        transition: transform 0.25s ease-out;
+        transition: transform 0.4s ease-out;
         will-change: transform;
       }
 
@@ -361,6 +468,7 @@ const sortedAwards = [...awards].sort(byYear);
         transition: opacity 0.35s ease, transform 0.6s ease;
       }
 
+      .card.is-active .thumb { transition: transform 0.08s linear; }
       .card.is-active .thumb img { filter: none; transform: scale(1.04); }
       .card.is-playing .thumb video { opacity: 1; transform: scale(1.04); }
 
@@ -435,10 +543,12 @@ const sortedAwards = [...awards].sort(byYear);
         letter-spacing: 0.06em;
         text-transform: lowercase;
         opacity: 0;
-        transform: translate(-50%, -50%) scale(0.6);
-        transition: opacity 0.15s ease, transform 0.15s ease;
+        will-change: transform;
+        transform: translate3d(var(--cx, 0px), var(--cy, 0px), 0) translate(-50%, -50%) scale(var(--cs, 0.6));
+        transition: opacity 0.15s ease, --cs 0.15s ease;
       }
-      .cursor.is-on { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+      .cursor.is-on { opacity: 1; --cs: 1; }
+      @property --cs { syntax: '<number>'; inherits: false; initial-value: 0.6; }
 
       /* ---------- awards: compact table, after Schubert's works list ---------- */
       .awards { margin-top: 58px; width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.5; }
@@ -524,6 +634,11 @@ const sortedAwards = [...awards].sort(byYear);
       .modal-section { margin-top: 32px; }
       .modal-section .mono { margin-bottom: 8px; color: var(--accent); }
       .modal-text { font-size: 15px; line-height: 1.5; color: #d6d4cf; white-space: pre-line; }
+      .credit-line { display: block; }
+      .credit-line + .credit-line { margin-top: 10px; }
+      .modal-text a.ext, .performance-list a.ext { color: inherit; text-decoration: underline; text-decoration-color: #3a3a3a; text-underline-offset: 3px; transition: text-decoration-color .2s ease, color .2s ease; }
+      .modal-text a.ext:hover, .modal-text a.ext:focus-visible { color: var(--accent); text-decoration-color: var(--accent); }
+      .credit-line .role { display: block; margin-bottom: 2px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; color: var(--muted); }
       /* photos: plain archive grid, b&w at rest, colour on hover (like the thumbnails) */
       .modal-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
       .modal-photos button { position: relative; display: block; padding: 0; border: 0; background: #000; cursor: zoom-in; overflow: hidden; }
@@ -550,6 +665,7 @@ const sortedAwards = [...awards].sort(byYear);
       /* spotify player dressed like the thumbnails: b&w + scanlines at rest, colour on hover */
       .sp-player { position: relative; background: var(--bg); overflow: hidden; }
       .sp-player iframe { display: block; width: 100%; height: 152px; border: 0; background: var(--bg); filter: grayscale(1) contrast(1.05) brightness(0.9); transition: filter 0.4s ease; }
+      .sp-player.is-bc iframe { height: 120px; }
       .sp-player::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0,0,0,.16) 0 1px, transparent 1px 3px); transition: opacity .3s ease; }
       .sp-player:hover iframe, .sp-player:focus-within iframe { filter: none; }
       .sp-player:hover::after, .sp-player:focus-within::after { opacity: 0; }
@@ -564,6 +680,20 @@ const sortedAwards = [...awards].sort(byYear);
       .episode-list button:hover, .episode-list button:focus-visible { color: var(--text); }
       .episode-list button[aria-current="true"] { color: var(--accent); }
       .episode-list button[aria-current="true"] .n { color: var(--accent); }
+      /* album tracklist: a compact grid that reads as the bottom of the player */
+      .episode-list.is-tracks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 0; padding: 6px; background: #101010; border-top: 1px solid #1a1a1a; }
+      .episode-list.is-tracks button { gap: 8px; padding: 7px 8px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; line-height: 1.3; align-items: center; transition: color .2s ease, background .2s ease; }
+      .episode-list.is-tracks button .n { min-width: 0; color: #555; }
+      .episode-list.is-tracks button:hover, .episode-list.is-tracks button:focus-visible { background: #1b1b1b; }
+      .episode-list.is-tracks button[aria-current="true"] { background: rgba(125, 255, 155, 0.07); }
+      .episode-list.is-tracks button[aria-current="true"]::before { content: "▸"; color: var(--accent); margin-right: -2px; }
+      .episode-list.is-eps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .episode-list.is-eps button .n { min-width: 2ch; flex: none; }
+      .episode-list.is-eps button .t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .episode-list.is-tracks.is-open li.is-extra { display: block; }
+      .episode-list.is-tracks + .ep-more { display: block; width: 100%; margin-top: 0; padding: 8px 14px 10px; background: #101010; text-align: left; }
+      @media (max-width: 560px) { .episode-list.is-eps { grid-template-columns: minmax(0, 1fr); } }
+      @media (max-width: 560px) { .episode-list.is-tracks:not(.is-eps) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
       .performance-list { list-style: none; }
       .performance-list a.ext { text-decoration: underline; text-decoration-color: #3a3a3a; text-underline-offset: 3px; }
@@ -618,11 +748,11 @@ const sortedAwards = [...awards].sort(byYear);
     <h1 class="name"><span class="br" aria-hidden="true">[</span>Nikhil Nagaraj<span class="br" aria-hidden="true">]</span></h1>
 
     <div class="intro">
-      <p>Sound designer | spatial audio.<br /><span class="formats">Based in Bangalore.</span></p>
+      <p>Sound designer, spatial audio.<br /><span class="formats">Based in Bangalore.</span></p>
     </div>
 
     <main class="grid" id="works">
-      {sortedProjects.map((item) => (
+      {sortedProjects.map((item, i) => (
         <a
           href={`#${item.id}`}
           class="card project-card"
@@ -630,7 +760,7 @@ const sortedAwards = [...awards].sort(byYear);
           data-project={JSON.stringify(item)}>
           <div class="thumb">
             {item.poster ? (
-              <img src={item.poster} alt="" loading="lazy" decoding="async" />
+              <img src={item.poster} alt="" width="800" height="530" loading={i < 3 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} decoding="async" />
             ) : (
               <div class="placeholder" aria-hidden="true">{item.title}</div>
             )}
@@ -718,12 +848,76 @@ const sortedAwards = [...awards].sort(byYear);
     </div>
 
     <script is:inline>
+      // Shared GPU glitch renderer (WebGL). The old version did the glitch per pixel in JavaScript
+      // and read every frame back from the canvas, which starved the page while hovering.
+      window.nnGlitch = function (canvas) {
+        const gl = canvas.getContext('webgl', { alpha: false, antialias: false, depth: false, premultipliedAlpha: false, preserveDrawingBuffer: false, powerPreference: 'low-power' });
+        if (!gl) return null;
+        const vs = 'attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}';
+        const fs = [
+          'precision mediump float;varying vec2 v;uniform sampler2D t;',
+          'uniform vec2 sc,of,res;uniform float sp,sd,bu,rl,mo,br,ct,gr,dm;',
+          'float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}',
+          'vec3 tx(vec2 u){return texture2D(t,clamp(u,0.,1.)*sc+of).rgb;}',
+          'void main(){',
+          ' vec2 px=floor(v*res);float y=px.y;float sh=0.;',
+          ' if(bu>.5){float b=floor(y/(2.+floor(h(vec2(sd,3.))*12.)));if(h(vec2(b,sd))<.4)sh=floor((h(vec2(b,sd+1.))-.5)*70.);}',
+          ' float inr=step(abs(y-rl),6.);sh+=inr*floor(h(vec2(y,sd+2.))*8.);',
+          ' vec2 uv=(vec2(clamp(px.x+sh,0.,res.x-1.),y)+.5)/res;vec2 d=vec2(sp/res.x,0.);',
+          ' vec3 a=tx(uv+d),g=tx(uv),b=tx(uv-d);vec3 c;',
+          ' if(mo>.5){vec3 w=vec3(.3,.59,.11);c=(vec3(dot(a,w),dot(g,w),dot(b,w))*br-.5)*ct+.5;}else c=vec3(a.r,g.g,b.b);',
+          ' c=c*(mod(y,3.)<1.?dm:1.)+(h(px+sd)-.5)*gr/255.+inr*26./255.;',
+          ' gl_FragColor=vec4(c,1.);}'
+        ].join('\n');
+        function sh(type, src) { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; }
+        const pr = gl.createProgram();
+        gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr);
+        if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null;
+        gl.useProgram(pr);
+        gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+        const al = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(al); gl.vertexAttribPointer(al, 2, gl.FLOAT, false, 0, 0);
+        gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+        [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]].forEach(([k, val]) => gl.texParameteri(gl.TEXTURE_2D, k, val));
+        const U = {}; ['sc', 'of', 'res', 'sp', 'sd', 'bu', 'rl', 'mo', 'br', 'ct', 'gr', 'dm'].forEach((n) => { U[n] = gl.getUniformLocation(pr, n); });
+        let lastEl = null, lastT = -1;
+        // o: { zoom, panX, panY (canvas px), split, burst, roll, mono, bright, contrast, grain, dim }
+        return function render(el, ew, eh, o) {
+          const W = canvas.width, H = canvas.height;
+          // upload only when the picture changed: a new source, or a new video frame
+          const vt = el.tagName === 'VIDEO' ? (el.getVideoPlaybackQuality ? el.getVideoPlaybackQuality().totalVideoFrames : el.currentTime) : 0;
+          if (el !== lastEl || vt !== lastT) {
+            try { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, el); } catch (e) { return false; }
+            lastEl = el; lastT = vt;
+          }
+          const s = Math.max(W / ew, H / eh) * (o.zoom || 1), dw = ew * s, dh = eh * s;
+          const dx = (W - dw) / 2 + (o.panX || 0), dy = (H - dh) / 2 + (o.panY || 0);
+          gl.viewport(0, 0, W, H);
+          gl.uniform2f(U.sc, W / dw, H / dh); gl.uniform2f(U.of, -dx / dw, -dy / dh); gl.uniform2f(U.res, W, H);
+          gl.uniform1f(U.sp, o.split || 1); gl.uniform1f(U.sd, Math.random() * 100); gl.uniform1f(U.bu, o.burst ? 1 : 0);
+          gl.uniform1f(U.rl, o.roll == null ? -99 : o.roll); gl.uniform1f(U.mo, o.mono ? 1 : 0);
+          gl.uniform1f(U.br, o.bright || 1); gl.uniform1f(U.ct, o.contrast || 1); gl.uniform1f(U.gr, o.grain || 0); gl.uniform1f(U.dm, o.dim || 1);
+          gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+          return true;
+        };
+      };
+    </script>
+
+    <script is:inline>
       document.addEventListener('DOMContentLoaded', () => {
         const cards = Array.from(document.querySelectorAll('.project-card'));
         const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
         const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const saveData = navigator.connection && navigator.connection.saveData;
         const cursor = document.querySelector('.cursor');
+        // one shared GPU canvas for the thumbnail glitch, moved into whichever card is active
+        let thumbGL = null;
+        if (!reduceMotion) {
+          const c = document.createElement('canvas');
+          c.className = 'thumb-glitch'; c.width = 288; c.height = 180; c.setAttribute('aria-hidden', 'true');
+          const render = window.nnGlitch && window.nnGlitch(c);
+          if (render) thumbGL = { canvas: c, render, owner: null };
+        }
 
         // ---------- per-card playback ----------
         function setup(card) {
@@ -733,7 +927,7 @@ const sortedAwards = [...awards].sort(byYear);
 
           // ---------- glitch layer: applies to any poster image or clip by default ----------
           const still = thumb.querySelector('img');
-          let gc = null, gx = null, gRaf = 0, gLast = 0, gBurst = 0, gDead = false, gImg = null;
+          let gRaf = 0, gLast = 0, gBurst = 0;
           function glitchSource() {
             if (video.src && !video.paused && video.readyState >= 2 && video.videoWidth) return [video, video.videoWidth, video.videoHeight];
             if (still && still.complete && still.naturalWidth) return [still, still.naturalWidth, still.naturalHeight];
@@ -741,48 +935,22 @@ const sortedAwards = [...awards].sort(byYear);
           }
           function glitchFrame(t) {
             gRaf = requestAnimationFrame(glitchFrame);
-            if (t - gLast < 1000 / 18) return;
+            if (t - gLast < 1000 / 24) return;
             gLast = t;
             const src = glitchSource();
             if (!src) return;
-            const [el, sw, sh] = src, W = gc.width, H = gc.height;
-            const sc = Math.max(W / sw, H / sh), dw = sw * sc, dh = sh * sc;
-            gx.drawImage(el, (W - dw) / 2, (H - dh) / 2, dw, dh);
-            let d;
-            try { d = gx.getImageData(0, 0, W, H).data; } catch (e) { gDead = true; glitchStop(); return; }
-            if (gBurst === 0 && Math.random() < 0.07) gBurst = 2 + ((Math.random() * 5) | 0);
-            const g = gBurst > 0;
-            const split = g ? 3 + ((Math.random() * 8) | 0) : 1;
-            const o = gImg.data;
-            let shift = 0, band = 0;
-            for (let y = 0; y < H; y++) {
-              if (g && band-- <= 0) { band = (Math.random() * 12) | 0; shift = Math.random() < 0.4 ? ((Math.random() - 0.5) * 70) | 0 : 0; }
-              const row = y * W, dim = y % 3 === 0 ? 0.78 : 1;
-              for (let x = 0; x < W; x++) {
-                const xs = Math.min(W - 1, Math.max(0, x + shift));
-                const xr = Math.min(W - 1, xs + split), xb = Math.max(0, xs - split);
-                const k = (row + x) * 4, n = (Math.random() - 0.5) * 22;
-                o[k] = d[(row + xr) * 4] * dim + n;
-                o[k + 1] = d[(row + xs) * 4 + 1] * dim + n;
-                o[k + 2] = d[(row + xb) * 4 + 2] * dim + n;
-                o[k + 3] = 255;
-              }
-            }
+            if (gBurst === 0 && Math.random() < 0.06) gBurst = 3 + ((Math.random() * 6) | 0);
+            const ok = thumbGL.render(src[0], src[1], src[2], { split: gBurst > 0 ? 3 + ((Math.random() * 8) | 0) : 1, burst: gBurst > 0, grain: 22, dim: 0.78 });
             if (gBurst > 0) gBurst--;
-            gx.putImageData(gImg, 0, 0);
-            card.classList.add('is-glitch');
+            if (ok && !card.classList.contains('is-glitch')) card.classList.add('is-glitch');
           }
           function glitchStart() {
-            if (reduceMotion || gDead) return;
-            if (!gc) {
-              gc = document.createElement('canvas');
-              gc.className = 'thumb-glitch';
-              gc.width = 400; gc.height = 250;
-              gc.setAttribute('aria-hidden', 'true');
-              thumb.insertBefore(gc, chip);
-              gx = gc.getContext('2d', { willReadFrequently: true });
-              gImg = gx.createImageData(gc.width, gc.height);
+            if (reduceMotion || !thumbGL) return;
+            if (thumbGL.canvas.parentNode !== thumb) {
+              if (thumbGL.owner) thumbGL.owner();
+              thumb.insertBefore(thumbGL.canvas, chip);
             }
+            thumbGL.owner = glitchStop;
             gBurst = 6;
             cancelAnimationFrame(gRaf);
             gRaf = requestAnimationFrame(glitchFrame);
@@ -829,16 +997,25 @@ const sortedAwards = [...awards].sort(byYear);
             card.addEventListener('pointerenter', start);
             card.addEventListener('pointerleave', stop);
 
-            thumb.addEventListener('pointermove', (e) => {
-              const r = thumb.getBoundingClientRect();
-              const x = (e.clientX - r.left) / r.width;
-              const y = (e.clientY - r.top) / r.height;
+            // read the pointer on move, write styles once per frame
+            let rect = null, px = 0, py = 0, tiltRaf = 0;
+            thumb.addEventListener('pointerenter', () => { rect = thumb.getBoundingClientRect(); });
+            addEventListener('scroll', () => { rect = null; }, { passive: true });
+            function tilt() {
+              tiltRaf = 0;
+              if (!rect) rect = thumb.getBoundingClientRect();
+              const x = (px - rect.left) / rect.width;
+              const y = (py - rect.top) / rect.height;
               thumb.style.setProperty('--mx', `${x * 100}%`);
               thumb.style.setProperty('--my', `${y * 100}%`);
               if (!reduceMotion) {
                 thumb.style.setProperty('--ry', `${(x - 0.5) * 6}deg`);
                 thumb.style.setProperty('--rx', `${(0.5 - y) * 6}deg`);
               }
+            }
+            thumb.addEventListener('pointermove', (e) => {
+              px = e.clientX; py = e.clientY;
+              if (!tiltRaf) tiltRaf = requestAnimationFrame(tilt);
             });
           }
 
@@ -848,21 +1025,42 @@ const sortedAwards = [...awards].sort(byYear);
 
         cards.forEach(setup);
 
+        // desktop: once the page has settled, quietly fetch the small hover clips so hovering starts instantly
+        if (canHover && !saveData && !reduceMotion) {
+          const warm = () => {
+            const vids = cards.map((c) => c.querySelector('video')).filter((v) => v && !v.src && v.dataset.src);
+            let k = 0;
+            const next = () => {
+              const v = vids[k++];
+              if (!v) return;
+              if (!v.src) { v.preload = 'auto'; v.src = v.dataset.src; }
+              let done = false;
+              const go = () => { if (!done) { done = true; next(); } };
+              v.addEventListener('canplaythrough', go, { once: true });
+              v.addEventListener('error', go, { once: true });
+              setTimeout(go, 4000);
+            };
+            next();
+          };
+          const idle = window.requestIdleCallback || ((f) => setTimeout(f, 1500));
+          if (document.readyState === 'complete') idle(warm); else addEventListener('load', () => idle(warm), { once: true });
+        }
+
         // ---------- floating "view" label ----------
         if (canHover && cursor) {
           let cx = 0, cy = 0, tx = 0, ty = 0, moving = false;
           function follow() {
-            cx += (tx - cx) * 0.25;
-            cy += (ty - cy) * 0.25;
-            cursor.style.left = `${cx}px`;
-            cursor.style.top = `${cy}px`;
+            cx = tx;
+            cy = ty;
+            cursor.style.setProperty('--cx', `${cx}px`);
+            cursor.style.setProperty('--cy', `${cy}px`);
             if (Math.abs(tx - cx) > 0.5 || Math.abs(ty - cy) > 0.5) requestAnimationFrame(follow);
             else moving = false;
           }
           document.querySelectorAll('.thumb').forEach((t) => {
             t.addEventListener('pointerenter', (e) => {
               cx = tx = e.clientX; cy = ty = e.clientY;
-              cursor.style.left = `${cx}px`; cursor.style.top = `${cy}px`;
+              cursor.style.setProperty('--cx', `${cx}px`); cursor.style.setProperty('--cy', `${cy}px`);
               cursor.classList.add('is-on');
             });
             t.addEventListener('pointerleave', () => cursor.classList.remove('is-on'));
@@ -904,9 +1102,44 @@ const sortedAwards = [...awards].sort(byYear);
           document.dispatchEvent(new CustomEvent('project:open', { detail: data.id }));
           document.getElementById('modalTitle').textContent = data.title;
           document.getElementById('modalSub').textContent = `${data.year} · ${data.subtitle}`;
-          document.getElementById('modalDesc').textContent = data.description;
-          document.getElementById('modalCredits').textContent = data.credits;
-          document.getElementById('modalSupport').textContent = data.support;
+          // names in the text link out, each only at its first mention in the popup
+          const linkTodo = (data.links || []).map(([t, href]) => ({ t: t.toLowerCase(), href }));
+          const linkify = (el, text) => {
+            el.textContent = '';
+            let rest = String(text);
+            while (rest) {
+              let hit = null, at = Infinity;
+              for (const l of linkTodo) { const i = rest.toLowerCase().indexOf(l.t); if (i >= 0 && i < at) { at = i; hit = l; } }
+              if (!hit) { el.append(rest); break; }
+              linkTodo.splice(linkTodo.indexOf(hit), 1);
+              el.append(rest.slice(0, at));
+              const a = document.createElement('a');
+              a.href = hit.href; a.target = '_blank'; a.rel = 'noopener'; a.className = 'ext';
+              a.textContent = rest.slice(at, at + hit.t.length);
+              el.append(a);
+              rest = rest.slice(at + hit.t.length);
+            }
+          };
+          linkify(document.getElementById('modalDesc'), data.description);
+          // credits and support: one line each; "role: names" gets a quiet mono role label
+          const fillLines = (id, v) => {
+            const el = document.getElementById(id);
+            const lines = (Array.isArray(v) ? v : v ? [v] : []).filter(Boolean);
+            el.replaceChildren(...lines.map((l) => {
+              const row = document.createElement('div');
+              row.className = 'credit-line';
+              const i = l.indexOf(': ');
+              if (i > 0) {
+                const r = document.createElement('span'); r.className = 'role'; r.textContent = l.slice(0, i);
+                const n = document.createElement('span'); linkify(n, l.slice(i + 2));
+                row.append(r, n);
+              } else linkify(row, l);
+              return row;
+            }));
+            el.closest('.modal-section').hidden = lines.length === 0;
+          };
+          fillLines('modalCredits', data.credits);
+          fillLines('modalSupport', data.support);
           const list = document.getElementById('modalPerformances');
           const frag = document.createDocumentFragment();
           document.getElementById('modalPerfLabel').textContent = data.performancesLabel || 'performances & exhibitions';
@@ -918,10 +1151,11 @@ const sortedAwards = [...awards].sort(byYear);
               a.className = 'ext';
               a.textContent = p.text;
               li.appendChild(a);
-            } else li.textContent = p;
+            } else linkify(li, p);
             frag.appendChild(li);
           });
           list.replaceChildren(frag);
+          list.closest('.modal-section').hidden = data.performances.length === 0;
           const photosSec = document.getElementById('modalPhotosSection');
           const photos = document.getElementById('modalPhotos');
           const gal = Array.isArray(data.gallery) ? data.gallery : [];
@@ -940,35 +1174,41 @@ const sortedAwards = [...awards].sort(byYear);
           photosSec.hidden = gal.length === 0;
           const audSec = document.getElementById('modalAudioSection');
           const aud = document.getElementById('modalAudio');
-          if (data.spotifyShow || (data.episodes && data.episodes.length)) {
+          if (data.spotifyShow || (data.episodes && data.episodes.length) || (data.tracks && data.tracks.length)) {
             const sf = document.createElement('iframe');
-            const embed = (kind, id) => `https://open.spotify.com/embed/${kind}/${encodeURIComponent(id)}?theme=0`;
-            const eps = data.episodes || [];
-            sf.src = eps.length ? embed('episode', eps[0].id) : embed('show', data.spotifyShow);
-            sf.title = `${data.title}, podcast on spotify`;
+            // spotify by default; a bandcamp album uses bandcamp's slim player, started on the chosen track
+            const bc = data.bandcampAlbum ? encodeURIComponent(data.bandcampAlbum) : null;
+            const embed = bc
+              ? (kind, id) => `https://bandcamp.com/EmbeddedPlayer/album=${bc}/size=large/bgcol=333333/linkcol=7dff9b/tracklist=false/artwork=small/track=${encodeURIComponent(id)}/transparent=true/`
+              : (kind, id) => `https://open.spotify.com/embed/${kind}/${encodeURIComponent(id)}?theme=0`;
+            const isAlbum = !!(data.tracks && data.tracks.length);
+            const eps = isAlbum ? data.tracks : data.episodes || [];
+            const kind = isAlbum ? 'track' : 'episode';
+            sf.src = eps.length ? embed(kind, eps[0].id) : embed('show', data.spotifyShow);
+            sf.title = `${data.title}, ${isAlbum ? 'soundtrack' : 'podcast'} on ${bc ? 'bandcamp' : 'spotify'}`;
             sf.loading = 'lazy';
             sf.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
             const wrapP = document.createElement('div');
-            wrapP.className = 'sp-player';
+            wrapP.className = bc ? 'sp-player is-bc' : 'sp-player';
             wrapP.appendChild(sf);
             const kids = [wrapP];
             const SHOW = 8;
             if (eps.length) {
               const ul = document.createElement('ul');
-              ul.className = 'episode-list';
+              ul.className = isAlbum ? 'episode-list is-tracks' : 'episode-list is-tracks is-eps';
               eps.forEach((ep, i) => {
                 const li = document.createElement('li');
                 const b = document.createElement('button');
                 b.type = 'button';
-                const n = document.createElement('span'); n.className = 'n'; n.textContent = String(eps.length - i).padStart(2, '0');
-                const t = document.createElement('span'); t.textContent = ep.title;
+                const n = document.createElement('span'); n.className = 'n'; n.textContent = String(isAlbum ? i + 1 : eps.length - i).padStart(2, '0');
+                const t = document.createElement('span'); t.className = 't'; t.textContent = ep.title; b.title = ep.title;
                 b.append(n, t);
                 if (i === 0) b.setAttribute('aria-current', 'true');
                 if (i >= SHOW) li.className = 'is-extra';
                 b.addEventListener('click', () => {
                   ul.querySelectorAll('[aria-current]').forEach((x) => x.removeAttribute('aria-current'));
                   b.setAttribute('aria-current', 'true');
-                  sf.src = embed('episode', ep.id);
+                  sf.src = embed(kind, ep.id);
                 });
                 li.appendChild(b); ul.appendChild(li);
               });
@@ -977,7 +1217,7 @@ const sortedAwards = [...awards].sort(byYear);
                 const more = document.createElement('button');
                 more.type = 'button';
                 more.className = 'ep-more mono';
-                const label = (open) => `<span class="br">[</span>${open ? 'fewer episodes' : `all ${eps.length} episodes`}<span class="br">]</span>`;
+                const label = (open) => `<span class="br">[</span>${open ? `fewer ${isAlbum ? 'tracks' : 'episodes'}` : `all ${eps.length} ${isAlbum ? 'tracks' : 'episodes'}`}<span class="br">]</span>`;
                 more.innerHTML = label(false);
                 more.setAttribute('aria-expanded', 'false');
                 more.addEventListener('click', () => {
@@ -1111,10 +1351,9 @@ const sortedAwards = [...awards].sort(byYear);
 
         const W = 320, H = 180;
         cv.width = W; cv.height = H;
-        const out = cv.getContext('2d');
-        const src = document.createElement('canvas'); src.width = W; src.height = H;
-        const sx = src.getContext('2d', { willReadFrequently: true });
-        const img = out.createImageData(W, H);
+        const render = window.nnGlitch && window.nnGlitch(cv);
+        const out = render ? null : cv.getContext('2d');
+        if (out) cv.style.filter = 'grayscale(1) brightness(.72) contrast(1.15)';
 
         const cards = Array.from(document.querySelectorAll('.project-card'));
         // every project with a thumbnail image joins the backdrop; clips play when there is one
@@ -1183,13 +1422,16 @@ const sortedAwards = [...awards].sort(byYear);
         const mo = new MutationObserver((list) => {
           for (const m of list) {
             const c = m.target;
+            // only react when is-active actually flips, not to other class changes
+            const was = /(^|\s)is-active(\s|$)/.test(m.oldValue || '');
+            if (was === c.classList.contains('is-active')) continue;
             if (c.classList.contains('is-active')) {
               const p = JSON.parse(c.dataset.project);
               if (p.poster) { load(local.find((l) => l.id === p.id)); clearTimeout(cycleTimer); }
             } else if (!cards.some((x) => x.classList.contains('is-active'))) cycle();
           }
         });
-        cards.forEach((c) => mo.observe(c, { attributes: true, attributeFilter: ['class'] }));
+        cards.forEach((c) => mo.observe(c, { attributes: true, attributeOldValue: true, attributeFilter: ['class'] }));
 
         document.addEventListener('visibilitychange', () => {
           visible = !document.hidden;
@@ -1197,48 +1439,27 @@ const sortedAwards = [...awards].sort(byYear);
           if (visible && !reduce) video.play().catch(() => {}); else video.pause();
         });
 
-        const L = new Uint8ClampedArray(W * H); // luminance, computed once per frame
-
         function draw(t = 0) {
           let el = null, ew = 0, eh = 0, still = false;
           if (videoOk && current && current.video && video.readyState >= 2 && video.videoWidth) { el = video; ew = video.videoWidth; eh = video.videoHeight; }
           else if (current) { const im = poster(current); if (im.complete && im.naturalWidth) { el = im; ew = im.naturalWidth; eh = im.naturalHeight; still = true; } }
           if (!el) return;
           // a still has no motion of its own: drift slowly across it and glitch more often so it never freezes
-          const z = still && !reduce ? 1.1 + 0.04 * Math.sin(t / 5200) : 1;
-          const s = Math.max(W / ew, H / eh) * z, dw = ew * s, dh = eh * s;
-          const px = still && !reduce ? Math.sin(t / 7300) * (dw - W) * 0.45 : 0;
-          const py = still && !reduce ? Math.cos(t / 6100) * (dh - H) * 0.45 : 0;
-          sx.drawImage(el, (W - dw) / 2 + px, (H - dh) / 2 + py, dw, dh);
-          let d;
-          try { d = sx.getImageData(0, 0, W, H).data; } catch (e) { return; }
-          for (let i = 0, j = 0; i < L.length; i++, j += 4) L[i] = d[j] * 0.3 + d[j + 1] * 0.59 + d[j + 2] * 0.11;
-          const o = img.data;
+          const move = still && !reduce;
+          const zoom = move ? 1.1 + 0.04 * Math.sin(t / 5200) : 1;
+          const s = Math.max(W / ew, H / eh) * zoom, dw = ew * s, dh = eh * s;
+          const panX = move ? Math.sin(t / 7300) * (dw - W) * 0.45 : 0;
+          const panY = move ? Math.cos(t / 6100) * (dh - H) * 0.45 : 0;
+          if (!render) { out.drawImage(el, (W - dw) / 2 + panX, (H - dh) / 2 + panY, dw, dh); return; }
           if (!reduce && burst === 0 && Math.random() < (still ? 0.05 : 0.012)) burst = 4 + ((Math.random() * 5) | 0);
           const g = burst > 0;
-          const split = g ? 2 + ((Math.random() * 6) | 0) : 1;
-          // rolling tracking band on stills, like a worn tape
-          const roll = still && !reduce ? ((t / 22) % (H + 40)) - 20 : -99;
-          let shift = 0, band = 0;
-          for (let y = 0; y < H; y++) {
-            if (g && band-- <= 0) { band = (Math.random() * 14) | 0; shift = Math.random() < 0.35 ? ((Math.random() - 0.5) * 60) | 0 : 0; }
-            const inRoll = Math.abs(y - roll) < 6;
-            const sh = inRoll ? shift + ((Math.random() * 8) | 0) : shift;
-            const lift = inRoll ? 26 : 0;
-            const row = y * W;
-            for (let x = 0; x < W; x++) {
-              const xs = Math.min(W - 1, Math.max(0, x + sh));
-              const xr = Math.min(W - 1, xs + split), xb = Math.max(0, xs - split);
-              const k = (row + x) * 4;
-              const n = (reduce ? 0 : (Math.random() - 0.5) * 18) + lift;
-              o[k] = L[row + xr] + n;
-              o[k + 1] = L[row + xs] + n;
-              o[k + 2] = L[row + xb] + n;
-              o[k + 3] = 255;
-            }
-          }
+          render(el, ew, eh, {
+            zoom, panX, panY,
+            split: g ? 2 + ((Math.random() * 6) | 0) : 1, burst: g,
+            roll: move ? ((t / 22) % (H + 40)) - 20 : null, // rolling tracking band on stills, like a worn tape
+            mono: true, bright: 0.72, contrast: 1.15, grain: reduce ? 0 : 18,
+          });
           if (burst > 0) burst--;
-          out.putImageData(img, 0, 0);
         }
 
         function frame(t) {
