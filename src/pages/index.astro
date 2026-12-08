@@ -1,14 +1,8 @@
 ---
 // src/pages/index.astro — design A "Archive": even grid, poster stills, video on hover/in view
 import Analytics from '@vercel/analytics/astro';
+import GlitchLib from '../components/GlitchLib.astro';
 
-const awards = [
-  { title: "Best Sound Design", event: "Golden Crane Award, Asian American Podcasters Association", year: "2021" },
-  { title: "Coproduction Grant", event: "Internationaler Koproduktionsfonds (DE)", year: "2020" },
-  { title: "Artistic Grant", event: "Prince Claus Fonds (NL)", year: "2019" },
-  { title: "Artist in Residence", event: "Goethe-Institut at WISP Kollektiv, Leipzig", year: "2018" },
-  { title: "Best Sound Design", event: "Mahindra Excellence in Theatre Awards", year: "2014" }
-];
 
 const projects = [
   {
@@ -305,7 +299,6 @@ const byYear = (a, b) => { const [as, ae = as] = yr(a.year), [bs, be = bs] = yr(
 const MEDIA_V = "10";
 const bust = (u) => (u && u.startsWith('/media/') ? `${u}?v=${MEDIA_V}` : u);
 const sortedProjects = [...projects].sort(byYear).map((p) => ({ ...p, video: bust(p.video), poster: bust(p.poster) }));
-const sortedAwards = [...awards].sort(byYear);
 ---
 
 <!doctype html>
@@ -550,24 +543,6 @@ const sortedAwards = [...awards].sort(byYear);
       .cursor.is-on { opacity: 1; --cs: 1; }
       @property --cs { syntax: '<number>'; inherits: false; initial-value: 0.6; }
 
-      /* ---------- awards: compact table, after Schubert's works list ---------- */
-      .awards { margin-top: 58px; width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.5; }
-      .awards th {
-        text-align: left;
-        font-family: var(--mono);
-        font-size: 12px;
-        font-weight: 400;
-        letter-spacing: 0.06em;
-        color: var(--accent);
-        padding: 10px 12px 6px 0;
-      }
-      .awards th.y { text-align: right; padding-right: 0; }
-      .awards td { padding: 5px 12px 5px 0; vertical-align: baseline; }
-      .awards tbody tr:hover td { color: var(--text); }
-      .awards .t { font-weight: 600; font-size: 15px; letter-spacing: -0.01em; width: 34%; }
-      .awards .e { color: var(--muted); }
-      .awards td.y { font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; color: var(--muted); text-align: right; padding-right: 0; white-space: nowrap; width: 1%; }
-
       footer {
         display: flex;
         justify-content: space-between;
@@ -709,13 +684,6 @@ const sortedAwards = [...awards].sort(byYear);
         .topbar nav { gap: 18px; }
         .intro { flex-direction: column; align-items: flex-start; }
         .grid { grid-template-columns: 1fr; gap: 36px; }
-        .awards thead, .awards thead tr { display: block; }
-        .awards thead th:not(:first-child) { display: none; }
-        .awards tr { display: grid; grid-template-columns: 1fr auto; column-gap: 12px; padding: 6px 0; }
-        .awards td, .awards .t, .awards .y { padding: 0; width: auto; }
-        .awards .t { grid-column: 1; grid-row: 1; }
-        .awards .y { grid-column: 2; grid-row: 1; }
-        .awards .e { grid-column: 1 / -1; font-size: 13px; line-height: 1.45; }
         footer { flex-direction: column; }
         .modal-content { padding: 24px 20px; }
         .modal-header { padding-right: 0; margin-top: 36px; }
@@ -740,7 +708,7 @@ const sortedAwards = [...awards].sort(byYear);
     <header class="topbar mono">
       <nav>
         <a href="#works" class="active">Index</a>
-        <a href="#awards">Awards</a>
+        <a href="/about">About</a>
         <a href="/contact">Contact</a>
       </nav>
     </header>
@@ -784,18 +752,6 @@ const sortedAwards = [...awards].sort(byYear);
       ))}
     </main>
 
-    <table class="awards" id="awards">
-      <thead><tr><th>Awards &amp; grants</th><th>from</th><th class="y">year</th></tr></thead>
-      <tbody>
-        {sortedAwards.map((a) => (
-          <tr>
-            <td class="t">{a.title}</td>
-            <td class="e">{a.event}</td>
-            <td class="y">{a.year}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
 
     <footer class="mono">
       <a href="/contact">Contact</a>
@@ -847,61 +803,7 @@ const sortedAwards = [...awards].sort(byYear);
       <div class="lb-count mono" id="lbCount"></div>
     </div>
 
-    <script is:inline>
-      // Shared GPU glitch renderer (WebGL). The old version did the glitch per pixel in JavaScript
-      // and read every frame back from the canvas, which starved the page while hovering.
-      window.nnGlitch = function (canvas) {
-        const gl = canvas.getContext('webgl', { alpha: false, antialias: false, depth: false, premultipliedAlpha: false, preserveDrawingBuffer: false, powerPreference: 'low-power' });
-        if (!gl) return null;
-        const vs = 'attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}';
-        const fs = [
-          'precision mediump float;varying vec2 v;uniform sampler2D t;',
-          'uniform vec2 sc,of,res;uniform float sp,sd,bu,rl,mo,br,ct,gr,dm;',
-          'float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}',
-          'vec3 tx(vec2 u){return texture2D(t,clamp(u,0.,1.)*sc+of).rgb;}',
-          'void main(){',
-          ' vec2 px=floor(v*res);float y=px.y;float sh=0.;',
-          ' if(bu>.5){float b=floor(y/(2.+floor(h(vec2(sd,3.))*12.)));if(h(vec2(b,sd))<.4)sh=floor((h(vec2(b,sd+1.))-.5)*70.);}',
-          ' float inr=step(abs(y-rl),6.);sh+=inr*floor(h(vec2(y,sd+2.))*8.);',
-          ' vec2 uv=(vec2(clamp(px.x+sh,0.,res.x-1.),y)+.5)/res;vec2 d=vec2(sp/res.x,0.);',
-          ' vec3 a=tx(uv+d),g=tx(uv),b=tx(uv-d);vec3 c;',
-          ' if(mo>.5){vec3 w=vec3(.3,.59,.11);c=(vec3(dot(a,w),dot(g,w),dot(b,w))*br-.5)*ct+.5;}else c=vec3(a.r,g.g,b.b);',
-          ' c=c*(mod(y,3.)<1.?dm:1.)+(h(px+sd)-.5)*gr/255.+inr*26./255.;',
-          ' gl_FragColor=vec4(c,1.);}'
-        ].join('\n');
-        function sh(type, src) { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; }
-        const pr = gl.createProgram();
-        gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr);
-        if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null;
-        gl.useProgram(pr);
-        gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-        const al = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(al); gl.vertexAttribPointer(al, 2, gl.FLOAT, false, 0, 0);
-        gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
-        [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]].forEach(([k, val]) => gl.texParameteri(gl.TEXTURE_2D, k, val));
-        const U = {}; ['sc', 'of', 'res', 'sp', 'sd', 'bu', 'rl', 'mo', 'br', 'ct', 'gr', 'dm'].forEach((n) => { U[n] = gl.getUniformLocation(pr, n); });
-        let lastEl = null, lastT = -1;
-        // o: { zoom, panX, panY (canvas px), split, burst, roll, mono, bright, contrast, grain, dim }
-        return function render(el, ew, eh, o) {
-          const W = canvas.width, H = canvas.height;
-          // upload only when the picture changed: a new source, or a new video frame
-          const vt = el.tagName === 'VIDEO' ? (el.getVideoPlaybackQuality ? el.getVideoPlaybackQuality().totalVideoFrames : el.currentTime) : 0;
-          if (el !== lastEl || vt !== lastT) {
-            try { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, el); } catch (e) { return false; }
-            lastEl = el; lastT = vt;
-          }
-          const s = Math.max(W / ew, H / eh) * (o.zoom || 1), dw = ew * s, dh = eh * s;
-          const dx = (W - dw) / 2 + (o.panX || 0), dy = (H - dh) / 2 + (o.panY || 0);
-          gl.viewport(0, 0, W, H);
-          gl.uniform2f(U.sc, W / dw, H / dh); gl.uniform2f(U.of, -dx / dw, -dy / dh); gl.uniform2f(U.res, W, H);
-          gl.uniform1f(U.sp, o.split || 1); gl.uniform1f(U.sd, Math.random() * 100); gl.uniform1f(U.bu, o.burst ? 1 : 0);
-          gl.uniform1f(U.rl, o.roll == null ? -99 : o.roll); gl.uniform1f(U.mo, o.mono ? 1 : 0);
-          gl.uniform1f(U.br, o.bright || 1); gl.uniform1f(U.ct, o.contrast || 1); gl.uniform1f(U.gr, o.grain || 0); gl.uniform1f(U.dm, o.dim || 1);
-          gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-          return true;
-        };
-      };
-    </script>
+    <GlitchLib />
 
     <script is:inline>
       document.addEventListener('DOMContentLoaded', () => {
