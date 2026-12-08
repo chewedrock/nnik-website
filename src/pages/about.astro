@@ -166,7 +166,7 @@ const portrait = "/media/about/nikhil-nagaraj.webp?v=2";
                 {sec.rows.map((r) => (
                   <li>
                     <span class="y">{r.y}</span>
-                    <span class="w">{r.href ? <a href={r.href} target="_blank" rel="noopener">{r.t}</a> : r.t}{r.e && <span class="e"> @ {r.e}</span>}{r.cc && <span class="e cc"> ({r.cc})</span>}</span>
+                    <span class="w">{r.href ? <a href={r.href} target="_blank" rel="noopener">{r.t}</a> : r.t}{r.e && <span class="e">, {r.e}</span>}{r.cc && <span class="e cc"> ({r.cc})</span>}</span>
                   </li>
                 ))}
               </ul>
