@@ -116,7 +116,7 @@ const projects = [
     subtitle: "3D binaural lullaby concert",
     year: "2020",
     category: "3d sound",
-    video: null,
+    video: "/media/videos/songs-of-sleep.mp4",
     poster: "/media/posters/songs-of-sleep.jpg",
     fallbackVideo: null,
     credits: "artists: deepthi bhaskar, akash narendran · 3d binaural audio: nikhil nagaraj, 12 hz sound laboratories · poster: natalia rebecca isaac",
@@ -201,6 +201,7 @@ const sortedAwards = [...awards].sort(byYear);
         color: var(--muted);
       }
       .section-head, .awards-head { font-weight: 400; }
+      .awards-head { color: var(--accent); }
 
       .topbar {
         display: flex;
@@ -405,7 +406,7 @@ const sortedAwards = [...awards].sort(byYear);
         font-size: 12px;
         font-weight: 400;
         letter-spacing: 0.06em;
-        color: var(--muted);
+        color: var(--accent);
         padding: 10px 12px 6px 0;
       }
       .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
