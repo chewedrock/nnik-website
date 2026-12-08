@@ -46,7 +46,7 @@ const yr = (y) => y.split(/[–-]/).map(Number);
 const byYear = (a, b) => { const [as, ae = as] = yr(a.year), [bs, be = bs] = yr(b.year); return be - ae || bs - as; };
 const sortedAwards = [...awards].sort(byYear);
 
-const portrait = "/media/about/nikhil-nagaraj.webp?v=1";
+const portrait = "/media/about/nikhil-nagaraj.webp?v=2";
 ---
 
 <!doctype html>
@@ -95,7 +95,7 @@ const portrait = "/media/about/nikhil-nagaraj.webp?v=1";
       </div>
 
       <figure class="wide">
-        <img src="/media/about/at-the-console.webp?v=1" alt="Nikhil Nagaraj mixing a show at a DiGiCo console" width="1400" height="788" loading="lazy" decoding="async" />
+        <img src="/media/about/at-the-console.webp?v=2" alt="Nikhil Nagaraj mixing a show at a DiGiCo console" width="1400" height="788" loading="lazy" decoding="async" />
       </figure>
 
       <section class="lists">
