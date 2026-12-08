@@ -387,7 +387,6 @@ const sortedAwards = [...awards].sort(byYear);
         opacity: 0; transition: opacity 1.2s ease;
       }
       .backdrop.is-on .backdrop-canvas { opacity: 0.34; }
-      .backdrop-canvas { filter: brightness(0.72) contrast(1.15); }
       .backdrop-lines {
         position: absolute; inset: 0;
         background:
@@ -418,7 +417,7 @@ const sortedAwards = [...awards].sort(byYear);
         overflow: hidden;
         background: var(--surface);
         transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-        transition: transform 0.25s ease-out;
+        transition: transform 0.4s ease-out;
         will-change: transform;
       }
 
@@ -444,6 +443,7 @@ const sortedAwards = [...awards].sort(byYear);
         transition: opacity 0.35s ease, transform 0.6s ease;
       }
 
+      .card.is-active .thumb { transition: transform 0.08s linear; }
       .card.is-active .thumb img { filter: none; transform: scale(1.04); }
       .card.is-playing .thumb video { opacity: 1; transform: scale(1.04); }
 
@@ -518,10 +518,12 @@ const sortedAwards = [...awards].sort(byYear);
         letter-spacing: 0.06em;
         text-transform: lowercase;
         opacity: 0;
-        transform: translate(-50%, -50%) scale(0.6);
-        transition: opacity 0.15s ease, transform 0.15s ease;
+        will-change: transform;
+        transform: translate3d(var(--cx, 0px), var(--cy, 0px), 0) translate(-50%, -50%) scale(var(--cs, 0.6));
+        transition: opacity 0.15s ease, --cs 0.15s ease;
       }
-      .cursor.is-on { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+      .cursor.is-on { opacity: 1; --cs: 1; }
+      @property --cs { syntax: '<number>'; inherits: false; initial-value: 0.6; }
 
       /* ---------- awards: compact table, after Schubert's works list ---------- */
       .awards { margin-top: 58px; width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.5; }
@@ -826,6 +828,8 @@ const sortedAwards = [...awards].sort(byYear);
         const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const saveData = navigator.connection && navigator.connection.saveData;
         const cursor = document.querySelector('.cursor');
+        // precomputed grain, so the glitch loops don't call Math.random per pixel
+        const NOISE = new Float32Array(8192).map(() => (Math.random() - 0.5) * 22);
 
         // ---------- per-card playback ----------
         function setup(card) {
@@ -855,7 +859,7 @@ const sortedAwards = [...awards].sort(byYear);
             if (gBurst === 0 && Math.random() < 0.07) gBurst = 2 + ((Math.random() * 5) | 0);
             const g = gBurst > 0;
             const split = g ? 3 + ((Math.random() * 8) | 0) : 1;
-            const o = gImg.data;
+            const o = gImg.data, nOff = (Math.random() * 8192) | 0;
             let shift = 0, band = 0;
             for (let y = 0; y < H; y++) {
               if (g && band-- <= 0) { band = (Math.random() * 12) | 0; shift = Math.random() < 0.4 ? ((Math.random() - 0.5) * 70) | 0 : 0; }
@@ -863,7 +867,7 @@ const sortedAwards = [...awards].sort(byYear);
               for (let x = 0; x < W; x++) {
                 const xs = Math.min(W - 1, Math.max(0, x + shift));
                 const xr = Math.min(W - 1, xs + split), xb = Math.max(0, xs - split);
-                const k = (row + x) * 4, n = (Math.random() - 0.5) * 22;
+                const k = (row + x) * 4, n = NOISE[(nOff + row * 7 + x) & 8191];
                 o[k] = d[(row + xr) * 4] * dim + n;
                 o[k + 1] = d[(row + xs) * 4 + 1] * dim + n;
                 o[k + 2] = d[(row + xb) * 4 + 2] * dim + n;
@@ -872,14 +876,14 @@ const sortedAwards = [...awards].sort(byYear);
             }
             if (gBurst > 0) gBurst--;
             gx.putImageData(gImg, 0, 0);
-            card.classList.add('is-glitch');
+            if (!card.classList.contains('is-glitch')) card.classList.add('is-glitch');
           }
           function glitchStart() {
             if (reduceMotion || gDead) return;
             if (!gc) {
               gc = document.createElement('canvas');
               gc.className = 'thumb-glitch';
-              gc.width = 400; gc.height = 250;
+              gc.width = 288; gc.height = 180;
               gc.setAttribute('aria-hidden', 'true');
               thumb.insertBefore(gc, chip);
               gx = gc.getContext('2d', { willReadFrequently: true });
@@ -931,16 +935,25 @@ const sortedAwards = [...awards].sort(byYear);
             card.addEventListener('pointerenter', start);
             card.addEventListener('pointerleave', stop);
 
-            thumb.addEventListener('pointermove', (e) => {
-              const r = thumb.getBoundingClientRect();
-              const x = (e.clientX - r.left) / r.width;
-              const y = (e.clientY - r.top) / r.height;
+            // read the pointer on move, write styles once per frame
+            let rect = null, px = 0, py = 0, tiltRaf = 0;
+            thumb.addEventListener('pointerenter', () => { rect = thumb.getBoundingClientRect(); });
+            addEventListener('scroll', () => { rect = null; }, { passive: true });
+            function tilt() {
+              tiltRaf = 0;
+              if (!rect) rect = thumb.getBoundingClientRect();
+              const x = (px - rect.left) / rect.width;
+              const y = (py - rect.top) / rect.height;
               thumb.style.setProperty('--mx', `${x * 100}%`);
               thumb.style.setProperty('--my', `${y * 100}%`);
               if (!reduceMotion) {
                 thumb.style.setProperty('--ry', `${(x - 0.5) * 6}deg`);
                 thumb.style.setProperty('--rx', `${(0.5 - y) * 6}deg`);
               }
+            }
+            thumb.addEventListener('pointermove', (e) => {
+              px = e.clientX; py = e.clientY;
+              if (!tiltRaf) tiltRaf = requestAnimationFrame(tilt);
             });
           }
 
@@ -954,17 +967,17 @@ const sortedAwards = [...awards].sort(byYear);
         if (canHover && cursor) {
           let cx = 0, cy = 0, tx = 0, ty = 0, moving = false;
           function follow() {
-            cx += (tx - cx) * 0.25;
-            cy += (ty - cy) * 0.25;
-            cursor.style.left = `${cx}px`;
-            cursor.style.top = `${cy}px`;
+            cx += (tx - cx) * 0.5;
+            cy += (ty - cy) * 0.5;
+            cursor.style.setProperty('--cx', `${cx}px`);
+            cursor.style.setProperty('--cy', `${cy}px`);
             if (Math.abs(tx - cx) > 0.5 || Math.abs(ty - cy) > 0.5) requestAnimationFrame(follow);
             else moving = false;
           }
           document.querySelectorAll('.thumb').forEach((t) => {
             t.addEventListener('pointerenter', (e) => {
               cx = tx = e.clientX; cy = ty = e.clientY;
-              cursor.style.left = `${cx}px`; cursor.style.top = `${cy}px`;
+              cursor.style.setProperty('--cx', `${cx}px`); cursor.style.setProperty('--cy', `${cy}px`);
               cursor.classList.add('is-on');
             });
             t.addEventListener('pointerleave', () => cursor.classList.remove('is-on'));
@@ -1323,13 +1336,16 @@ const sortedAwards = [...awards].sort(byYear);
         const mo = new MutationObserver((list) => {
           for (const m of list) {
             const c = m.target;
+            // only react when is-active actually flips, not to other class changes
+            const was = /(^|\s)is-active(\s|$)/.test(m.oldValue || '');
+            if (was === c.classList.contains('is-active')) continue;
             if (c.classList.contains('is-active')) {
               const p = JSON.parse(c.dataset.project);
               if (p.poster) { load(local.find((l) => l.id === p.id)); clearTimeout(cycleTimer); }
             } else if (!cards.some((x) => x.classList.contains('is-active'))) cycle();
           }
         });
-        cards.forEach((c) => mo.observe(c, { attributes: true, attributeFilter: ['class'] }));
+        cards.forEach((c) => mo.observe(c, { attributes: true, attributeOldValue: true, attributeFilter: ['class'] }));
 
         document.addEventListener('visibilitychange', () => {
           visible = !document.hidden;
@@ -1337,6 +1353,7 @@ const sortedAwards = [...awards].sort(byYear);
           if (visible && !reduce) video.play().catch(() => {}); else video.pause();
         });
 
+        const BN = new Float32Array(8192).map(() => (Math.random() - 0.5) * 18);
         const L = new Uint8ClampedArray(W * H); // luminance, computed once per frame
 
         function draw(t = 0) {
@@ -1352,13 +1369,15 @@ const sortedAwards = [...awards].sort(byYear);
           sx.drawImage(el, (W - dw) / 2 + px, (H - dh) / 2 + py, dw, dh);
           let d;
           try { d = sx.getImageData(0, 0, W, H).data; } catch (e) { return; }
-          for (let i = 0, j = 0; i < L.length; i++, j += 4) L[i] = d[j] * 0.3 + d[j + 1] * 0.59 + d[j + 2] * 0.11;
+          // luminance with the old css brightness(.72) contrast(1.15) baked in
+          for (let i = 0, j = 0; i < L.length; i++, j += 4) L[i] = ((d[j] * 0.3 + d[j + 1] * 0.59 + d[j + 2] * 0.11) * 0.72 - 128) * 1.15 + 128;
           const o = img.data;
           if (!reduce && burst === 0 && Math.random() < (still ? 0.05 : 0.012)) burst = 4 + ((Math.random() * 5) | 0);
           const g = burst > 0;
           const split = g ? 2 + ((Math.random() * 6) | 0) : 1;
           // rolling tracking band on stills, like a worn tape
           const roll = still && !reduce ? ((t / 22) % (H + 40)) - 20 : -99;
+          const nOff = (Math.random() * 8192) | 0;
           let shift = 0, band = 0;
           for (let y = 0; y < H; y++) {
             if (g && band-- <= 0) { band = (Math.random() * 14) | 0; shift = Math.random() < 0.35 ? ((Math.random() - 0.5) * 60) | 0 : 0; }
@@ -1370,7 +1389,7 @@ const sortedAwards = [...awards].sort(byYear);
               const xs = Math.min(W - 1, Math.max(0, x + sh));
               const xr = Math.min(W - 1, xs + split), xb = Math.max(0, xs - split);
               const k = (row + x) * 4;
-              const n = (reduce ? 0 : (Math.random() - 0.5) * 18) + lift;
+              const n = (reduce ? 0 : BN[(nOff + row * 7 + x) & 8191]) + lift;
               o[k] = L[row + xr] + n;
               o[k + 1] = L[row + xs] + n;
               o[k + 2] = L[row + xb] + n;
