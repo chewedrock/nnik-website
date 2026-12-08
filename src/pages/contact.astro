@@ -9,9 +9,9 @@ import Analytics from '@vercel/analytics/astro';
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Contact · Nikhil Nagaraj</title>
-    <link rel="icon" href="/favicon.ico?v=6" sizes="32x32" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=6" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=6" />
+    <link rel="icon" href="/favicon.ico?v=7" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=7" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=7" />
     <meta name="description" content="Get in touch with Nikhil Nagaraj, sound designer working in spatial audio, based in Bangalore." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -30,7 +30,7 @@ import Analytics from '@vercel/analytics/astro';
     </header>
 
     <main>
-      <h1 class="name">Contact<span>.</span></h1>
+      <h1 class="name"><span class="br" aria-hidden="true">[</span>Contact<span class="br" aria-hidden="true">]</span></h1>
       <div class="intro">
         <p>Available for select film, interactive and spatial audio commissions.</p>
       </div>
@@ -289,7 +289,9 @@ import Analytics from '@vercel/analytics/astro';
     font-weight: 800;
     letter-spacing: -0.035em;
   }
-  .name span { color: var(--accent); }
+  .name .br { color: var(--accent); }
+  .name .br:first-child { margin-right: 0.14em; }
+  .name .br:last-child { margin-left: 0.14em; }
 
   .intro {
     margin-top: 20px;
