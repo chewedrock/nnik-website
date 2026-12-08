@@ -1,7 +1,6 @@
 ---
 // src/pages/about.astro — bio page (after felixdeufel.net/about and alexanderschubert.net/bio, in this site's own style)
 import Analytics from '@vercel/analytics/astro';
-import GlitchLib from '../components/GlitchLib.astro';
 import { awards } from '../data/awards.js';
 
 // one bio, merged from Nik's long and short versions (text stays proper case; the page renders it lowercase)
@@ -47,7 +46,7 @@ const yr = (y) => y.split(/[–-]/).map(Number);
 const byYear = (a, b) => { const [as, ae = as] = yr(a.year), [bs, be = bs] = yr(b.year); return be - ae || bs - as; };
 const sortedAwards = [...awards].sort(byYear);
 
-const portrait = "/media/about/nikhil-nagaraj.webp?v=1";
+const portrait = "/media/about/nikhil-nagaraj.webp?v=2";
 ---
 
 <!doctype html>
@@ -91,13 +90,12 @@ const portrait = "/media/about/nikhil-nagaraj.webp?v=1";
         <aside class="side">
           <figure class="frame">
             <img src={portrait} alt="Nikhil Nagaraj" width="800" height="1000" decoding="async" fetchpriority="high" />
-            <canvas width="288" height="360"></canvas>
           </figure>
         </aside>
       </div>
 
       <figure class="wide">
-        <img src="/media/about/at-the-console.webp?v=1" alt="Nikhil Nagaraj mixing a show at a DiGiCo console" width="1400" height="788" loading="lazy" decoding="async" />
+        <img src="/media/about/at-the-console.webp?v=2" alt="Nikhil Nagaraj mixing a show at a DiGiCo console" width="1400" height="788" loading="lazy" decoding="async" />
       </figure>
 
       <section class="lists">
@@ -152,39 +150,6 @@ const portrait = "/media/about/nikhil-nagaraj.webp?v=1";
       <span>© {new Date().getFullYear()} Nikhil Nagaraj</span>
     </footer>
 
-    <GlitchLib />
-    <script is:inline>
-      // portrait: black and white, drawn through the same GPU glitch as the homepage; it stirs now and then and breaks up on hover
-      (() => {
-        const fig = document.querySelector('.frame');
-        if (!fig) return;
-        const cv = fig.querySelector('canvas'), im = fig.querySelector('img');
-        const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const render = !reduce && window.nnGlitch && window.nnGlitch(cv);
-        if (!render) return; // the plain still stays
-        let burst = 6, last = 0, visible = true, hover = false;
-        new IntersectionObserver((e) => { visible = e[0].isIntersecting; }).observe(fig);
-        document.addEventListener('visibilitychange', () => { visible = !document.hidden; });
-        fig.addEventListener('pointerenter', () => { hover = true; burst = 8; });
-        fig.addEventListener('pointerleave', () => { hover = false; });
-        function frame(t) {
-          requestAnimationFrame(frame);
-          if (!visible || t - last < 1000 / 24) return;
-          last = t;
-          if (!(im.complete && im.naturalWidth)) return;
-          if (burst === 0 && Math.random() < (hover ? 0.18 : 0.02)) burst = 2 + ((Math.random() * 5) | 0);
-          render(im, im.naturalWidth, im.naturalHeight, {
-            zoom: 1.03 + 0.015 * Math.sin(t / 4000), panX: Math.sin(t / 5300) * 3, panY: 0,
-            split: burst > 0 ? 2 + ((Math.random() * 7) | 0) : 1, burst: burst > 0,
-            mono: true, bright: 1, contrast: 1.08, grain: 14, dim: 0.86,
-          });
-          if (burst > 0) burst--;
-          fig.classList.add('is-live');
-        }
-        requestAnimationFrame(frame);
-      })();
-
-    </script>
 
     <Analytics />
   </body>
@@ -249,10 +214,8 @@ const portrait = "/media/about/nikhil-nagaraj.webp?v=1";
 
   .side { position: sticky; top: 28px; }
   .frame { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--surface); }
-  .frame img, .frame canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
   .frame img { filter: grayscale(1) contrast(1.1) brightness(0.9); }
-  .frame canvas { opacity: 0; transition: opacity 0.6s ease; image-rendering: pixelated; }
-  .frame.is-live canvas { opacity: 1; }
   .frame::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(to bottom, rgba(0,0,0,.35) 0 1px, transparent 1px 3px); }
 
   .wide { position: relative; margin-top: 96px; aspect-ratio: 16 / 9; max-height: 640px; width: 100%; overflow: hidden; background: var(--surface); }
