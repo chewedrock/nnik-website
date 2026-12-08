@@ -302,7 +302,7 @@ const projects = [
 const yr = (y) => y.split(/[–-]/).map(Number);
 const byYear = (a, b) => { const [as, ae = as] = yr(a.year), [bs, be = bs] = yr(b.year); return be - ae || bs - as; };
 // media is cached for a week: bump this when a clip or poster is replaced under the same name
-const MEDIA_V = "9";
+const MEDIA_V = "10";
 const bust = (u) => (u && u.startsWith('/media/') ? `${u}?v=${MEDIA_V}` : u);
 const sortedProjects = [...projects].sort(byYear).map((p) => ({ ...p, video: bust(p.video), poster: bust(p.poster) }));
 const sortedAwards = [...awards].sort(byYear);
