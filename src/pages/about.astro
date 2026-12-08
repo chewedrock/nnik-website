@@ -58,10 +58,7 @@ const yr = (y) => y.split(/[–-]/).map(Number);
 const byYear = (a, b) => { const [as, ae = as] = yr(a.year), [bs, be = bs] = yr(b.year); return be - ae || bs - as; };
 const sortedAwards = [...awards].sort(byYear);
 
-// stills for the glitch frame: every project poster
-const stills = [
-  "if-we-vanish", "eidgah-ke-jinnat", "shizukesa", "once-upon-a-time", "i-am-not-here", "scrolls-and-leaves", "songs-of-sleep", "the-threshold", "zllll",
-].map((id) => `/media/posters/${id}.webp?v=10`);
+const portrait = "/media/about/nikhil-nagaraj.webp?v=1";
 ---
 
 <!doctype html>
@@ -105,8 +102,8 @@ const stills = [
         </article>
 
         <aside class="side">
-          <figure class="frame" aria-hidden="true" data-stills={JSON.stringify(stills)}>
-            <img src={stills[0]} alt="" width="800" height="530" decoding="async" />
+          <figure class="frame">
+            <img src={portrait} alt="Nikhil Nagaraj" width="800" height="1000" decoding="async" fetchpriority="high" />
             <canvas width="288" height="360"></canvas>
           </figure>
           <div class="spec-sheet mono">
@@ -175,41 +172,29 @@ const stills = [
 
     <GlitchLib />
     <script is:inline>
-      // portrait frame: project stills drift and glitch through the same GPU shader as the homepage
+      // portrait: black and white, drawn through the same GPU glitch as the homepage; it stirs now and then and breaks up on hover
       (() => {
         const fig = document.querySelector('.frame');
         if (!fig) return;
-        const cv = fig.querySelector('canvas');
+        const cv = fig.querySelector('canvas'), im = fig.querySelector('img');
         const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
         const render = !reduce && window.nnGlitch && window.nnGlitch(cv);
         if (!render) return; // the plain still stays
-        const urls = JSON.parse(fig.dataset.stills);
-        const ims = urls.map((u, i) => { if (i === 0) return fig.querySelector('img'); const im = new Image(); im.decoding = 'async'; return Object.assign(im, { _src: u }); });
-        let cur = 0, since = 0, burst = 0, last = 0, visible = true;
-        const W = cv.width, H = cv.height;
+        let burst = 6, last = 0, visible = true, hover = false;
         new IntersectionObserver((e) => { visible = e[0].isIntersecting; }).observe(fig);
         document.addEventListener('visibilitychange', () => { visible = !document.hidden; });
+        fig.addEventListener('pointerenter', () => { hover = true; burst = 8; });
+        fig.addEventListener('pointerleave', () => { hover = false; });
         function frame(t) {
           requestAnimationFrame(frame);
           if (!visible || t - last < 1000 / 24) return;
           last = t;
-          let im = ims[cur];
-          if (!since) since = t;
-          if (t - since > 4200) { // next still, with a glitch on the cut
-            const n = (cur + 1) % ims.length;
-            if (!ims[n].src) ims[n].src = ims[n]._src;
-            if (ims[n].complete && ims[n].naturalWidth) { cur = n; im = ims[n]; since = t; burst = 7; }
-          }
-          // fetch the one after next ahead of time
-          const nn = ims[(cur + 1) % ims.length];
-          if (!nn.src) nn.src = nn._src;
           if (!(im.complete && im.naturalWidth)) return;
-          const k = (t - since) / 4200;
-          if (burst === 0 && Math.random() < 0.03) burst = 3 + ((Math.random() * 4) | 0);
+          if (burst === 0 && Math.random() < (hover ? 0.18 : 0.02)) burst = 2 + ((Math.random() * 5) | 0);
           render(im, im.naturalWidth, im.naturalHeight, {
-            zoom: 1.08 + 0.06 * k, panX: (k - 0.5) * 24, panY: 0,
-            split: burst > 0 ? 2 + ((Math.random() * 6) | 0) : 1, burst: burst > 0,
-            mono: true, bright: 0.95, contrast: 1.2, grain: 16, dim: 0.8,
+            zoom: 1.03 + 0.015 * Math.sin(t / 4000), panX: Math.sin(t / 5300) * 3, panY: 0,
+            split: burst > 0 ? 2 + ((Math.random() * 7) | 0) : 1, burst: burst > 0,
+            mono: true, bright: 1, contrast: 1.08, grain: 14, dim: 0.86,
           });
           if (burst > 0) burst--;
           fig.classList.add('is-live');
@@ -321,7 +306,7 @@ const stills = [
   @media (max-width: 860px) {
     .about-grid { grid-template-columns: 1fr; gap: 40px; }
     .side { position: static; order: -1; }
-    .frame { aspect-ratio: 16 / 10; }
+    .frame { max-width: 420px; }
     .block.two { grid-template-columns: 1fr; gap: 48px; }
   }
   @media (max-width: 640px) {
