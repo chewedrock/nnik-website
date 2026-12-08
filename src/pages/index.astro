@@ -155,7 +155,7 @@ const projects = [
 
       * { box-sizing: border-box; margin: 0; padding: 0; }
 
-      html, body { background: var(--bg); color: var(--text); text-transform: lowercase; }
+      html, body { color: var(--text); text-transform: lowercase; }
       /* inputs and buttons don't inherit text-transform by default */
       button, input, textarea { text-transform: inherit; }
       body {
@@ -220,6 +220,25 @@ const projects = [
         display: flex;
         justify-content: space-between;
         margin: 36px 0 16px;
+      }
+
+
+      /* ---------- glitch backdrop (after susana moyaho; full-bleed video like felix; grid stays clean like schubert) ---------- */
+      html { background: var(--bg); }
+      body { background: transparent; }
+      .backdrop { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; background: var(--bg); }
+      .backdrop-canvas {
+        position: absolute; inset: 0; width: 100%; height: 100%;
+        object-fit: cover;
+        opacity: 0; transition: opacity 1.2s ease;
+      }
+      .backdrop.is-on .backdrop-canvas { opacity: 0.34; }
+      .backdrop-canvas { filter: brightness(0.72) contrast(1.15); }
+      .backdrop-lines {
+        position: absolute; inset: 0;
+        background:
+          repeating-linear-gradient(to bottom, rgba(0,0,0,0.55) 0 1px, transparent 1px 3px),
+          radial-gradient(ellipse at center, transparent 35%, rgba(12,12,12,0.85) 100%);
       }
 
       /* ---------- works grid ---------- */
@@ -474,6 +493,10 @@ const projects = [
     </style>
   </head>
   <body>
+    <div class="backdrop" aria-hidden="true">
+      <canvas class="backdrop-canvas"></canvas>
+      <div class="backdrop-lines"></div>
+    </div>
     <header class="topbar mono">
       <a href="/">Nikhil Nagaraj</a>
       <nav>
@@ -747,6 +770,147 @@ const projects = [
           if (e.key === 'Escape' && modal.classList.contains('active')) closeModal();
         });
       });
+    </script>
+
+    <script is:inline>
+      // Glitch backdrop: the active project's clip (or its poster still when video can't autoplay,
+      // e.g. iOS Low Power Mode / data saver), low-res mono with RGB-split / slice glitches and scanlines.
+      (() => {
+        const wrap = document.querySelector('.backdrop');
+        const cv = wrap && wrap.querySelector('canvas');
+        if (!cv) return;
+        const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const saveData = !!(navigator.connection && navigator.connection.saveData);
+
+        const W = 320, H = 180;
+        cv.width = W; cv.height = H;
+        const out = cv.getContext('2d');
+        const src = document.createElement('canvas'); src.width = W; src.height = H;
+        const sx = src.getContext('2d', { willReadFrequently: true });
+        const img = out.createImageData(W, H);
+
+        const cards = Array.from(document.querySelectorAll('.project-card'));
+        const local = cards.map((c) => JSON.parse(c.dataset.project)).filter((p) => p.poster && p.video);
+        if (!local.length) return;
+
+        // The video must live in the DOM: iOS Safari won't decode frames of a detached element.
+        const video = document.createElement('video');
+        video.muted = true; video.defaultMuted = true; video.loop = true; video.playsInline = true;
+        video.setAttribute('muted', ''); video.setAttribute('playsinline', ''); video.setAttribute('webkit-playsinline', '');
+        video.preload = 'auto';
+        video.style.cssText = 'position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;';
+        wrap.appendChild(video);
+
+        const posters = new Map();
+        function poster(p) {
+          if (!posters.has(p.id)) { const im = new Image(); im.decoding = 'async'; im.src = p.poster; posters.set(p.id, im); }
+          return posters.get(p.id);
+        }
+
+        let current = null, burst = 0, cycleTimer = 0, last = 0, visible = true;
+        let videoOk = !saveData;
+
+        function load(p, glitch = true) {
+          if (!p || p === current) return;
+          current = p;
+          if (glitch) burst = reduce ? 0 : 14;
+          const still = poster(p);
+          if (still.complete) wrap.classList.add('is-on'); else still.onload = () => wrap.classList.add('is-on');
+          if (!videoOk) return;
+          video.src = p.video;
+          const tryPlay = video.play();
+          if (tryPlay) tryPlay.then(() => wrap.classList.add('is-on')).catch(() => { videoOk = false; });
+        }
+
+        // If autoplay was refused, one tap anywhere is a user gesture: try the video again.
+        addEventListener('touchend', () => {
+          if (videoOk || saveData || !current) return;
+          videoOk = true; video.src = current.video;
+          video.play().catch(() => { videoOk = false; });
+        }, { once: true, passive: true });
+
+        function cycle() {
+          clearTimeout(cycleTimer);
+          cycleTimer = setTimeout(() => {
+            const i = local.indexOf(current);
+            load(local[(i + 1) % local.length]);
+            cycle();
+          }, 9000);
+        }
+
+        // follow whichever card becomes active (hover, focus, or centred on touch)
+        const mo = new MutationObserver((list) => {
+          for (const m of list) {
+            const c = m.target;
+            if (c.classList.contains('is-active')) {
+              const p = JSON.parse(c.dataset.project);
+              if (p.poster) { load(local.find((l) => l.id === p.id)); clearTimeout(cycleTimer); }
+            } else if (!cards.some((x) => x.classList.contains('is-active'))) cycle();
+          }
+        });
+        cards.forEach((c) => mo.observe(c, { attributes: true, attributeFilter: ['class'] }));
+
+        document.addEventListener('visibilitychange', () => {
+          visible = !document.hidden;
+          if (!videoOk) return;
+          if (visible && !reduce) video.play().catch(() => {}); else video.pause();
+        });
+
+        const lum = (d, i) => d[i] * 0.3 + d[i + 1] * 0.59 + d[i + 2] * 0.11;
+
+        function draw() {
+          let el = null, ew = 0, eh = 0;
+          if (videoOk && video.readyState >= 2 && video.videoWidth) { el = video; ew = video.videoWidth; eh = video.videoHeight; }
+          else if (current) { const im = poster(current); if (im.complete && im.naturalWidth) { el = im; ew = im.naturalWidth; eh = im.naturalHeight; } }
+          if (!el) return;
+          const s = Math.max(W / ew, H / eh), dw = ew * s, dh = eh * s;
+          sx.drawImage(el, (W - dw) / 2, (H - dh) / 2, dw, dh);
+          let d;
+          try { d = sx.getImageData(0, 0, W, H).data; } catch (e) { return; }
+          const o = img.data;
+          if (!reduce && burst === 0 && Math.random() < 0.012) burst = 4 + ((Math.random() * 5) | 0);
+          const g = burst > 0;
+          const split = g ? 2 + ((Math.random() * 6) | 0) : 1;
+          let shift = 0, band = 0;
+          for (let y = 0; y < H; y++) {
+            if (g && band-- <= 0) { band = (Math.random() * 14) | 0; shift = Math.random() < 0.35 ? ((Math.random() - 0.5) * 60) | 0 : 0; }
+            const row = y * W;
+            for (let x = 0; x < W; x++) {
+              const xs = Math.min(W - 1, Math.max(0, x + shift));
+              const xr = Math.min(W - 1, xs + split), xb = Math.max(0, xs - split);
+              const k = (row + x) * 4;
+              const n = reduce ? 0 : (Math.random() - 0.5) * 18;
+              o[k] = lum(d, (row + xr) * 4) + n;
+              o[k + 1] = lum(d, (row + xs) * 4) + n;
+              o[k + 2] = lum(d, (row + xb) * 4) + n;
+              o[k + 3] = 255;
+            }
+          }
+          if (burst > 0) burst--;
+          out.putImageData(img, 0, 0);
+        }
+
+        function frame(t) {
+          requestAnimationFrame(frame);
+          if (!visible || t - last < 1000 / 24) return;
+          last = t;
+          draw();
+        }
+
+        if (reduce) {
+          videoOk = false; // still image only, no motion
+          load(local[0], false);
+          const im = poster(local[0]);
+          const once = () => draw();
+          if (im.complete) once(); else im.addEventListener('load', once, { once: true });
+          // follow the active card with a still, no animation
+          new MutationObserver(() => setTimeout(draw, 50)).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'] });
+        } else {
+          load(local[0], false);
+          cycle();
+          requestAnimationFrame(frame);
+        }
+      })();
     </script>
 
     <Analytics />
