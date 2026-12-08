@@ -40,6 +40,10 @@ const projects = [
       "niranjan gokhale",
     ],
     support: "supported by international coproduction fund goethe-institut & goethe-institut bangalore",
+    links: [
+      ["felix deufel", "https://felixdeufel.net/"],
+      ["goethe-institut bangalore", "https://www.goethe.de/ins/in/en/sta/ban.html"],
+    ],
     description: "if we vanish is an immersive audio-visual and contemporary dance performance presenting an artistic study about some of the most quiet and secluded places in the world. the project was initiated by nikhil nagaraj and felix deufel due to a series of audio field recordings of these isolated spots. the two sound artists, a visual artist along with a solo performer explore the aesthetic representation of these endangered soundscapes and further scout its potential of mutations, which can be caused by the impact and presence of mankind. in the performance this second layer of transforming the space and its characterisation is deriving by tracking the body and gestures of the dancer. it can be seen as the interactive variable, which interpolates in a purely natural dataset and which of course will appear in several states of awareness.\n\nwe are living in a visually dominated society, where sound, hearing and its impact is underestimated. sonic led performances perhaps reduce the audience to hearing only and thereby intensifies this sense in a situation. pure listening can cause crucial and intense experiences. those pure listening experiences are also used in medical context for therapy, like for alzheimer’s or burn out or overload of stress. we want to give the chance to experience the positive influence of naturally quiet places on health and well-being through its natural and spatial perception through our composition and performances and want to create awareness of the importance of auditory perception and the influence of its disturbance on health of humans and the environment.",
     performances: ["13.11.2021 zimmt leipzig", "14.11.2021 zimmt leipzig", "20.11.2021 city club augsburg", "11.12.2021 shoonya bangalore", "12.12.2021 shoonya bangalore", "16.12.2021 g5a warehouse mumbai", "19.12.2021 the box pune"],
   },
@@ -97,12 +101,17 @@ const projects = [
     ],
     support: "produced in collaboration with the archives at ncbs, with support from indiabioscience, dbt/wellcome trust india alliance and ncbs",
     description: "scrolls & leaves is an immersive audio podcast featuring stories from the margins of history. there are amazing histories from the margins, from latin america, asia, africa and oceania that we rarely hear about. by scouring these historical records, we hope to find alternate ways of knowing and contextualizing our present, and to learn about lesser-known tales of triumphs, scandals, contests, excursions and exploits.\n\nthe first season is called trade winds. it explores themes centred in south asia, from the time of muziris more than 2000 years ago to european colonialism in the 20th century. season 1 begins with two documentary-style episodes on pandemics and borders, and on traditional medicine. the season is set on the indian subcontinent, and merges non-fiction storytelling with fictional soundscapes (designed by nikhil nagaraj) to immerse the listener in the past. main episodes will be released monthly, and interview-style episodes will be released biweekly. episodes 3-6 of season 1 will return in 2021.",
+    links: [
+      ["scrolls & leaves", "https://scrollsandleaves.com/"],
+      ["ncbs", "https://www.ncbs.res.in/"],
+      ["indiabioscience", "https://indiabioscience.org/"],
+      ["wellcome trust india alliance", "https://www.indiaalliance.org/"],
+    ],
     performancesLabel: "Releases",
     performances: [
       "2020–2022 · season 1: trade winds · 35 episodes in 3d sound",
       { text: "spotify", href: "https://open.spotify.com/show/2Bb9WhycQuerRZcJu0IDIh" },
       { text: "apple podcasts", href: "https://podcasts.apple.com/us/podcast/scrolls-%26-leaves%3A-world-history-podcast/id1524135867" },
-      { text: "scrollsandleaves.com", href: "https://scrollsandleaves.com/" },
     ],
     gallery: [
       { src: "/media/gallery/scrolls-and-leaves/cholera.jpg", w: 1100, h: 888, wide: true },
@@ -172,12 +181,12 @@ const projects = [
       "commissioned by jawahar kala kendra",
     ],
     description: "bhasha centre's premier production commissioned by jawahar kala kendra is eidgah ke jinnat. this is the first hindi production of the play and features an ensemble cast mostly from rajasthan, india.\n\nashrafi and bilal are orphaned siblings stranded and defined by the troubles in kashmir. 18 year old bilal is the pride of the region, part of a teenage football team set for great heights, and pushed to the limits by the violence around them. haunted by hope, his sister is caught in the past, and bilal is torn between escaping the myths of war and the cycles of resistance. interweaving true stories and testimonies with islamic storytelling, the play paints a magical portrait of a generation of radicalised kids, and a beautiful landscape lost to conflict.",
-    performancesLabel: "Links",
-    performances: [
-      { text: "original theatre soundtrack on spotify", href: "https://open.spotify.com/album/1GmDH36Ah6RQfTKlc61C5A" },
-      { text: "serendipity arts festival", href: "https://www.serendipityartsfestival.com/" },
-      { text: "bhasha centre for performing arts", href: "https://www.facebook.com/bhashacentre" },
+    links: [
+      ["bhasha centre", "https://www.facebook.com/bhashacentre"],
+      ["eidgah ke jinnat", "https://open.spotify.com/album/1GmDH36Ah6RQfTKlc61C5A"],
+      ["serendipity arts festival", "https://www.serendipityartsfestival.com/"],
     ],
+    performances: [],
   },
   {
     id: "zllll",
@@ -237,6 +246,7 @@ const projects = [
       "director: deepika arwind",
     ],
     support: "goethe-institut bangalore",
+    links: [["goethe-institut bangalore", "https://www.goethe.de/ins/in/en/sta/ban.html"]],
     description: "sound design for deepika arwind's critically acclaimed production i am not here. a stark, high-tension acoustic landscape exploring presence, vulnerability, and sound dynamics.",
     performances: ["goethe-institut / national tour 2018-2019"],
   }
@@ -570,6 +580,8 @@ const sortedAwards = [...awards].sort(byYear);
       .modal-text { font-size: 15px; line-height: 1.5; color: #d6d4cf; white-space: pre-line; }
       .credit-line { display: grid; grid-template-columns: 1fr; gap: 2px; }
       .credit-line + .credit-line { margin-top: 10px; }
+      .modal-text a.ext, .performance-list a.ext { color: inherit; text-decoration: underline; text-decoration-color: #3a3a3a; text-underline-offset: 3px; transition: text-decoration-color .2s ease, color .2s ease; }
+      .modal-text a.ext:hover, .modal-text a.ext:focus-visible { color: var(--accent); text-decoration-color: var(--accent); }
       .credit-line .role { font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; color: var(--muted); }
       /* photos: plain archive grid, b&w at rest, colour on hover (like the thumbnails) */
       .modal-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -959,7 +971,25 @@ const sortedAwards = [...awards].sort(byYear);
           document.dispatchEvent(new CustomEvent('project:open', { detail: data.id }));
           document.getElementById('modalTitle').textContent = data.title;
           document.getElementById('modalSub').textContent = `${data.year} · ${data.subtitle}`;
-          document.getElementById('modalDesc').textContent = data.description;
+          // names in the text link out, each only at its first mention in the popup
+          const linkTodo = (data.links || []).map(([t, href]) => ({ t: t.toLowerCase(), href }));
+          const linkify = (el, text) => {
+            el.textContent = '';
+            let rest = String(text);
+            while (rest) {
+              let hit = null, at = Infinity;
+              for (const l of linkTodo) { const i = rest.toLowerCase().indexOf(l.t); if (i >= 0 && i < at) { at = i; hit = l; } }
+              if (!hit) { el.append(rest); break; }
+              linkTodo.splice(linkTodo.indexOf(hit), 1);
+              el.append(rest.slice(0, at));
+              const a = document.createElement('a');
+              a.href = hit.href; a.target = '_blank'; a.rel = 'noopener'; a.className = 'ext';
+              a.textContent = rest.slice(at, at + hit.t.length);
+              el.append(a);
+              rest = rest.slice(at + hit.t.length);
+            }
+          };
+          linkify(document.getElementById('modalDesc'), data.description);
           // credits and support: one line each; "role: names" gets a quiet mono role label
           const fillLines = (id, v) => {
             const el = document.getElementById(id);
@@ -970,9 +1000,9 @@ const sortedAwards = [...awards].sort(byYear);
               const i = l.indexOf(': ');
               if (i > 0) {
                 const r = document.createElement('span'); r.className = 'role'; r.textContent = l.slice(0, i);
-                const n = document.createElement('span'); n.textContent = l.slice(i + 2);
+                const n = document.createElement('span'); linkify(n, l.slice(i + 2));
                 row.append(r, n);
-              } else row.textContent = l;
+              } else linkify(row, l);
               return row;
             }));
             el.closest('.modal-section').hidden = lines.length === 0;
@@ -990,10 +1020,11 @@ const sortedAwards = [...awards].sort(byYear);
               a.className = 'ext';
               a.textContent = p.text;
               li.appendChild(a);
-            } else li.textContent = p;
+            } else linkify(li, p);
             frag.appendChild(li);
           });
           list.replaceChildren(frag);
+          list.closest('.modal-section').hidden = data.performances.length === 0;
           const photosSec = document.getElementById('modalPhotosSection');
           const photos = document.getElementById('modalPhotos');
           const gal = Array.isArray(data.gallery) ? data.gallery : [];
