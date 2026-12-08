@@ -129,16 +129,27 @@ const projects = [
   {
     id: "eidgah-ke-jinnat",
     title: "Eidgah ke Jinnat",
-    subtitle: "Theatrical sound design",
+    subtitle: "Theatre sound design & composition",
     year: "2019",
     category: "sound design",
     video: "/media/videos/eidgah-ke-jinnat.mp4",
-    poster: null,
-    fallbackVideo: "https://12hz.in/wp-content/uploads/2020/01/EKJ-thumbnail3.mp4",
-    credits: "sound designer: nikhil nagaraj | bhasha centre for performing arts",
-    support: "bhasha centre for performing arts",
-    description: "comprehensive theatrical sound design for the acclaimed stage adaptation of eidgah ke jinnat. blending visceral atmospheric textures, emotional scoring, and dynamic live spatial cues.",
-    performances: ["national theatre tour (india) 2019"],
+    poster: "/media/posters/eidgah-ke-jinnat.jpg",
+    fallbackVideo: null,
+    spotifyAlbum: "1GmDH36Ah6RQfTKlc61C5A",
+    gallery: [
+      { src: "/media/gallery/eidgah-ke-jinnat/ekj-2.jpg", w: 1100, h: 733, wide: true },
+      { src: "/media/gallery/eidgah-ke-jinnat/ekj-1.jpg", w: 733, h: 1100 },
+      { src: "/media/gallery/eidgah-ke-jinnat/ekj-3.jpg", w: 1100, h: 733 },
+    ],
+    credits: "written and directed by abhishek majumdar · sound design and composition: nikhil nagaraj · 12 hz sound laboratories: system design, playback operation, custom dsp and quadraphonic rendering system · photos © serendipity arts festival and the lumiere project",
+    support: "bhasha centre for performing arts · commissioned by jawahar kala kendra",
+    description: "bhasha centre's premier production commissioned by jawahar kala kendra is eidgah ke jinnat. this is the first hindi production of the play and features an ensemble cast mostly from rajasthan, india.\n\nashrafi and bilal are orphaned siblings stranded and defined by the troubles in kashmir. 18 year old bilal is the pride of the region, part of a teenage football team set for great heights, and pushed to the limits by the violence around them. haunted by hope, his sister is caught in the past, and bilal is torn between escaping the myths of war and the cycles of resistance. interweaving true stories and testimonies with islamic storytelling, the play paints a magical portrait of a generation of radicalised kids, and a beautiful landscape lost to conflict.",
+    performancesLabel: "Links",
+    performances: [
+      { text: "original theatre soundtrack on spotify", href: "https://open.spotify.com/album/1GmDH36Ah6RQfTKlc61C5A" },
+      { text: "serendipity arts festival", href: "https://www.serendipityartsfestival.com/" },
+      { text: "bhasha centre for performing arts", href: "https://www.facebook.com/bhashacentre" },
+    ],
   },
   {
     id: "zllll",
@@ -551,6 +562,7 @@ const sortedAwards = [...awards].sort(byYear);
       .sp-player { position: relative; background: var(--bg); overflow: hidden; }
       .sp-player iframe { display: block; width: 100%; height: 152px; border: 0; background: var(--bg); filter: grayscale(1) contrast(1.05) brightness(0.9); transition: filter 0.4s ease; }
       .sp-player::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0,0,0,.16) 0 1px, transparent 1px 3px); transition: opacity .3s ease; }
+      .sp-player iframe.is-album { height: 352px; }
       .sp-player:hover iframe, .sp-player:focus-within iframe { filter: none; }
       .sp-player:hover::after, .sp-player:focus-within::after { opacity: 0; }
       .episode-list { list-style: none; margin-top: 12px; }
@@ -940,12 +952,13 @@ const sortedAwards = [...awards].sort(byYear);
           photosSec.hidden = gal.length === 0;
           const audSec = document.getElementById('modalAudioSection');
           const aud = document.getElementById('modalAudio');
-          if (data.spotifyShow || (data.episodes && data.episodes.length)) {
+          if (data.spotifyAlbum || data.spotifyShow || (data.episodes && data.episodes.length)) {
             const sf = document.createElement('iframe');
             const embed = (kind, id) => `https://open.spotify.com/embed/${kind}/${encodeURIComponent(id)}?theme=0`;
             const eps = data.episodes || [];
-            sf.src = eps.length ? embed('episode', eps[0].id) : embed('show', data.spotifyShow);
-            sf.title = `${data.title}, podcast on spotify`;
+            sf.src = data.spotifyAlbum ? embed('album', data.spotifyAlbum) : eps.length ? embed('episode', eps[0].id) : embed('show', data.spotifyShow);
+            sf.title = `${data.title}, ${data.spotifyAlbum ? 'soundtrack' : 'podcast'} on spotify`;
+            if (data.spotifyAlbum) sf.classList.add('is-album');
             sf.loading = 'lazy';
             sf.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
             const wrapP = document.createElement('div');
