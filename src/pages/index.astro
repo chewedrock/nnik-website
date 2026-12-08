@@ -136,7 +136,7 @@ const projects = [
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
     <link rel="prefetch" href="/contact" />
     <style is:global>
       :root {
@@ -146,7 +146,7 @@ const projects = [
         --muted: #8d8b86;
         --line: #2a2a2a;
         --accent: #7dff9b;
-        --sans: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+        --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
         --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
         --pad: clamp(20px, 4vw, 40px);
       }
@@ -159,6 +159,7 @@ const projects = [
       body {
         font-family: var(--sans);
         line-height: 1.45;
+        font-feature-settings: 'ss01', 'cv11';
         -webkit-font-smoothing: antialiased;
         padding: 28px var(--pad) 48px;
         max-width: 1280px;
@@ -172,12 +173,13 @@ const projects = [
       .mono {
         font-family: var(--mono);
         font-size: 12px;
-        font-weight: 500;
-        letter-spacing: 0.04em;
+        font-weight: 400;
+        letter-spacing: 0.06em;
         text-transform: lowercase;
         color: var(--muted);
       }
       .num { color: var(--accent); margin-right: 6px; }
+      .section-head, .awards-head { font-weight: 700; }
 
       .topbar {
         display: flex;
@@ -193,8 +195,8 @@ const projects = [
         margin-top: clamp(32px, 4.5vw, 56px);
         font-size: clamp(44px, 6vw, 88px);
         line-height: 0.95;
-        font-weight: 700;
-        letter-spacing: -0.04em;
+        font-weight: 800;
+        letter-spacing: -0.042em;
       }
       .name span { color: var(--accent); }
 
@@ -207,7 +209,7 @@ const projects = [
         padding-bottom: 36px;
         border-bottom: 1px solid var(--line);
       }
-      .intro p { max-width: 560px; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.45; color: #c9c7c2; }
+      .intro p { max-width: 560px; font-size: clamp(17px, 1.4vw, 20px); font-weight: 500; line-height: 1.4; letter-spacing: -0.01em; color: #c9c7c2; }
 
       .section-head {
         display: flex;
@@ -330,7 +332,7 @@ const projects = [
         z-index: 2;
       }
 
-      .card-title { font-size: 19px; font-weight: 600; line-height: 1.15; letter-spacing: -0.01em; transition: color 0.2s ease; }
+      .card-title { font-size: 19px; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; transition: color 0.2s ease; }
       .card-sub { font-size: 13px; line-height: 1.45; color: var(--muted); margin-top: 3px; }
       .card.is-active .card-title { color: var(--accent); }
 
@@ -365,7 +367,7 @@ const projects = [
       .awards { display: grid; grid-template-columns: 80px 1fr 1.2fr; font-size: 15px; }
       .awards > * { padding: 11px 12px 11px 0; border-bottom: 1px solid #1f1f1f; }
       .awards .y { font-family: var(--mono); font-size: 12px; color: var(--muted); }
-      .awards .t { font-weight: 500; }
+      .awards .t { font-weight: 600; letter-spacing: -0.01em; }
       .awards .e { color: var(--muted); }
 
       footer {
@@ -415,7 +417,7 @@ const projects = [
       }
       .close-btn:hover { border-color: var(--accent); color: var(--accent); }
       .modal-header { margin-bottom: 28px; padding-right: 90px; }
-      .modal-title { font-size: 36px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.05; }
+      .modal-title { font-size: 36px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.05; }
       .modal-sub { margin-top: 10px; }
       .modal-section { padding-top: 16px; margin-top: 20px; border-top: 1px solid var(--line); }
       .modal-section .mono { margin-bottom: 8px; }
