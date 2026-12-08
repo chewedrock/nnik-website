@@ -1,5 +1,5 @@
 ---
-// src/pages/contact.astro — Minimal German Grid + Schubert-inspired Acoustic Phase-Lock 2FA
+// src/pages/contact.astro — contact form with the 'moment of silence' human check
 import Analytics from '@vercel/analytics/astro';
 ---
 
@@ -8,31 +8,39 @@ import Analytics from '@vercel/analytics/astro';
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Contact — Nikhil Nagaraj</title>
-    <link rel="icon" href="/favicon.ico?v=5" sizes="32x32" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=5" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=5" />
+    <title>Contact · Nikhil Nagaraj</title>
+    <link rel="icon" href="/favicon.ico?v=6" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=6" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=6" />
+    <meta name="description" content="Get in touch with Nikhil Nagaraj, sound designer working in spatial audio, based in Bangalore." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
     <link rel="preconnect" href="https://formspree.io" crossorigin />
     <link rel="prefetch" href="/" />
   </head>
   <body>
-    <nav class="top-nav">
-      <a href="/">← home</a>
-    </nav>
+    <header class="topbar mono">
+      <a href="/">Nikhil Nagaraj</a>
+      <nav>
+        <a href="/">Index</a>
+        <a href="/#awards">Awards</a>
+        <a href="/contact" class="active" aria-current="page">Contact</a>
+      </nav>
+    </header>
 
-    <main class="contact-container">
-      <header class="contact-header">
-        <h1>// contact</h1>
-        <p class="subtitle">sound design, direction, & collaborations</p>
-      </header>
+    <main>
+      <h1 class="name">Contact<span>.</span></h1>
+      <div class="intro">
+        <p>Available for select film, interactive and spatial audio commissions.</p>
+      </div>
 
       <div class="contact-grid">
         <div class="contact-info">
-          <p>Available for select film, interactive, and spatial audio commissions.</p>
-          <div class="spec-sheet">
-            <div class="spec-row"><span>protocol</span><span>a moment of silence</span></div>
-            <div class="spec-row"><span>input</span><span>hold, then let go</span></div>
-            <div class="spec-row"><span>status</span><span id="sidebarStatus">awaiting input</span></div>
+                    <div class="spec-sheet mono">
+            <div class="spec-row"><span>based in</span><span>Bangalore</span></div>
+            <div class="spec-row"><span>human check</span><span>a moment of silence</span></div>
+            <div class="spec-row"><span>status</span><span id="sidebarStatus">waiting</span></div>
           </div>
         </div>
 
@@ -42,19 +50,19 @@ import Analytics from '@vercel/analytics/astro';
           <input type="hidden" id="calibrationToken" name="calibration_verification" value="" />
 
           <div class="form-group">
-            <label for="name">// 01. name</label>
+            <label for="name">Name</label>
             <input type="text" id="name" name="name" autocomplete="name" required placeholder="your name" />
           </div>
 
           <div class="form-group">
-            <label for="email">// 02. email</label>
+            <label for="email">Email</label>
             <input type="email" id="email" name="email" autocomplete="email" required placeholder="your@email.com" />
           </div>
 
           <!-- Human check: a moment of silence (visual, no sound needed) -->
           <section id="gateModule" class="gate-module">
             <div class="gate-header">
-              <span class="gate-id">// 02b. a moment of silence</span>
+              <span class="gate-id mono">A moment of silence</span>
             </div>
             <p class="gate-instruction">press and hold. when the noise settles into a ring and glows, let go.</p>
             <div class="silence-stage">
@@ -67,21 +75,26 @@ import Analytics from '@vercel/analytics/astro';
           </section>
 
           <div class="form-group">
-            <label for="subject">// 03. subject</label>
-            <input type="text" id="subject" name="subject" required placeholder="project inquiry / collaboration" />
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" name="subject" required placeholder="project, collaboration, hello" />
           </div>
 
           <div class="form-group">
-            <label for="message">// 04. message</label>
-            <textarea id="message" name="message" rows="6" required placeholder="details about your inquiry..."></textarea>
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="6" required placeholder="tell me about your project"></textarea>
           </div>
 
           <div class="submit-row">
-            <button type="submit" id="submitBtn" class="submit-btn" disabled>[quiet the room to send]</button>
+            <button type="submit" id="submitBtn" class="submit-btn" disabled>Send</button>
           </div>
         </form>
       </div>
     </main>
+
+    <footer class="mono">
+      <a href="/">Index</a>
+      <span>© {new Date().getFullYear()} Nikhil Nagaraj</span>
+    </footer>
 
     <Analytics />
 
@@ -186,9 +199,9 @@ import Analytics from '@vercel/analytics/astro';
             btn.disabled = true;
             gateModule.classList.add('is-locked');
             say('thank you for the quiet. say hello below');
-            sidebarStatus.textContent = 'quiet // ready';
+            sidebarStatus.textContent = 'ready to send';
             submitBtn.disabled = false;
-            submitBtn.textContent = '[send message]';
+            
             tokenInput.value = `silence_${Math.round(heldFor)}ms`;
           }
         }
@@ -215,159 +228,128 @@ import Analytics from '@vercel/analytics/astro';
   </body>
 </html>
 
-<style>
+<style is:global>
+  /* Same tokens and type scale as the homepage (src/pages/index.astro) */
   :root {
-    --bg: #000000;
-    --surface: #080808;
-    --fg: #ffffff;
-    --muted: #888888;
-    --border: #222222;
-    --accent: #00ff66;
-    color-scheme: dark light;
+    --bg: #0c0c0c;
+    --surface: #161616;
+    --text: #e8e6e1;
+    --fg: #e8e6e1;
+    --muted: #8d8b86;
+    --line: #2a2a2a;
+    --border: #2a2a2a;
+    --accent: #7dff9b;
+    --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --pad: clamp(20px, 4vw, 40px);
   }
 
-  @media (prefers-color-scheme: light) {
-    :root {
-      --bg: #f6f6f4;
-      --surface: #ffffff;
-      --fg: #111111;
-      --muted: #666666;
-      --border: #cccccc;
-      --accent: #008f39;
-    }
-  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
 
-  * {
-    box-sizing: border-box;
-  }
-
+  html, body { background: var(--bg); color: var(--text); text-transform: lowercase; }
+  button, input, textarea { text-transform: inherit; }
   body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--fg);
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-family: var(--sans);
+    line-height: 1.45;
+    font-feature-settings: 'ss01', 'cv11';
     -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeSpeed;
-    text-transform: lowercase;
-  }
-
-  .hp-field {
-    position: absolute;
-    left: -9999px;
-    opacity: 0;
-    pointer-events: none;
-  }
-
-  .top-nav {
-    max-width: 1080px;
+    padding: 28px var(--pad) 48px;
+    max-width: 1280px;
     margin: 0 auto;
-    padding: 2.5rem 2rem 0;
   }
 
-  .top-nav a {
-    color: inherit;
-    text-decoration: none;
-    font-size: 1rem;
-    opacity: 0.65;
-    touch-action: manipulation;
-  }
+  a { color: inherit; text-decoration: none; }
+  a:hover, a:focus-visible { color: var(--accent); }
+  :focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; }
 
-  .top-nav a:hover {
-    opacity: 1;
-    color: var(--accent);
-  }
-
-  .contact-container {
-    max-width: 1080px;
-    margin: 0 auto;
-    padding: 3.5rem 2rem 5rem;
-  }
-
-  .contact-header {
-    margin-bottom: 3.5rem;
-    border-bottom: 1px solid var(--fg);
-    padding-bottom: 1.5rem;
-  }
-
-  h1 {
-    font-size: 2.2rem;
-    font-weight: 900;
-    margin: 0 0 0.5rem 0;
-    letter-spacing: -0.03em;
-  }
-
-  .subtitle {
+  .mono {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.06em;
     color: var(--muted);
-    font-size: 1rem;
-    margin: 0;
   }
+
+  .hp-field { position: absolute; left: -9999px; opacity: 0; pointer-events: none; }
+
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar nav { display: flex; gap: 28px; }
+  .topbar nav a.active { color: var(--text); }
+
+  .name {
+    margin-top: clamp(32px, 4.5vw, 56px);
+    font-size: clamp(36px, 4.4vw, 60px);
+    line-height: 0.95;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+  }
+  .name span { color: var(--accent); }
+
+  .intro {
+    margin-top: 20px;
+    padding-bottom: 36px;
+    border-bottom: 1px solid var(--line);
+  }
+  .intro p { max-width: 560px; font-size: clamp(17px, 1.4vw, 20px); font-weight: 500; line-height: 1.4; letter-spacing: -0.01em; color: #c9c7c2; }
 
   .contact-grid {
     display: grid;
     grid-template-columns: 1fr 1.65fr;
-    gap: 4.5rem;
+    gap: clamp(32px, 6vw, 80px);
     align-items: start;
+    margin-top: 40px;
   }
 
-  .contact-info p {
-    font-size: 1.05rem;
-    line-height: 1.7;
-    margin-top: 0;
-    margin-bottom: 2rem;
-  }
-
-  .spec-sheet {
-    border-top: 1px solid var(--border);
-    font-size: 0.85rem;
-  }
-
+  .spec-sheet { border-top: 1px solid var(--line); }
   .spec-row {
     display: flex;
     justify-content: space-between;
-    padding: 0.65rem 0;
-    border-bottom: 1px solid var(--border);
-    color: var(--muted);
+    gap: 16px;
+    padding: 11px 0;
+    border-bottom: 1px solid #1f1f1f;
   }
+  .spec-row span:last-child { color: var(--text); }
 
-  .spec-row span:last-child {
-    color: var(--fg);
-  }
-
-  .contact-form {
-    display: flex;
-    flex-direction: column;
-    gap: 1.65rem;
-  }
-
-  .form-group {
-    display: flex;
-    flex-direction: column;
-    gap: 0.55rem;
-  }
+  .contact-form { display: flex; flex-direction: column; gap: 24px; }
+  .form-group { display: flex; flex-direction: column; gap: 8px; }
 
   label {
-    font-size: 0.85rem;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.06em;
     color: var(--muted);
-    letter-spacing: 0.04em;
   }
 
   input,
   textarea {
     width: 100%;
     background: var(--surface);
-    border: 1px solid var(--border);
-    padding: 0.95rem 1.1rem;
-    color: inherit;
-    font-family: inherit;
-    font-size: 1rem;
+    border: 1px solid var(--line);
     border-radius: 0;
+    padding: 13px 14px;
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.45;
     transition: border-color 0.15s ease;
   }
+  input::placeholder, textarea::placeholder { color: #5f5d59; }
+  textarea { resize: vertical; }
+  input:focus, textarea:focus { outline: none; border-color: var(--muted); }
 
-  input:focus,
-  textarea:focus {
-    outline: none;
-    border-color: var(--fg);
+  footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 72px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
   }
 
   /* Human check: a moment of silence */
@@ -386,10 +368,7 @@ import Analytics from '@vercel/analytics/astro';
     margin-bottom: 0.65rem;
   }
 
-  .gate-id {
-    font-size: 0.82rem;
-    color: var(--muted);
-  }
+  .gate-id { display: block; }
 
   .gate-module.is-locked .gate-id,
   .gate-module.is-locked .gate-status {
@@ -397,7 +376,7 @@ import Analytics from '@vercel/analytics/astro';
   }
 
   .gate-instruction {
-    font-size: 0.88rem;
+    font-size: 15px;
     color: var(--fg);
     margin: 0 0 1rem 0;
     line-height: 1.5;
@@ -429,8 +408,9 @@ import Analytics from '@vercel/analytics/astro';
     border: 1px solid var(--border);
     background: color-mix(in srgb, var(--bg) 70%, transparent);
     color: var(--fg);
-    font-family: inherit;
-    font-size: 0.8rem;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.06em;
     cursor: pointer;
     touch-action: none;
     user-select: none;
@@ -462,7 +442,9 @@ import Analytics from '@vercel/analytics/astro';
     bottom: 0.75rem;
     margin: 0;
     text-align: center;
-    font-size: 0.78rem;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.06em;
     color: var(--muted);
     transition: color 0.3s ease;
   }
@@ -474,11 +456,12 @@ import Analytics from '@vercel/analytics/astro';
   .submit-btn {
     align-self: flex-start;
     background: transparent;
-    border: 1px solid var(--fg);
-    color: var(--fg);
-    font-family: inherit;
-    font-size: 1rem;
-    padding: 0.95rem 1.8rem;
+    border: 1px solid var(--line);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 600;
+    padding: 12px 28px;
     cursor: pointer;
     transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     touch-action: manipulation;
@@ -496,13 +479,19 @@ import Analytics from '@vercel/analytics/astro';
 
   .submit-btn:not(:disabled):hover {
     background: var(--accent);
-    color: #000000;
+    color: var(--bg);
   }
 
   @media (max-width: 768px) {
     .contact-grid {
       grid-template-columns: 1fr;
-      gap: 2.5rem;
+      gap: 40px;
     }
+  }
+
+  @media (max-width: 640px) {
+    .topbar nav { gap: 18px; }
+    .spec-sheet { border-top: 0; }
+    footer { flex-direction: column; }
   }
 </style>
