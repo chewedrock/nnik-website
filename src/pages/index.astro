@@ -133,9 +133,9 @@ const projects = [
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Nikhil Nagaraj · Sound Designer, Spatial Audio</title>
     <meta name="description" content="Nikhil Nagaraj is a sound designer working in spatial audio, based in Bangalore." />
-    <link rel="icon" href="/favicon.ico?v=6" sizes="32x32" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=6" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=6" />
+    <link rel="icon" href="/favicon.ico?v=7" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=7" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=7" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -200,7 +200,9 @@ const projects = [
         font-weight: 800;
         letter-spacing: -0.035em;
       }
-      .name span { color: var(--accent); }
+      .name .br { color: var(--accent); }
+      .name .br:first-child { margin-right: 0.14em; }
+      .name .br:last-child { margin-left: 0.14em; }
 
       .intro {
         display: flex;
@@ -481,7 +483,7 @@ const projects = [
       </nav>
     </header>
 
-    <h1 class="name">Nikhil Nagaraj<span>.</span></h1>
+    <h1 class="name"><span class="br" aria-hidden="true">[</span>Nikhil Nagaraj<span class="br" aria-hidden="true">]</span></h1>
 
     <div class="intro">
       <p>Sound designer, spatial audio.<br /><span class="formats">Based in Bangalore.</span></p>
