@@ -1,0 +1,332 @@
+---
+// src/pages/about.astro — bio page (after felixdeufel.net/about and alexanderschubert.net/bio, in this site's own style)
+import Analytics from '@vercel/analytics/astro';
+import GlitchLib from '../components/GlitchLib.astro';
+import { awards } from '../data/awards.js';
+
+// one bio, merged from Nik's long and short versions (text stays proper case; the page renders it lowercase)
+const bio = [
+  "Nikhil Nagaraj (b. 1990, Bangalore) is a sound designer, engineer, eco-acoustics researcher, interdisciplinary artist and musician with over 15 years of experience. He has a strong fascination for human aural perception and hearing, and his concepts and works intersect design, technology, science and philosophy.",
+  "He experiments with spatial sound in pitch-dark rooms, fading out visual stimulus completely to create intense, hallucinatory listening experiences. His works explore the influence of sound and music on emotions and images, the narrative and remembering power of sound, and its enormous impact on how we perceive space.",
+  "His music brings electronic and acoustic worlds together, combining traditional Indian music with contemporary classical and electronic concepts, and transforming them through spatial sound, sensors and 3D soundscapes into immersive experiences. Since 2016 he has focused on gestural and algorithmic composition in both his writing and research, contributing to media labs and artist collectives worldwide.",
+  "Nikhil is a founding member of the ensemble zLLLL and of 12 Hz Sound Laboratories, a centre for research and technology for immersive media in Bangalore. His technical training in sound and computers is the basis for a fearless way of working with technology, and the mix of aesthetic, technical and scientific thinking in his work has found a warm reception.",
+  "Alongside his own work, he has held almost every role in a sound team, for theatre productions, festivals, concerts, touring shows and events: system designer, technician, composer, operator and production mix engineer.",
+  "He wants his works to play like albums that take you on a journey, existing as companion pieces to a performance or as works in their own right. They have been presented many times by touring Indian theatre and dance companies, and at festivals including Zürcher Theater Spektakel, India Week, Made in Hessen, Serendipity Arts Festival, Theatre on the Square, Secondo Festival, India by the Bay and Festival Quartiers Danses.",
+  "In 2014 he won the Mahindra Excellence in Theatre Award for his sound design for the production C Sharp C Blunt. In 2018 he was Goethe-Institut artist in residence at WISP Kollektiv in Leipzig, and his work has since been supported by the Prince Claus Fund (Artistic Responses to Environmental Change) and the Goethe-Institut's Internationaler Koproduktionsfonds.",
+];
+
+const shortBio = "Nikhil Nagaraj (b. 1990, Bangalore) is a sound designer, engineer, eco-acoustics researcher and interdisciplinary artist working with spatial sound. He experiments with sound in pitch-dark rooms to create immersive, hallucinatory listening experiences, combining traditional Indian music with contemporary classical and electronic concepts. He is a founding member of zLLLL and 12 Hz Sound Laboratories, and won the 2014 Mahindra Excellence in Theatre Award for sound design.";
+
+const facts = [
+  ["born", "1990, Bangalore"],
+  ["based in", "Bangalore, open to travel"],
+  ["practice", "sound design, spatial audio, composition, eco-acoustics"],
+  ["formats", "binaural, ambisonics, dolby atmos, multi-speaker arrays"],
+  ["founding member", "zLLLL, 12 Hz Sound Laboratories"],
+  ["experience", "15+ years"],
+];
+
+// from Nik's LinkedIn; latest first
+const experience = [
+  { role: "Spatial audio & sound design", place: "12 Hz Sound Laboratories, Bangalore", note: "multi-channel sound systems, binaural productions, sound design and operation for touring theatre and dance", year: "2013–now" },
+  { role: "Sound technician, head sound & light technician", place: "Royal Caribbean International", note: "Icon, Quantum, Explorer and Serenade of the Seas", year: "2023–2025" },
+  { role: "Recording engineer", place: "Basement Tapes Studios, Bangalore", note: "", year: "2011–2017" },
+  { role: "Sound designer", place: "Freelance", note: "", year: "2009–2014" },
+];
+
+const festivals = [
+  ["Zürcher Theater Spektakel", "CH"],
+  ["India Week", "DE"],
+  ["Made in Hessen", "DE"],
+  ["Secondo Festival", "CH"],
+  ["Serendipity Arts Festival", "IN"],
+  ["Theatre on the Square", "ZA"],
+  ["India by the Bay", "HK"],
+  ["Festival Quartiers Danses", "CA"],
+  ["Nepal International Theatre Festival", "NP"],
+];
+
+const certifications = [
+  { title: "Dante Domain Manager Administrator, Dante Level 3", from: "Audinate", year: "2025" },
+  { title: "Wireless Workbench 7, Axient Digital", from: "Shure", year: "2023–2024" },
+  { title: "Installed Audio, Cabling and Audio Essentials", from: "HARMAN", year: "2024" },
+  { title: "d&b Systems Reality", from: "ANSATA", year: "2024" },
+  { title: "Portable System Deployment", from: "Meyer Sound", year: "2018" },
+];
+
+const yr = (y) => y.split(/[–-]/).map(Number);
+const byYear = (a, b) => { const [as, ae = as] = yr(a.year), [bs, be = bs] = yr(b.year); return be - ae || bs - as; };
+const sortedAwards = [...awards].sort(byYear);
+
+// stills for the glitch frame: every project poster
+const stills = [
+  "if-we-vanish", "eidgah-ke-jinnat", "shizukesa", "once-upon-a-time", "i-am-not-here", "scrolls-and-leaves", "songs-of-sleep", "the-threshold", "zllll",
+].map((id) => `/media/posters/${id}.webp?v=10`);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>about · nikhil nagaraj</title>
+    <link rel="icon" href="/favicon.ico?v=7" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=7" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=7" />
+    <meta name="description" content="Nikhil Nagaraj (b. 1990, Bangalore) is a sound designer, engineer, eco-acoustics researcher and interdisciplinary artist working with spatial sound." />
+    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <style is:inline>
+      @font-face { font-family: 'Inter'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/fonts/inter-latin.woff2) format('woff2'); }
+      @font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 100 800; font-display: swap; src: url(/fonts/jetbrains-mono-latin.woff2) format('woff2'); }
+    </style>
+    <link rel="prefetch" href="/" />
+  </head>
+  <body>
+    <header class="topbar mono">
+      <nav>
+        <a href="/">Index</a>
+        <a href="/about" class="active" aria-current="page">About</a>
+        <a href="/#awards">Awards</a>
+        <a href="/contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <h1 class="name"><span class="br" aria-hidden="true">[</span>About<span class="br" aria-hidden="true">]</span></h1>
+      <div class="intro">
+        <p>Sound designer, spatial audio.<br /><span class="formats">Born 1990, based in Bangalore.</span></p>
+      </div>
+
+      <div class="about-grid">
+        <article class="bio">
+          <div class="label mono">bio</div>
+          {bio.map((p) => <p>{p}</p>)}
+        </article>
+
+        <aside class="side">
+          <figure class="frame" aria-hidden="true" data-stills={JSON.stringify(stills)}>
+            <img src={stills[0]} alt="" width="800" height="530" decoding="async" />
+            <canvas width="288" height="360"></canvas>
+          </figure>
+          <div class="spec-sheet mono">
+            {facts.map(([k, v]) => <div class="spec-row"><span>{k}</span><span>{v}</span></div>)}
+          </div>
+          <div class="short">
+            <div class="short-head">
+              <span class="label mono">short bio</span>
+              <button type="button" class="copy mono" id="copyShort"><span class="br">[</span>copy<span class="br">]</span></button>
+            </div>
+            <p id="shortBio">{shortBio}</p>
+          </div>
+        </aside>
+      </div>
+
+      <section class="block">
+        <table class="list">
+          <thead><tr><th>Experience</th><th class="hide-sm">where</th><th class="y">years</th></tr></thead>
+          <tbody>
+            {experience.map((e) => (
+              <tr>
+                <td class="t">{e.role}{e.note && <span class="note">{e.note}</span>}</td>
+                <td class="e">{e.place}</td>
+                <td class="y">{e.year}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+
+      <section class="block two">
+        <table class="list">
+          <thead><tr><th>Selected festivals</th><th class="y">country</th></tr></thead>
+          <tbody>
+            {festivals.map(([f, c]) => (
+              <tr><td class="t">{f}</td><td class="y">{c}</td></tr>
+            ))}
+          </tbody>
+        </table>
+        <table class="list">
+          <thead><tr><th>Awards &amp; grants</th><th class="y">year</th></tr></thead>
+          <tbody>
+            {sortedAwards.map((a) => (
+              <tr><td class="t">{a.title}<span class="note">{a.event}</span></td><td class="y">{a.year}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+
+      <section class="block">
+        <table class="list">
+          <thead><tr><th>Certifications</th><th class="hide-sm">from</th><th class="y">year</th></tr></thead>
+          <tbody>
+            {certifications.map((c) => (
+              <tr><td class="t">{c.title}</td><td class="e">{c.from}</td><td class="y">{c.year}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+    </main>
+
+    <footer class="mono">
+      <a href="/contact">Contact</a>
+      <span>© {new Date().getFullYear()} Nikhil Nagaraj</span>
+    </footer>
+
+    <GlitchLib />
+    <script is:inline>
+      // portrait frame: project stills drift and glitch through the same GPU shader as the homepage
+      (() => {
+        const fig = document.querySelector('.frame');
+        if (!fig) return;
+        const cv = fig.querySelector('canvas');
+        const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const render = !reduce && window.nnGlitch && window.nnGlitch(cv);
+        if (!render) return; // the plain still stays
+        const urls = JSON.parse(fig.dataset.stills);
+        const ims = urls.map((u, i) => { if (i === 0) return fig.querySelector('img'); const im = new Image(); im.decoding = 'async'; return Object.assign(im, { _src: u }); });
+        let cur = 0, since = 0, burst = 0, last = 0, visible = true;
+        const W = cv.width, H = cv.height;
+        new IntersectionObserver((e) => { visible = e[0].isIntersecting; }).observe(fig);
+        document.addEventListener('visibilitychange', () => { visible = !document.hidden; });
+        function frame(t) {
+          requestAnimationFrame(frame);
+          if (!visible || t - last < 1000 / 24) return;
+          last = t;
+          let im = ims[cur];
+          if (!since) since = t;
+          if (t - since > 4200) { // next still, with a glitch on the cut
+            const n = (cur + 1) % ims.length;
+            if (!ims[n].src) ims[n].src = ims[n]._src;
+            if (ims[n].complete && ims[n].naturalWidth) { cur = n; im = ims[n]; since = t; burst = 7; }
+          }
+          // fetch the one after next ahead of time
+          const nn = ims[(cur + 1) % ims.length];
+          if (!nn.src) nn.src = nn._src;
+          if (!(im.complete && im.naturalWidth)) return;
+          const k = (t - since) / 4200;
+          if (burst === 0 && Math.random() < 0.03) burst = 3 + ((Math.random() * 4) | 0);
+          render(im, im.naturalWidth, im.naturalHeight, {
+            zoom: 1.08 + 0.06 * k, panX: (k - 0.5) * 24, panY: 0,
+            split: burst > 0 ? 2 + ((Math.random() * 6) | 0) : 1, burst: burst > 0,
+            mono: true, bright: 0.95, contrast: 1.2, grain: 16, dim: 0.8,
+          });
+          if (burst > 0) burst--;
+          fig.classList.add('is-live');
+        }
+        requestAnimationFrame(frame);
+      })();
+
+      document.getElementById('copyShort')?.addEventListener('click', async (e) => {
+        const b = e.currentTarget, txt = document.getElementById('shortBio').textContent;
+        try { await navigator.clipboard.writeText(txt); b.innerHTML = '<span class="br">[</span>copied<span class="br">]</span>'; }
+        catch { const r = document.createRange(); r.selectNodeContents(document.getElementById('shortBio')); getSelection().removeAllRanges(); getSelection().addRange(r); }
+        setTimeout(() => { b.innerHTML = '<span class="br">[</span>copy<span class="br">]</span>'; }, 1800);
+      });
+    </script>
+
+    <Analytics />
+  </body>
+</html>
+
+<style is:global>
+  /* same tokens and type scale as the homepage */
+  :root {
+    --bg: #0c0c0c;
+    --surface: #161616;
+    --text: #e8e6e1;
+    --muted: #8d8b86;
+    --line: #2a2a2a;
+    --accent: #7dff9b;
+    --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --pad: clamp(20px, 4vw, 40px);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--bg); color: var(--text); text-transform: lowercase; }
+  button { text-transform: inherit; font: inherit; }
+  body {
+    font-family: var(--sans);
+    line-height: 1.45;
+    font-feature-settings: 'ss01', 'cv11';
+    -webkit-font-smoothing: antialiased;
+    padding: 28px var(--pad) 48px;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+  a { color: inherit; text-decoration: none; }
+  a:hover, a:focus-visible { color: var(--accent); }
+  :focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; }
+  .mono { font-family: var(--mono); font-size: 12px; font-weight: 400; letter-spacing: 0.06em; color: var(--muted); }
+
+  .topbar { display: flex; justify-content: flex-end; align-items: center; padding-bottom: 16px; }
+  .topbar nav { display: flex; gap: 28px; }
+  .topbar nav a { color: var(--text); }
+  .topbar nav a.active { color: var(--accent); }
+
+  .name { margin-top: clamp(32px, 4.5vw, 56px); font-size: clamp(36px, 4.4vw, 60px); line-height: 0.95; font-weight: 800; letter-spacing: -0.035em; }
+  .name .br { color: var(--accent); }
+  .name .br:first-child { margin-right: 0.14em; }
+  .name .br:last-child { margin-left: 0.14em; }
+  .intro { margin-top: 20px; }
+  .intro p { max-width: 560px; font-size: clamp(17px, 1.4vw, 20px); font-weight: 500; line-height: 1.4; letter-spacing: -0.01em; color: #c9c7c2; }
+  .intro .formats { color: var(--muted); }
+
+  .label { display: block; color: var(--accent); margin-bottom: 14px; }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    gap: clamp(32px, 6vw, 80px);
+    align-items: start;
+    margin-top: 56px;
+  }
+  .bio p { max-width: 640px; font-size: 15px; line-height: 1.65; color: #d6d4cf; }
+  .bio p + p { margin-top: 1.05em; }
+  .bio p:first-of-type { font-size: clamp(17px, 1.4vw, 20px); font-weight: 500; line-height: 1.45; letter-spacing: -0.01em; color: var(--text); }
+
+  .side { position: sticky; top: 28px; display: flex; flex-direction: column; gap: 28px; }
+  .frame { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--surface); }
+  .frame img, .frame canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .frame img { filter: grayscale(1) contrast(1.1) brightness(0.9); }
+  .frame canvas { opacity: 0; transition: opacity 0.6s ease; image-rendering: pixelated; }
+  .frame.is-live canvas { opacity: 1; }
+  .frame::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(to bottom, rgba(0,0,0,.35) 0 1px, transparent 1px 3px); }
+
+  .spec-sheet { border-top: 1px solid var(--line); }
+  .spec-row { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid #1f1f1f; }
+  .spec-row span:first-child { color: var(--accent); white-space: nowrap; }
+  .spec-row span:last-child { color: var(--text); text-align: right; }
+
+  .short p { font-size: 13px; line-height: 1.55; color: var(--muted); }
+  .short-head { display: flex; justify-content: space-between; align-items: baseline; }
+  .copy { background: none; border: 0; color: var(--text); cursor: pointer; padding: 0; }
+  .copy .br { color: var(--accent); font-weight: 700; margin: 0 .35em; }
+  .copy:hover { color: var(--accent); }
+
+  .block { margin-top: 64px; }
+  .block.two { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 80px); align-items: start; }
+  .list { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.5; }
+  .list th { text-align: left; font-family: var(--mono); font-size: 12px; font-weight: 400; letter-spacing: 0.06em; color: var(--accent); padding: 10px 12px 6px 0; }
+  .list th.y { text-align: right; padding-right: 0; }
+  .list td { padding: 6px 12px 6px 0; vertical-align: baseline; }
+  .list tbody tr:hover td { color: var(--text); }
+  .list .t { font-weight: 600; letter-spacing: -0.01em; }
+  .list .note { display: block; font-weight: 400; font-size: 13px; color: var(--muted); letter-spacing: 0; margin-top: 1px; }
+  .list .e { color: var(--muted); }
+  .list td.y { font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; color: var(--muted); text-align: right; padding-right: 0; white-space: nowrap; width: 1%; }
+
+  footer { display: flex; justify-content: space-between; gap: 12px; margin-top: 64px; padding-top: 14px; }
+
+  @media (max-width: 860px) {
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .side { position: static; order: -1; }
+    .frame { aspect-ratio: 16 / 10; }
+    .block.two { grid-template-columns: 1fr; gap: 48px; }
+  }
+  @media (max-width: 640px) {
+    .topbar nav { gap: 18px; }
+    .hide-sm, .list td.e { display: none; }
+    footer { flex-direction: column; }
+  }
+</style>
