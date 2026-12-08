@@ -125,9 +125,9 @@ const projects = [
     performances: ["goethe-institut / national tour 2018-2019"],
   }
 ];
-// oldest first; ranges sort by start year, then end year
+// latest first; ranges sort by end year, then start year
 const yr = (y) => y.split(/[–-]/).map(Number);
-const byYear = (a, b) => { const [as, ae = as] = yr(a.year), [bs, be = bs] = yr(b.year); return as - bs || ae - be; };
+const byYear = (a, b) => { const [as, ae = as] = yr(a.year), [bs, be = bs] = yr(b.year); return be - ae || bs - as; };
 const sortedProjects = [...projects].sort(byYear);
 const sortedAwards = [...awards].sort(byYear);
 ---
