@@ -17,11 +17,7 @@ const bio = [
 // from Nik's 2025 CV (+ LinkedIn); order doesn't matter, lists sort newest first
 const experience = [
   { role: "Spatial audio & sound design", place: "12 Hz Sound Laboratories, Bangalore", note: "multi-channel sound systems, binaural productions, sound design and operation for touring theatre and dance", year: "2013–now" },
-  { role: "Sound technician", place: "Royal Caribbean International", note: "Icon of the Seas", year: "2025" },
-  { role: "Sound technician", place: "Royal Caribbean International", note: "Quantum of the Seas", year: "2025" },
-  { role: "Sound technician", place: "Royal Caribbean International", note: "Explorer of the Seas", year: "2024–2025" },
-  { role: "Head sound & light technician", place: "Royal Caribbean International", note: "Serenade of the Seas", year: "2023–2024" },
-  { role: "Sound technician", place: "Royal Caribbean International", note: "Serenade of the Seas", year: "2023" },
+  { role: "Sound technician, head sound & light technician", place: "Royal Caribbean International", note: "Icon, Quantum, Explorer and Serenade of the Seas", year: "2023–2025" },
   { role: "Touring mix engineer & recording mix engineer", place: "Clown With a Frown", note: "", year: "2014–2019" },
   { role: "Recording engineer", place: "Basement Tapes Recording Studios, Bangalore", note: "", year: "2012–2017" },
   { role: "Sound designer", place: "Freelance", note: "", year: "2009–2014" },
@@ -87,7 +83,7 @@ const sortedPress = newestFirst(press);
 
 // the big +/− sections on the about page, in this order; empty ones are left out
 const sections = [
-  { id: "experience", title: "Experience", rows: sortedExperience.map((e) => ({ t: e.place === "Royal Caribbean International" && e.note ? `${e.role}, ${e.note}` : e.role, e: e.place, y: e.year })) },
+  { id: "experience", title: "Experience", rows: sortedExperience.map((e) => ({ t: e.role, e: e.place, y: e.year })) },
   { id: "awards", title: "Awards & grants", rows: sortedAwards.map((a) => ({ t: a.title, e: a.event, y: a.year })) },
   { id: "exhibitions", title: "Exhibitions, concerts & festivals", rows: [...sortedWorks.map((w) => { const [role, withWho] = w.e.split(" · "); return { t: `${role}, ${w.t}`, e: withWho, y: w.year }; }), ...sortedFestivals.map((f) => ({ t: f.name, cc: f.country, y: f.year ?? "" }))] },
   { id: "workshops", title: "Workshops & seminars", rows: sortedWorkshops.map((c) => ({ t: c.title, e: c.from, y: c.year ?? "" })) },
