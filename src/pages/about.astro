@@ -166,7 +166,7 @@ const portrait = "/media/about/nikhil-nagaraj.webp?v=2";
                 {sec.rows.map((r) => (
                   <li>
                     <span class="y">{r.y}</span>
-                    <span class="w">{r.href ? <a href={r.href} target="_blank" rel="noopener">{r.t}</a> : r.t}{r.e && <span class="e">, {r.e}</span>}{r.cc && <span class="e cc"> ({r.cc})</span>}</span>
+                    <span class="w">{r.href ? <a href={r.href} target="_blank" rel="noopener">{r.t}</a> : r.t}{r.e && <span class="e"><span class="sep" aria-hidden="true">/</span>{r.e}</span>}{r.cc && <span class="e cc"> ({r.cc})</span>}</span>
                   </li>
                 ))}
               </ul>
@@ -289,6 +289,7 @@ const portrait = "/media/about/nikhil-nagaraj.webp?v=2";
   .list .w { color: var(--text); }
   .list .e { color: var(--muted); }
   .list .cc { text-transform: uppercase; }
+  .list .sep { color: var(--accent); font-family: var(--mono); font-size: 12px; padding: 0 0.5em; }
   .list a { color: inherit; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
   .acc-body { padding: 18px 0 44px calc(clamp(30px, 4.4vw, 52px) * 0.94); animation: accin .35s ease both; }
   @keyframes accin { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
