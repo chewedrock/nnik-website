@@ -264,19 +264,37 @@ const projects = [
   {
     id: "i-am-not-here",
     title: "I Am Not Here",
-    subtitle: "Goethe-Institut sound production",
+    subtitle: "Dance-theatre sound design & composition",
     year: "2018",
     category: "sound design",
     video: "/media/videos/i-am-not-here.mp4",
-    poster: null,
-    fallbackVideo: "https://12hz.in/wp-content/uploads/2020/01/i-am-not-here-trailer.mp4",
+    poster: "/media/posters/i-am-not-here.jpg",
+    fallbackVideo: null,
+    bandcampAlbum: "1284040462",
+    tracks: [
+      { id: "1347355579", title: "Satish, I Love You" },
+      { id: "3511060146", title: "The Solo" },
+      { id: "2990574862", title: "Lotus Pond" },
+      { id: "1210135405", title: "Fish In The Pond" },
+    ],
+    gallery: [
+      { src: "/media/gallery/i-am-not-here/ianh-1.jpg", w: 1100, h: 733, wide: true },
+      { src: "/media/gallery/i-am-not-here/ianh-2.jpg", w: 779, h: 1080 },
+    ],
     credits: [
-      "sound design: nikhil nagaraj",
       "director: deepika arwind",
+      "performers: sharanya ramprakash, ronita mookerji",
+      "sound design and composition: nikhil nagaraj, pallavi md",
+      "system design, playback operation, custom dsp and quadraphonic rendering: nikhil nagaraj",
+      "photos: © aparna nori",
     ],
     support: "goethe-institut bangalore",
-    links: [["goethe-institut bangalore", "https://www.goethe.de/ins/in/en/sta/ban.html"]],
-    description: "sound design for deepika arwind's critically acclaimed production i am not here. a stark, high-tension acoustic landscape exploring presence, vulnerability, and sound dynamics.",
+    links: [
+      ["i am not here", "https://nikhilnagaraj.bandcamp.com/album/i-am-not-here-original-theatre-soundtrack-2"],
+      ["aparna nori", "http://aparnanori.com/"],
+      ["goethe-institut bangalore", "https://www.goethe.de/ins/in/en/sta/ban.html"],
+    ],
+    description: "\"i am not here\" is designed as an 8-step guide in how to censor women's writing. in parts dark, funny and brutal, the dance-theatre production looks at the subtle, almost-invisible and insidious ways in which women's writing has often been flicked to the fringes. women sit uncomfortably just out of the history of literature, while their male counterparts are accorded the status of geniuses, rebels and folk-heroes.",
     performances: ["goethe-institut / national tour 2018-2019"],
   }
 ];
@@ -640,6 +658,7 @@ const sortedAwards = [...awards].sort(byYear);
       /* spotify player dressed like the thumbnails: b&w + scanlines at rest, colour on hover */
       .sp-player { position: relative; background: var(--bg); overflow: hidden; }
       .sp-player iframe { display: block; width: 100%; height: 152px; border: 0; background: var(--bg); filter: grayscale(1) contrast(1.05) brightness(0.9); transition: filter 0.4s ease; }
+      .sp-player.is-bc iframe { height: 120px; }
       .sp-player::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0,0,0,.16) 0 1px, transparent 1px 3px); transition: opacity .3s ease; }
       .sp-player:hover iframe, .sp-player:focus-within iframe { filter: none; }
       .sp-player:hover::after, .sp-player:focus-within::after { opacity: 0; }
@@ -1129,16 +1148,20 @@ const sortedAwards = [...awards].sort(byYear);
           const aud = document.getElementById('modalAudio');
           if (data.spotifyShow || (data.episodes && data.episodes.length) || (data.tracks && data.tracks.length)) {
             const sf = document.createElement('iframe');
-            const embed = (kind, id) => `https://open.spotify.com/embed/${kind}/${encodeURIComponent(id)}?theme=0`;
+            // spotify by default; a bandcamp album uses bandcamp's slim player, started on the chosen track
+            const bc = data.bandcampAlbum ? encodeURIComponent(data.bandcampAlbum) : null;
+            const embed = bc
+              ? (kind, id) => `https://bandcamp.com/EmbeddedPlayer/album=${bc}/size=large/bgcol=333333/linkcol=7dff9b/tracklist=false/artwork=small/track=${encodeURIComponent(id)}/transparent=true/`
+              : (kind, id) => `https://open.spotify.com/embed/${kind}/${encodeURIComponent(id)}?theme=0`;
             const isAlbum = !!(data.tracks && data.tracks.length);
             const eps = isAlbum ? data.tracks : data.episodes || [];
             const kind = isAlbum ? 'track' : 'episode';
             sf.src = eps.length ? embed(kind, eps[0].id) : embed('show', data.spotifyShow);
-            sf.title = `${data.title}, ${isAlbum ? 'soundtrack' : 'podcast'} on spotify`;
+            sf.title = `${data.title}, ${isAlbum ? 'soundtrack' : 'podcast'} on ${bc ? 'bandcamp' : 'spotify'}`;
             sf.loading = 'lazy';
             sf.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
             const wrapP = document.createElement('div');
-            wrapP.className = 'sp-player';
+            wrapP.className = bc ? 'sp-player is-bc' : 'sp-player';
             wrapP.appendChild(sf);
             const kids = [wrapP];
             const SHOW = 8;
