@@ -22,6 +22,9 @@ const experience = [
   { role: "Sound designer", place: "Freelance", note: "", year: "2009–2014" },
 ];
 
+// lists show the first PREVIEW rows; a + reveals the rest (it only appears when a list is longer)
+const PREVIEW = 3;
+
 const festivals = [
   ["Zürcher Theater Spektakel", "CH"],
   ["India Week", "DE"],
@@ -110,11 +113,11 @@ const portrait = "/media/about/nikhil-nagaraj.webp?v=2";
 
       <section class="lists">
         <table class="list">
-          <caption>Experience</caption>
+          <caption>{experience.length > PREVIEW ? <button type="button" class="toggle" aria-expanded="false">Experience <span class="plus" aria-hidden="true">+</span></button> : "Experience"}</caption>
           <colgroup><col class="c1" /><col class="c2" /><col class="c3" /></colgroup>
           <tbody>
-            {experience.map((e) => (
-              <tr>
+            {experience.map((e, i) => (
+              <tr class={i >= PREVIEW ? "more" : undefined}>
                 <td class="t">{e.role}{e.note && <span class="note">{e.note}</span>}</td>
                 <td class="e">{e.place}</td>
                 <td class="y">{e.year}</td>
@@ -124,31 +127,31 @@ const portrait = "/media/about/nikhil-nagaraj.webp?v=2";
         </table>
 
         <table class="list" id="awards">
-          <caption>Awards &amp; grants</caption>
+          <caption>{sortedAwards.length > PREVIEW ? <button type="button" class="toggle" aria-expanded="false">Awards &amp; grants <span class="plus" aria-hidden="true">+</span></button> : "Awards &amp; grants"}</caption>
           <colgroup><col class="c1" /><col class="c2" /><col class="c3" /></colgroup>
           <tbody>
-            {sortedAwards.map((a) => (
-              <tr><td class="t">{a.title}</td><td class="e">{a.event}</td><td class="y">{a.year}</td></tr>
+            {sortedAwards.map((a, i) => (
+              <tr class={i >= PREVIEW ? "more" : undefined}><td class="t">{a.title}</td><td class="e">{a.event}</td><td class="y">{a.year}</td></tr>
             ))}
           </tbody>
         </table>
 
         <table class="list">
-          <caption>Selected festivals</caption>
+          <caption>{festivals.length > PREVIEW ? <button type="button" class="toggle" aria-expanded="false">Selected festivals <span class="plus" aria-hidden="true">+</span></button> : "Selected festivals"}</caption>
           <colgroup><col class="c1" /><col class="c2" /><col class="c3" /></colgroup>
           <tbody>
-            {festivals.map(([f, c]) => (
-              <tr><td class="t">{f}</td><td class="e"></td><td class="y">{c}</td></tr>
+            {festivals.map(([f, c], i) => (
+              <tr class={i >= PREVIEW ? "more" : undefined}><td class="t">{f}</td><td class="e"></td><td class="y cc">{c}</td></tr>
             ))}
           </tbody>
         </table>
 
         <table class="list">
-          <caption>Certifications</caption>
+          <caption>{certifications.length > PREVIEW ? <button type="button" class="toggle" aria-expanded="false">Certifications <span class="plus" aria-hidden="true">+</span></button> : "Certifications"}</caption>
           <colgroup><col class="c1" /><col class="c2" /><col class="c3" /></colgroup>
           <tbody>
-            {certifications.map((c) => (
-              <tr><td class="t">{c.title}</td><td class="e">{c.from}</td><td class="y">{c.year}</td></tr>
+            {certifications.map((c, i) => (
+              <tr class={i >= PREVIEW ? "more" : undefined}><td class="t">{c.title}</td><td class="e">{c.from}</td><td class="y">{c.year}</td></tr>
             ))}
           </tbody>
         </table>
@@ -161,6 +164,15 @@ const portrait = "/media/about/nikhil-nagaraj.webp?v=2";
       <span>© {new Date().getFullYear()} Nikhil Nagaraj</span>
     </footer>
 
+
+    <script is:inline>
+      // + / − toggles: show the rest of a list
+      document.querySelectorAll('.list .toggle').forEach((b) => b.addEventListener('click', () => {
+        const open = b.closest('.list').classList.toggle('open');
+        b.setAttribute('aria-expanded', open);
+        b.querySelector('.plus').textContent = open ? '\u2212' : '+';
+      }));
+    </script>
 
     <Analytics />
   </body>
@@ -240,15 +252,24 @@ const portrait = "/media/about/nikhil-nagaraj.webp?v=2";
   /* four lists on one shared grid: name · where · year line up down the page */
   .lists { margin-top: 56px; display: flex; flex-direction: column; gap: 64px; }
   .list { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 15px; line-height: 1.45; }
-  .list .c1 { width: 42%; }
+  .list { max-width: 980px; }
+  .list .c1 { width: 40%; }
   .list .c2 { width: auto; }
-  .list .c3 { width: 112px; }
+  .list .c3 { width: 88px; }
   .list caption { text-align: left; font-family: var(--mono); font-size: 12px; font-weight: 400; letter-spacing: 0.06em; color: var(--accent); padding-bottom: 14px; }
   .list td { padding: 7px 24px 7px 0; vertical-align: baseline; }
   .list tr:first-child td { padding-top: 0; }
   .list .t { font-weight: 600; letter-spacing: -0.01em; color: var(--text); }
   .list .note { display: block; font-weight: 400; font-size: 13px; line-height: 1.45; color: var(--muted); letter-spacing: 0; margin-top: 2px; }
   .list .e { color: var(--muted); }
+  .list td.cc { text-transform: uppercase; }
+  .list tr.more { display: none; }
+  .list.open tr.more { display: table-row; animation: rowin .35s ease both; }
+  @keyframes rowin { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+  .list .toggle { all: unset; cursor: pointer; display: inline-flex; align-items: baseline; gap: 10px; color: inherit; font: inherit; letter-spacing: inherit; }
+  .list .toggle .plus { display: inline-block; width: 1ch; color: var(--text); transition: color .2s ease; }
+  .list .toggle:hover .plus, .list .toggle:focus-visible .plus { color: var(--accent); }
+  .list .toggle:focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; }
   .list td.y { font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; color: var(--muted); text-align: right; padding-right: 0; white-space: nowrap; }
 
   footer { display: flex; justify-content: space-between; gap: 12px; margin-top: 96px; padding-top: 14px; }
@@ -265,6 +286,7 @@ const portrait = "/media/about/nikhil-nagaraj.webp?v=2";
     .list colgroup { display: none; }
     .list caption { display: block; }
     .list tr { display: grid; grid-template-columns: 1fr auto; column-gap: 16px; padding: 7px 0; }
+    .list.open tr.more { display: grid; }
     .list tr:first-child { padding-top: 0; }
     .list td, .list tr:first-child td { padding: 0; }
     .list .t { grid-column: 1; grid-row: 1; }
