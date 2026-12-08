@@ -258,8 +258,6 @@ const sortedAwards = [...awards].sort(byYear);
         text-transform: lowercase;
         color: var(--muted);
       }
-      .section-head, .awards-head { font-weight: 400; }
-      .awards-head { color: var(--accent); }
 
       .topbar {
         display: flex;
@@ -294,11 +292,6 @@ const sortedAwards = [...awards].sort(byYear);
       .intro p .formats { color: var(--muted); }
       .intro p { max-width: 560px; font-size: clamp(17px, 1.4vw, 20px); font-weight: 500; line-height: 1.4; letter-spacing: -0.01em; color: #c9c7c2; }
 
-      .section-head {
-        display: flex;
-        justify-content: space-between;
-        margin: 36px 0 16px;
-      }
 
 
       /* ---------- glitch backdrop (after susana moyaho; full-bleed video like felix; grid stays clean like schubert) ---------- */
@@ -461,10 +454,6 @@ const sortedAwards = [...awards].sort(byYear);
       .cursor.is-on { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 
       /* ---------- awards: compact table, after Schubert's works list ---------- */
-      .awards-head {
-        margin: 44px 0 0;
-        padding-top: 14px;
-      }
       .awards { margin-top: 58px; width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.5; }
       .awards th {
         text-align: left;
@@ -475,7 +464,6 @@ const sortedAwards = [...awards].sort(byYear);
         color: var(--accent);
         padding: 10px 12px 6px 0;
       }
-      .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
       .awards th.y { text-align: right; padding-right: 0; }
       .awards td { padding: 5px 12px 5px 0; vertical-align: baseline; }
       .awards tbody tr:hover td { color: var(--text); }
@@ -566,8 +554,18 @@ const sortedAwards = [...awards].sort(byYear);
       .lb-count { position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); }
       @media (max-width: 700px) { .lightbox { padding: 56px 8px; } .lb-prev, .lb-next { top: auto; bottom: 8px; transform: none; } }
 
-      .modal-audio iframe { display: block; width: 100%; height: 152px; border: 0; background: #121212; }
-      .episode-list { list-style: none; margin-top: 12px; max-height: 320px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #2a2a2a transparent; }
+      /* spotify player dressed like the thumbnails: b&w + scanlines at rest, colour on hover */
+      .sp-player { position: relative; background: var(--bg); overflow: hidden; }
+      .sp-player iframe { display: block; width: 100%; height: 152px; border: 0; background: var(--bg); filter: grayscale(1) contrast(1.05) brightness(0.9); transition: filter 0.4s ease; }
+      .sp-player::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0,0,0,.16) 0 1px, transparent 1px 3px); transition: opacity .3s ease; }
+      .sp-player:hover iframe, .sp-player:focus-within iframe { filter: none; }
+      .sp-player:hover::after, .sp-player:focus-within::after { opacity: 0; }
+      .episode-list { list-style: none; margin-top: 12px; }
+      .episode-list li.is-extra { display: none; }
+      .episode-list.is-open li.is-extra { display: list-item; }
+      .ep-more { margin-top: 8px; padding: 6px 0; background: none; border: 0; color: var(--text); cursor: pointer; }
+      .ep-more .br { color: var(--accent); font-weight: 700; margin: 0 .4em; }
+      .ep-more:hover, .ep-more:focus-visible { color: var(--accent); }
       .episode-list button { display: flex; gap: 12px; align-items: baseline; width: 100%; padding: 6px 0; background: none; border: 0; color: var(--muted); font: inherit; font-size: 15px; line-height: 1.5; text-align: left; text-transform: lowercase; cursor: pointer; }
       .episode-list button .n { font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; color: var(--muted); min-width: 2.2em; }
       .episode-list button:hover, .episode-list button:focus-visible { color: var(--text); }
@@ -966,7 +964,11 @@ const sortedAwards = [...awards].sort(byYear);
             sf.title = `${data.title}, podcast on spotify`;
             sf.loading = 'lazy';
             sf.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
-            const kids = [sf];
+            const wrapP = document.createElement('div');
+            wrapP.className = 'sp-player';
+            wrapP.appendChild(sf);
+            const kids = [wrapP];
+            const SHOW = 8;
             if (eps.length) {
               const ul = document.createElement('ul');
               ul.className = 'episode-list';
@@ -978,6 +980,7 @@ const sortedAwards = [...awards].sort(byYear);
                 const t = document.createElement('span'); t.textContent = ep.title;
                 b.append(n, t);
                 if (i === 0) b.setAttribute('aria-current', 'true');
+                if (i >= SHOW) li.className = 'is-extra';
                 b.addEventListener('click', () => {
                   ul.querySelectorAll('[aria-current]').forEach((x) => x.removeAttribute('aria-current'));
                   b.setAttribute('aria-current', 'true');
@@ -986,6 +989,20 @@ const sortedAwards = [...awards].sort(byYear);
                 li.appendChild(b); ul.appendChild(li);
               });
               kids.push(ul);
+              if (eps.length > SHOW) {
+                const more = document.createElement('button');
+                more.type = 'button';
+                more.className = 'ep-more mono';
+                const label = (open) => `<span class="br">[</span>${open ? 'fewer episodes' : `all ${eps.length} episodes`}<span class="br">]</span>`;
+                more.innerHTML = label(false);
+                more.setAttribute('aria-expanded', 'false');
+                more.addEventListener('click', () => {
+                  const open = ul.classList.toggle('is-open');
+                  more.innerHTML = label(open);
+                  more.setAttribute('aria-expanded', String(open));
+                });
+                kids.push(more);
+              }
             }
             aud.replaceChildren(...kids); audSec.hidden = false;
           } else { aud.replaceChildren(); audSec.hidden = true; }
@@ -1145,7 +1162,7 @@ const sortedAwards = [...awards].sort(byYear);
           if (!p.video) { video.pause(); video.removeAttribute('src'); video.load(); return; }
           video.src = p.video;
           const tryPlay = video.play();
-          if (tryPlay) tryPlay.then(() => wrap.classList.add('is-on')).catch(() => { videoOk = false; });
+          if (tryPlay) tryPlay.then(() => wrap.classList.add('is-on')).catch((e) => { if (e && e.name === 'NotAllowedError') videoOk = false; });
         }
 
         // If autoplay was refused, one tap anywhere is a user gesture: try the video again.
@@ -1153,7 +1170,7 @@ const sortedAwards = [...awards].sort(byYear);
           if (videoOk || saveData || !current) return;
           if (!current.video) return;
           videoOk = true; video.src = current.video;
-          video.play().catch(() => { videoOk = false; });
+          video.play().catch((e) => { if (e && e.name === 'NotAllowedError') videoOk = false; });
         }, { once: true, passive: true });
 
         function cycle() {
