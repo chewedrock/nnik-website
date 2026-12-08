@@ -219,6 +219,8 @@ const projects = [
 
       /* ---------- works grid ---------- */
       .grid {
+        margin-top: 40px;
+        scroll-margin-top: 24px;
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 32px 20px;
@@ -472,12 +474,7 @@ const projects = [
       <a class="mono" href="/contact">Get in touch →</a>
     </div>
 
-    <div class="section-head mono" id="works">
-      <span><span class="num">01</span>Works</span>
-      <span>{projects.length} projects</span>
-    </div>
-
-    <main class="grid">
+    <main class="grid" id="works">
       {projects.map((item) => (
         <a
           href={`#${item.id}`}
@@ -512,7 +509,7 @@ const projects = [
     </main>
 
     <div class="awards-head mono" id="awards">
-      <span><span class="num">02</span>Awards &amp; grants</span>
+      <span>Awards &amp; grants</span>
     </div>
     <div class="awards">
       {awards.map((a) => (
