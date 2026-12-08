@@ -135,7 +135,17 @@ const projects = [
     video: "/media/videos/eidgah-ke-jinnat.mp4",
     poster: "/media/posters/eidgah-ke-jinnat.jpg",
     fallbackVideo: null,
-    spotifyAlbum: "1GmDH36Ah6RQfTKlc61C5A",
+    // album tracks in order; played one at a time in the compact player (no inner scrolling)
+    tracks: [
+      { id: "1do0QbTAAuAv8nFDU2wTdJ", title: "Ko" },
+      { id: "4XcvmhV3VlWplu5S6lyDOX", title: "Parvz" },
+      { id: "3XjM5wgh6vIQ579x5MRIs8", title: "Te" },
+      { id: "0k21EvEDhOhACo9Y0J40Wj", title: "Osh" },
+      { id: "47TsKtwaUtYDVqfuYwSKb6", title: "At" },
+      { id: "3pgaEVlYYfWZaN2xZYCYTq", title: "Si" },
+      { id: "2mIClqEmeT2XXY4by1AtF4", title: "Hu" },
+      { id: "3zlwbW7QgEUYiVhlNJ2dVp", title: "Sho" },
+    ],
     gallery: [
       { src: "/media/gallery/eidgah-ke-jinnat/ekj-2.jpg", w: 1100, h: 733, wide: true },
       { src: "/media/gallery/eidgah-ke-jinnat/ekj-1.jpg", w: 733, h: 1100 },
@@ -562,8 +572,7 @@ const sortedAwards = [...awards].sort(byYear);
       .sp-player { position: relative; background: var(--bg); overflow: hidden; }
       .sp-player iframe { display: block; width: 100%; height: 152px; border: 0; background: var(--bg); filter: grayscale(1) contrast(1.05) brightness(0.9); transition: filter 0.4s ease; }
       .sp-player::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0,0,0,.16) 0 1px, transparent 1px 3px); transition: opacity .3s ease; }
-      .sp-player iframe.is-album { height: 352px; }
-      .sp-player:hover iframe, .sp-player:focus-within iframe { filter: none; }
+            .sp-player:hover iframe, .sp-player:focus-within iframe { filter: none; }
       .sp-player:hover::after, .sp-player:focus-within::after { opacity: 0; }
       .episode-list { list-style: none; margin-top: 12px; }
       .episode-list li.is-extra { display: none; }
@@ -952,13 +961,14 @@ const sortedAwards = [...awards].sort(byYear);
           photosSec.hidden = gal.length === 0;
           const audSec = document.getElementById('modalAudioSection');
           const aud = document.getElementById('modalAudio');
-          if (data.spotifyAlbum || data.spotifyShow || (data.episodes && data.episodes.length)) {
+          if (data.spotifyShow || (data.episodes && data.episodes.length) || (data.tracks && data.tracks.length)) {
             const sf = document.createElement('iframe');
             const embed = (kind, id) => `https://open.spotify.com/embed/${kind}/${encodeURIComponent(id)}?theme=0`;
-            const eps = data.episodes || [];
-            sf.src = data.spotifyAlbum ? embed('album', data.spotifyAlbum) : eps.length ? embed('episode', eps[0].id) : embed('show', data.spotifyShow);
-            sf.title = `${data.title}, ${data.spotifyAlbum ? 'soundtrack' : 'podcast'} on spotify`;
-            if (data.spotifyAlbum) sf.classList.add('is-album');
+            const isAlbum = !!(data.tracks && data.tracks.length);
+            const eps = isAlbum ? data.tracks : data.episodes || [];
+            const kind = isAlbum ? 'track' : 'episode';
+            sf.src = eps.length ? embed(kind, eps[0].id) : embed('show', data.spotifyShow);
+            sf.title = `${data.title}, ${isAlbum ? 'soundtrack' : 'podcast'} on spotify`;
             sf.loading = 'lazy';
             sf.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
             const wrapP = document.createElement('div');
@@ -973,7 +983,7 @@ const sortedAwards = [...awards].sort(byYear);
                 const li = document.createElement('li');
                 const b = document.createElement('button');
                 b.type = 'button';
-                const n = document.createElement('span'); n.className = 'n'; n.textContent = String(eps.length - i).padStart(2, '0');
+                const n = document.createElement('span'); n.className = 'n'; n.textContent = String(isAlbum ? i + 1 : eps.length - i).padStart(2, '0');
                 const t = document.createElement('span'); t.textContent = ep.title;
                 b.append(n, t);
                 if (i === 0) b.setAttribute('aria-current', 'true');
@@ -981,7 +991,7 @@ const sortedAwards = [...awards].sort(byYear);
                 b.addEventListener('click', () => {
                   ul.querySelectorAll('[aria-current]').forEach((x) => x.removeAttribute('aria-current'));
                   b.setAttribute('aria-current', 'true');
-                  sf.src = embed('episode', ep.id);
+                  sf.src = embed(kind, ep.id);
                 });
                 li.appendChild(b); ul.appendChild(li);
               });
@@ -990,7 +1000,7 @@ const sortedAwards = [...awards].sort(byYear);
                 const more = document.createElement('button');
                 more.type = 'button';
                 more.className = 'ep-more mono';
-                const label = (open) => `<span class="br">[</span>${open ? 'fewer episodes' : `all ${eps.length} episodes`}<span class="br">]</span>`;
+                const label = (open) => `<span class="br">[</span>${open ? `fewer ${isAlbum ? 'tracks' : 'episodes'}` : `all ${eps.length} ${isAlbum ? 'tracks' : 'episodes'}`}<span class="br">]</span>`;
                 more.innerHTML = label(false);
                 more.setAttribute('aria-expanded', 'false');
                 more.addEventListener('click', () => {
