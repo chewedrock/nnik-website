@@ -100,6 +100,8 @@ const sections = [
 const photos = [
   { src: "/media/about/at-the-console.webp?v=2", alt: "Nikhil Nagaraj mixing a show at a DiGiCo console", w: 1400, h: 788, shape: "tall", focus: "72% 50%" },
   { src: "/media/about/field-recording.webp?v=2", alt: "Nikhil Nagaraj field recording with a parabolic microphone in the mountains", w: 900, h: 1200, shape: "tall" },
+  { src: "/media/about/stream-recording.webp", alt: "Nikhil Nagaraj recording by a stream with a microphone on a tripod", w: 560, h: 700, shape: "tall", focus: "70% 50%" },
+  { src: "/media/about/quarry.webp", alt: "Nikhil Nagaraj holding a shotgun microphone above a quarry lake", w: 900, h: 878, shape: "tall", focus: "52% 50%" },
 ];
 const portrait = "/media/about/nikhil-nagaraj.webp?v=3";
 ---
@@ -268,13 +270,14 @@ const portrait = "/media/about/nikhil-nagaraj.webp?v=3";
   .frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1) contrast(1.1) brightness(0.9); }
   .frame::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(to bottom, rgba(0,0,0,.35) 0 1px, transparent 1px 3px); }
 
-  /* smaller tiles: 3 per row on desktop (2 photos fill 2/3), 2 per row on phones; new photos keep filling rows */
+  /* small tiles: 3 per row on desktop (4 once there are 4+ photos), 2 per row on phones; new photos keep filling rows */
   .mosaic { margin-top: 56px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: row dense; gap: 14px; max-width: 980px; }
   .shot { position: relative; margin: 0; overflow: hidden; background: var(--surface); aspect-ratio: 4 / 5; }
   .shot.wide { grid-column: span 2; aspect-ratio: 8 / 5; }
   .shot.square { aspect-ratio: 1 / 1; }
   .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1) contrast(1.05); }
   .shot::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(to bottom, rgba(0,0,0,.28) 0 1px, transparent 1px 3px); }
+  @media (min-width: 900px) { .mosaic:has(> .shot:nth-child(4)) { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   @media (max-width: 640px) { .mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 40px; } .shot.wide { grid-column: 1 / -1; } }
   /* +/− sections: year · role / place, one line each */
   .lists { margin-top: 72px; }
