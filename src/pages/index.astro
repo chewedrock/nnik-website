@@ -1,135 +1,127 @@
 ---
-// src/pages/index.astro — Mosaic Grid wired to public/media/videos/ with automatic fallback
+// src/pages/index.astro — design A "Archive": even grid, poster stills, video on hover/in view
 import Analytics from '@vercel/analytics/astro';
 
 const awards = [
-  { title: "best sound design", event: "asian american podcasters association / golden crane award", year: "2021" },
-  { title: "coproduction grant", event: "internationaler koproduktionsfonds (de)", year: "2020" },
-  { title: "artistic grant", event: "prince claus fonds (nl)", year: "2019" },
-  { title: "artist in residence", event: "goethe-institut at wisp kollektiv, leipzig", year: "2018" },
-  { title: "best sound design", event: "mahindra excellence in theatre award", year: "2014" }
+  { title: "Best Sound Design", event: "Golden Crane Award, Asian American Podcasters Association", year: "2021" },
+  { title: "Coproduction Grant", event: "Internationaler Koproduktionsfonds (DE)", year: "2020" },
+  { title: "Artistic Grant", event: "Prince Claus Fonds (NL)", year: "2019" },
+  { title: "Artist in Residence", event: "Goethe-Institut at WISP Kollektiv, Leipzig", year: "2018" },
+  { title: "Best Sound Design", event: "Mahindra Excellence in Theatre Awards", year: "2014" }
 ];
 
 const projects = [
   {
     id: "if-we-vanish",
-    title: "if we vanish",
-    subtitle: "immersive audio-visual & contemporary dance",
+    title: "If We Vanish",
+    subtitle: "Immersive audio-visual & contemporary dance",
     year: "2019–2022",
     category: "project director",
     video: "/media/videos/if-we-vanish.mp4",
+    poster: null,
     fallbackVideo: "https://12hz.in/wp-content/uploads/2020/01/EKJ-thumbnail3.mp4",
     credits: "nikhil nagaraj, felix deufel, ronita mookerji, tobias feldmeier, aruna ganesh ram, spriha nakhare, niranjan gokhale",
     support: "supported by international coproduction fund goethe-institut & goethe-institut bangalore",
     description: "if we vanish is an immersive audio-visual and contemporary dance performance presenting an artistic study about some of the most quiet and secluded places in the world. initiated by nikhil nagaraj and felix deufel from a series of isolated audio field recordings, the performance explores endangered soundscapes. in performance, tracking the dancer's body interpolates into pure natural datasets. pure listening causes crucial, intense therapeutic experiences, offering positive health impacts while raising environmental acoustic awareness.",
     performances: ["13.11.2021 zimmt leipzig", "14.11.2021 zimmt leipzig", "20.11.2021 city club augsburg", "11.12.2021 shoonya bangalore", "12.12.2021 shoonya bangalore", "16.12.2021 g5a warehouse mumbai", "19.12.2021 the box pune"],
-    mosaicClass: "span-wide",
-    aspect: "16/9"
   },
   {
     id: "scrolls-and-leaves",
-    title: "scrolls & leaves",
-    subtitle: "spatial sound & historical audio storytelling",
+    title: "Scrolls & Leaves",
+    subtitle: "Spatial sound & historical audio storytelling",
     year: "2020–2022",
     category: "sound design",
     video: "/media/videos/scrolls-and-leaves.mp4",
+    poster: "/media/posters/scrolls-and-leaves.jpg",
     fallbackVideo: "https://12hz.in/wp-content/uploads/2020/10/SL1untitled.m4v",
     credits: "sound design & audio engineering by nikhil nagaraj for ncbs",
     support: "national centre for biological sciences",
     description: "scrolls & leaves is a world-class spatial sound design experience and podcast project telling untold histories of science, trade, and culture across the indian ocean world. utilizing complex binaural audio spatialization and field recordings, it brings historical soundscapes vividly back to life for global listeners.",
     performances: ["global podcast release 2020-2022", "featured across international audio & science archives"],
-    mosaicClass: "span-tall",
-    aspect: "3/4"
   },
   {
     id: "shizukesa",
-    title: "shizukesa",
-    subtitle: "experimental sound project & silence study",
+    title: "Shizukesa",
+    subtitle: "Experimental sound project & silence study",
     year: "2020",
     category: "composition",
     video: "/media/videos/shizukesa.mp4",
+    poster: "/media/posters/shizukesa.jpg",
     fallbackVideo: "https://12hz.in/wp-content/uploads/2020/05/t_video6170384741691293905_mod.mp4",
     credits: "concept, field recording & sound design by nikhil nagaraj",
     support: "12 hz sound laboratories",
     description: "shizukesa (japanese for tranquility / serene quietness) is an experimental electroacoustic acoustic study exploring micro-dynamics, silence, and environmental reverberations in controlled acoustic spaces.",
     performances: ["12 hz sound laboratories listening session 2020"],
-    mosaicClass: "span-normal",
-    aspect: "1/1"
   },
   {
     id: "once-upon-a-time",
-    title: "once upon a time",
-    subtitle: "acoustic architecture & spatial sound",
+    title: "Once Upon a Time",
+    subtitle: "Acoustic architecture & spatial sound",
     year: "2020",
     category: "sound design",
     video: "/media/videos/once-upon-a-time.mp4",
+    poster: "/media/posters/once-upon-a-time.jpg",
     fallbackVideo: "https://12hz.in/wp-content/uploads/2020/01/once-upon-thumbnail_new.mp4",
     credits: "sound design & spatial engineering by nikhil nagaraj",
     support: "flinn works & contemporary theatre collaborations",
     description: "an architectural sound design installation using multi-channel spatialization to reframe acoustic storytelling in unconventional performance spaces.",
     performances: ["international touring exhibition 2020"],
-    mosaicClass: "span-normal",
-    aspect: "16/10"
   },
   {
     id: "eidgah-ke-jinnat",
-    title: "eidgah ke jinnat",
-    subtitle: "theatrical sound design",
+    title: "Eidgah ke Jinnat",
+    subtitle: "Theatrical sound design",
     year: "2019",
     category: "sound design",
     video: "/media/videos/eidgah-ke-jinnat.mp4",
+    poster: null,
     fallbackVideo: "https://12hz.in/wp-content/uploads/2020/01/EKJ-thumbnail3.mp4",
     credits: "sound designer: nikhil nagaraj | bhasha centre for performing arts",
     support: "bhasha centre for performing arts",
     description: "comprehensive theatrical sound design for the acclaimed stage adaptation of eidgah ke jinnat. blending visceral atmospheric textures, emotional scoring, and dynamic live spatial cues.",
     performances: ["national theatre tour (india) 2019"],
-    mosaicClass: "span-big",
-    aspect: "16/9"
   },
   {
     id: "zllll",
     title: "[z]llll",
-    subtitle: "generative electronic & sound art",
+    subtitle: "Generative electronic & sound art",
     year: "2020",
     category: "experiment",
     video: "/media/videos/zllll.mp4",
+    poster: "/media/posters/zllll.jpg",
     fallbackVideo: "https://12hz.in/wp-content/uploads/2020/01/zlll-thumbnail_new.mp4",
     credits: "generative audio & sound art by nikhil nagaraj",
     support: "12 hz sound laboratories",
     description: "an experimental sound synthesis project using low-frequency oscillation (lfo) manipulation, custom feedback loops, and sub-bass resonance research.",
     performances: ["experimental sound archive 2020"],
-    mosaicClass: "span-normal",
-    aspect: "4/3"
   },
   {
     id: "the-threshold",
-    title: "the threshold",
-    subtitle: "3d sound concert & musical journey",
+    title: "The Threshold",
+    subtitle: "3D sound concert & musical journey",
     year: "2020",
     category: "3d sound",
     video: "/media/videos/the-threshold.mp4",
+    poster: "/media/posters/the-threshold.jpg",
     fallbackVideo: "https://12hz.in/wp-content/uploads/2020/01/threshold-thumbnail_new.mp4",
     credits: "3d sound design & live audio mix by nikhil nagaraj",
     support: "the threshold ensemble",
     description: "an immersive 3d spatial audio concert experience, placing audience members in the center of multi-layered vocal, instrumental, and electronic soundscapes.",
     performances: ["live 3d concert series 2020"],
-    mosaicClass: "span-wide",
-    aspect: "21/9"
   },
   {
     id: "i-am-not-here",
-    title: "i am not here",
-    subtitle: "goethe-institut sound production",
+    title: "I Am Not Here",
+    subtitle: "Goethe-Institut sound production",
     year: "2018",
     category: "sound design",
     video: "/media/videos/i-am-not-here.mp4",
+    poster: null,
     fallbackVideo: "https://12hz.in/wp-content/uploads/2020/01/i-am-not-here-trailer.mp4",
     credits: "sound design: nikhil nagaraj | director: deepika arwind",
     support: "goethe-institut bangalore",
     description: "sound design for deepika arwind's critically acclaimed production i am not here. a stark, high-tension acoustic landscape exploring presence, vulnerability, and sound dynamics.",
     performances: ["goethe-institut / national tour 2018-2019"],
-    mosaicClass: "span-tall",
-    aspect: "3/4"
   }
 ];
 ---
@@ -139,417 +131,422 @@ const projects = [
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Nikhil Nagaraj // Creative Archive</title>
+    <title>Nikhil Nagaraj · Sound Designer</title>
+    <meta name="description" content="Nikhil Nagaraj: sound designer and technician working with spatial audio, field recording, theatre and performance." />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3" />
-    <link rel="dns-prefetch" href="https://12hz.in" />
-    <link rel="preconnect" href="https://12hz.in" crossorigin />
-    <link rel="prefetch" href="/about" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
     <link rel="prefetch" href="/contact" />
-    <style>
+    <style is:global>
       :root {
-        --bg-color: #000000;
-        --surface-color: #080808;
-        --text-color: #ffffff;
-        --muted-color: #888888;
-        --accent-color: #00ff66;
-        --border-color: #1a1a1a;
-        --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        --bg: #0c0c0c;
+        --surface: #161616;
+        --text: #e8e6e1;
+        --muted: #8d8b86;
+        --line: #2a2a2a;
+        --accent: #7dff9b;
+        --sans: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+        --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+        --pad: clamp(20px, 5.5vw, 80px);
       }
 
       * { box-sizing: border-box; margin: 0; padding: 0; }
 
-      html, body {
-        width: 100%;
-        min-height: 100vh;
-        overflow-x: hidden;
-        background-color: var(--bg-color);
-        color: var(--text-color);
-        text-transform: lowercase;
-        -webkit-font-smoothing: antialiased;
-        text-rendering: optimizeSpeed;
-      }
-
-      ::-webkit-scrollbar { width: 6px; }
-      ::-webkit-scrollbar-track { background: var(--bg-color); }
-      ::-webkit-scrollbar-thumb { background: var(--border-color); }
-      ::-webkit-scrollbar-thumb:hover { background: var(--accent-color); }
-
+      html, body { background: var(--bg); color: var(--text); }
       body {
-        font-family: var(--font-mono);
-        padding: 40px 64px;
-        line-height: 1.5;
+        font-family: var(--sans);
+        line-height: 1.45;
+        -webkit-font-smoothing: antialiased;
+        padding: 28px var(--pad) 48px;
+        max-width: 1600px;
+        margin: 0 auto;
       }
 
-      header {
+      a { color: inherit; text-decoration: none; }
+      a:hover, a:focus-visible { color: var(--accent); }
+      :focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; }
+
+      .mono {
+        font-family: var(--mono);
+        font-size: 11px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .num { color: var(--accent); margin-right: 6px; }
+
+      .topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: 16px;
+        border-bottom: 1px solid var(--line);
+      }
+      .topbar nav { display: flex; gap: 28px; }
+      .topbar nav a.active { color: var(--text); }
+
+      .name {
+        margin-top: clamp(28px, 5vw, 56px);
+        font-size: clamp(52px, 9vw, 136px);
+        line-height: 0.95;
+        font-weight: 700;
+        letter-spacing: -0.035em;
+      }
+      .name span { color: var(--accent); }
+
+      .intro {
         display: flex;
         justify-content: space-between;
         align-items: flex-end;
-        border-bottom: 1px solid var(--text-color);
-        padding-bottom: 20px;
-        margin-bottom: 28px;
-        width: 100%;
+        gap: 24px;
+        margin-top: 28px;
+        padding-bottom: 40px;
+        border-bottom: 1px solid var(--line);
+      }
+      .intro p { max-width: 640px; font-size: clamp(18px, 1.7vw, 22px); color: #c9c7c2; }
+
+      .section-head {
+        display: flex;
+        justify-content: space-between;
+        margin: 40px 0 20px;
       }
 
-      .header-left { padding-left: 12px; }
-
-      .brand-title {
-        font-size: 38px;
-        font-weight: 900;
-        letter-spacing: -1px;
-        line-height: 1;
-      }
-
-      .brand-title a {
-        color: inherit;
-        text-decoration: none;
-      }
-
-      .brand-sub {
-        font-size: 14px;
-        color: var(--muted-color);
-        margin-top: 8px;
-      }
-
-      nav { padding-right: 12px; }
-
-      nav a {
-        color: var(--text-color);
-        text-decoration: none;
-        margin-left: 24px;
-        font-size: 16px;
-        touch-action: manipulation;
-      }
-
-      nav a.active, nav a:hover { color: var(--accent-color); }
-
-      .section-label {
-        font-size: 12px;
-        color: var(--muted-color);
-        margin-bottom: 14px;
-        padding-left: 12px;
-        letter-spacing: 1px;
-      }
-
+      /* ---------- works grid ---------- */
       .grid {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-        grid-auto-flow: dense;
-        gap: 12px;
-        width: 100%;
-        padding: 0 12px;
-        margin-bottom: 48px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 44px 24px;
       }
 
       .card {
-        border: 1px solid var(--border-color);
-        background: var(--surface-color);
-        text-decoration: none;
-        color: inherit;
         display: flex;
         flex-direction: column;
-        cursor: pointer;
-        transition: border-color 0.15s ease, transform 0.15s ease;
-        height: 100%;
-        contain: layout style paint;
-        touch-action: manipulation;
+        gap: 12px;
+        cursor: none;
+        perspective: 900px;
       }
 
-      .card.span-normal { grid-column: span 1; grid-row: span 1; }
-      .card.span-wide { grid-column: span 2; grid-row: span 1; }
-      .card.span-tall { grid-column: span 1; grid-row: span 2; }
-      .card.span-big { grid-column: span 2; grid-row: span 2; }
-
-      .card:hover {
-        border-color: var(--text-color);
-        transform: translateY(-2px);
-      }
-
-      .thumb-box {
+      .thumb {
         position: relative;
-        width: 100%;
-        height: 100%;
-        min-height: 120px;
+        aspect-ratio: 16 / 10;
         overflow: hidden;
-        background: #050505;
-        border-bottom: 1px solid var(--border-color);
-        flex-grow: 1;
+        background: var(--surface);
+        transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+        transition: transform 0.25s ease-out;
+        will-change: transform;
       }
 
-      .lazy-video {
+      .thumb img,
+      .thumb video {
+        position: absolute;
+        inset: 0;
         width: 100%;
         height: 100%;
         object-fit: cover;
         display: block;
-        filter: grayscale(100%) contrast(120%);
-        transition: filter 0.25s ease, transform 0.25s ease, opacity 0.2s ease;
-        background: #050505;
-        opacity: 0.35;
       }
 
-      .lazy-video.is-loaded {
-        opacity: 1;
+      .thumb img {
+        filter: grayscale(1) contrast(1.1) brightness(0.9);
+        transform: scale(1.001);
+        transition: filter 0.4s ease, transform 0.6s ease;
       }
 
-      .card:hover .lazy-video {
-        filter: grayscale(0%) contrast(100%);
-        transform: scale(1.03);
+      .thumb video {
+        opacity: 0;
+        transform: scale(1.04);
+        transition: opacity 0.35s ease, transform 0.6s ease;
       }
 
-      .card-info {
-        padding: 10px 12px;
+      .card.is-active .thumb img { filter: none; transform: scale(1.04); }
+      .card.is-playing .thumb video { opacity: 1; transform: scale(1.04); }
+
+      /* light that follows the cursor */
+      .thumb::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.16), transparent 45%);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+      .card.is-active .thumb::after { opacity: 1; }
+
+      .placeholder {
+        position: absolute;
+        inset: 0;
         display: flex;
-        justify-content: space-between;
-        align-items: flex-start;
-        gap: 8px;
-        flex-shrink: 0;
-        background: var(--surface-color);
-      }
-
-      .card-title {
-        font-size: 13px;
-        font-weight: bold;
-        color: var(--text-color);
-        line-height: 1.35;
-        white-space: normal;
-        word-break: break-word;
-      }
-
-      .card-year {
-        font-size: 11px;
-        color: var(--accent-color);
-        flex-shrink: 0;
-        padding-top: 1px;
-      }
-
-      .card:hover .card-title { color: var(--accent-color); }
-
-      .awards-footer {
-        padding: 0 12px;
-        margin-top: 32px;
-        border-top: 1px solid var(--border-color);
-        padding-top: 24px;
-        max-width: 860px;
-        content-visibility: auto;
-        contain-intrinsic-size: 0 240px;
-      }
-
-      .cv-label {
-        font-size: 13px;
-        font-weight: bold;
-        color: var(--accent-color);
-        letter-spacing: 1.5px;
-        margin-bottom: 16px;
-      }
-
-      .cv-list {
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-      }
-
-      .cv-row {
-        display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-        padding: 8px 0;
-        border-bottom: 1px dashed var(--border-color);
-      }
-
-      .cv-title {
-        font-size: 14px;
-        font-weight: bold;
-        color: var(--text-color);
-      }
-
-      .cv-event {
-        font-size: 13px;
-        color: var(--muted-color);
-        margin-left: 6px;
-      }
-
-      .cv-year {
+        align-items: center;
+        justify-content: center;
+        font-family: var(--mono);
         font-size: 12px;
-        color: var(--accent-color);
-        font-weight: bold;
-        flex-shrink: 0;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        color: #55534f;
+        background:
+          repeating-linear-gradient(90deg, transparent 0 7px, rgba(255,255,255,0.035) 7px 8px),
+          var(--surface);
       }
 
+      .chip {
+        position: absolute;
+        left: 10px;
+        bottom: 12px;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--bg);
+        color: var(--text);
+        padding: 4px 8px;
+        font-family: var(--mono);
+        font-size: 10px;
+        letter-spacing: 0.8px;
+      }
+
+      /* tiny level meter that wakes up while the clip plays */
+      .eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 9px; }
+      .eq i { width: 2px; height: 3px; background: var(--muted); }
+      .card.is-playing .eq i { background: var(--accent); animation: eq 0.9s ease-in-out infinite; }
+      .card.is-playing .eq i:nth-child(2) { animation-delay: -0.3s; }
+      .card.is-playing .eq i:nth-child(3) { animation-delay: -0.6s; }
+      @keyframes eq { 0%, 100% { height: 3px; } 50% { height: 9px; } }
+
+      /* playhead along the bottom edge */
+      .playhead {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        height: 2px;
+        width: 100%;
+        background: var(--accent);
+        transform-origin: left;
+        transform: scaleX(0);
+        z-index: 2;
+      }
+
+      .card-title { font-size: 22px; font-weight: 700; line-height: 1.2; transition: color 0.2s ease; }
+      .card-sub { font-size: 14px; color: var(--muted); margin-top: 2px; }
+      .card.is-active .card-title { color: var(--accent); }
+
+      /* label that follows the pointer over a thumbnail */
+      .cursor {
+        position: fixed;
+        left: 0;
+        top: 0;
+        z-index: 50;
+        pointer-events: none;
+        padding: 6px 10px;
+        background: var(--accent);
+        color: #000;
+        font-family: var(--mono);
+        font-size: 11px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.6);
+        transition: opacity 0.15s ease, transform 0.15s ease;
+      }
+      .cursor.is-on { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+
+      /* ---------- awards ---------- */
+      .awards-head {
+        display: flex;
+        justify-content: space-between;
+        margin: 72px 0 8px;
+        padding-top: 24px;
+        border-top: 1px solid var(--line);
+      }
+      .awards { display: grid; grid-template-columns: 80px 1fr 1.2fr; }
+      .awards > * { padding: 12px 12px 12px 0; border-bottom: 1px solid #1f1f1f; }
+      .awards .y { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+      .awards .t { font-weight: 500; }
+      .awards .e { color: var(--muted); }
+
+      footer {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        margin-top: 72px;
+        padding-top: 20px;
+        border-top: 1px solid var(--line);
+      }
+
+      /* ---------- project overlay ---------- */
       .modal-backdrop {
         position: fixed;
         inset: 0;
-        background: rgba(0, 0, 0, 0.92);
+        background: rgba(0, 0, 0, 0.9);
         display: none;
         align-items: center;
         justify-content: center;
-        z-index: 999;
+        z-index: 100;
         padding: 24px;
       }
-
       .modal-backdrop.active { display: flex; }
-
       .modal-content {
-        background: var(--surface-color);
-        border: 1px solid var(--accent-color);
+        background: var(--bg);
+        border: 1px solid var(--line);
         width: 100%;
-        max-width: 720px;
+        max-width: 760px;
         max-height: 88vh;
         overflow-y: auto;
-        padding: 32px;
+        padding: 36px;
         position: relative;
-        color: var(--text-color);
       }
-
       .close-btn {
         position: absolute;
-        top: 24px;
-        right: 24px;
-        background: var(--bg-color);
-        border: 1px solid var(--border-color);
-        color: var(--text-color);
-        padding: 8px 14px;
-        font-family: var(--font-mono);
-        font-size: 14px;
+        top: 20px;
+        right: 20px;
+        background: none;
+        border: 1px solid var(--line);
+        color: var(--text);
+        padding: 8px 12px;
+        font-family: var(--mono);
+        font-size: 11px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
         cursor: pointer;
-        touch-action: manipulation;
-        transition: border-color 0.15s ease, color 0.15s ease;
       }
-
-      .close-btn:hover {
-        border-color: var(--accent-color);
-        color: var(--accent-color);
-      }
-
-      .modal-header {
-        margin-bottom: 24px;
-        border-bottom: 1px solid var(--border-color);
-        padding-bottom: 16px;
-        padding-right: 110px;
-      }
-
-      .modal-title {
-        font-size: 26px;
-        font-weight: 900;
-        color: var(--text-color);
-        letter-spacing: -0.5px;
-        line-height: 1.2;
-        margin-bottom: 6px;
-      }
-
-      .modal-sub {
-        font-size: 14px;
-        color: var(--accent-color);
-      }
-
-      .modal-section { margin-bottom: 22px; }
-      .modal-section:last-child { margin-bottom: 0; }
-      .modal-label { font-size: 12px; color: var(--muted-color); letter-spacing: 1px; margin-bottom: 6px; }
-      .modal-text { font-size: 15px; color: var(--text-color); line-height: 1.65; }
-      .performance-list { list-style: none; padding-left: 0; }
-      .performance-list li { font-size: 14px; color: var(--text-color); padding: 6px 0; border-bottom: 1px solid var(--border-color); }
+      .close-btn:hover { border-color: var(--accent); color: var(--accent); }
+      .modal-header { margin-bottom: 28px; padding-right: 90px; }
+      .modal-title { font-size: 40px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.05; }
+      .modal-sub { margin-top: 10px; }
+      .modal-section { padding-top: 16px; margin-top: 20px; border-top: 1px solid var(--line); }
+      .modal-section .mono { margin-bottom: 8px; }
+      .modal-text { font-size: 16px; line-height: 1.6; color: #d6d4cf; }
+      .performance-list { list-style: none; }
+      .performance-list li { font-size: 15px; padding: 6px 0; border-bottom: 1px solid #1f1f1f; }
       .performance-list li:last-child { border-bottom: none; }
 
-      @media (max-width: 768px) {
-        .card.span-wide, .card.span-big { grid-column: span 1; }
-        .card.span-tall, .card.span-big { grid-row: span 1; }
+      @media (max-width: 1000px) {
+        .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       }
 
-      @media (max-width: 600px) {
-        body { padding: 24px 20px; }
-        header { flex-direction: column; align-items: flex-start; gap: 16px; }
-        .brand-title { font-size: 30px; }
-        nav { padding-right: 0; }
-        nav a:first-child { margin-left: 0; }
-        .header-left, .awards-footer, .section-label, .grid { padding-left: 0; padding-right: 0; }
-        .cv-row { flex-direction: column; gap: 2px; }
-        .modal-backdrop { padding: 16px; }
+      @media (max-width: 640px) {
+        .topbar nav { gap: 18px; }
+        .intro { flex-direction: column; align-items: flex-start; }
+        .grid { grid-template-columns: 1fr; gap: 36px; }
+        .awards { grid-template-columns: 56px 1fr; }
+        .awards .e { grid-column: 2; padding-top: 0; }
+        .awards .t { border-bottom: none; padding-bottom: 2px; }
+        .awards .y { border-bottom: none; }
+        footer { flex-direction: column; }
         .modal-content { padding: 24px 20px; }
-        .modal-header { padding-right: 0; margin-top: 32px; }
-        .close-btn { top: 16px; right: 16px; }
-        .modal-title { font-size: 22px; }
-        .modal-text { font-size: 14px; }
+        .modal-header { padding-right: 0; margin-top: 36px; }
+        .modal-title { font-size: 30px; }
+      }
+
+      @media (hover: none) {
+        .card { cursor: pointer; }
+        .cursor { display: none; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .thumb, .thumb img, .thumb video { transition: none; transform: none !important; }
+        .card.is-playing .eq i { animation: none; height: 9px; }
       }
     </style>
   </head>
   <body>
-    <header>
-      <div class="header-left">
-        <div class="brand-title"><a href="/">nikhil nagaraj</a></div>
-        <div class="brand-sub">sound designer & technician // creative archive</div>
-      </div>
+    <header class="topbar mono">
+      <a href="/">Nikhil Nagaraj</a>
       <nav>
-        <a href="/" class="active">[index]</a>
-        <a href="/about">[about]</a>
-        <a href="/contact">[contact]</a>
+        <a href="#works" class="active">Works</a>
+        <a href="#awards">Awards</a>
+        <a href="/contact">Contact</a>
       </nav>
     </header>
 
-    <div class="section-label">// creative archive</div>
+    <h1 class="name">Nikhil Nagaraj<span>.</span></h1>
+
+    <div class="intro">
+      <p>Sound designer and technician working with spatial audio, field recording, theatre and performance.</p>
+      <a class="mono" href="/contact">Get in touch →</a>
+    </div>
+
+    <div class="section-head mono" id="works">
+      <span><span class="num">01</span>Works</span>
+      <span>{projects.length} projects</span>
+    </div>
 
     <main class="grid">
       {projects.map((item) => (
-        <div
-          class={`card project-card ${item.mosaicClass}`}
+        <a
+          href={`#${item.id}`}
+          class="card project-card"
+          aria-label={`${item.title}, ${item.year}. Open project details`}
           data-project={JSON.stringify(item)}>
-          <div class="thumb-box" style={`aspect-ratio: ${item.aspect};`}>
+          <div class="thumb">
+            {item.poster ? (
+              <img src={item.poster} alt="" loading="lazy" decoding="async" />
+            ) : (
+              <div class="placeholder" aria-hidden="true">{item.title}</div>
+            )}
             <video
-              class="lazy-video"
               data-src={item.video}
               data-fallback={item.fallbackVideo}
               loop
               muted
               playsinline
               disableRemotePlayback
-              preload="none">
+              preload="none"
+              aria-hidden="true">
             </video>
+            <span class="chip"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>{item.year}</span>
+            <span class="playhead" aria-hidden="true"></span>
           </div>
-          <div class="card-info">
-            <span class="card-title">{item.title}</span>
-            <span class="card-year">{item.year}</span>
+          <div>
+            <div class="card-title">{item.title}</div>
+            <div class="card-sub">{item.subtitle}</div>
           </div>
-        </div>
+        </a>
       ))}
     </main>
 
-    <footer class="awards-footer">
-      <div class="cv-label">// awards & recognitions</div>
-      <div class="cv-list">
-        {awards.map((item) => (
-          <div class="cv-row">
-            <div>
-              <span class="cv-title">{item.title}</span>
-              <span class="cv-event">— {item.event}</span>
-            </div>
-            <span class="cv-year">{item.year}</span>
-          </div>
-        ))}
-      </div>
+    <div class="awards-head mono" id="awards">
+      <span><span class="num">02</span>Awards &amp; grants</span>
+    </div>
+    <div class="awards">
+      {awards.map((a) => (
+        <>
+          <span class="y">{a.year}</span>
+          <span class="t">{a.title}</span>
+          <span class="e">{a.event}</span>
+        </>
+      ))}
+    </div>
+
+    <footer class="mono">
+      <a href="/contact">Contact</a>
+      <span>© {new Date().getFullYear()} Nikhil Nagaraj</span>
     </footer>
 
-    <div id="projectModal" class="modal-backdrop">
+    <div class="cursor" aria-hidden="true">View →</div>
+
+    <div id="projectModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <div class="modal-content">
-        <button id="closeModalBtn" class="close-btn">[close x]</button>
+        <button id="closeModalBtn" class="close-btn" type="button">Close ×</button>
         <div class="modal-header">
           <div id="modalTitle" class="modal-title"></div>
-          <div id="modalSub" class="modal-sub"></div>
+          <div id="modalSub" class="modal-sub mono"></div>
         </div>
-
         <div class="modal-section">
-          <div class="modal-label">// project description</div>
+          <div class="mono"><span class="num">01</span>About the work</div>
           <div id="modalDesc" class="modal-text"></div>
         </div>
-
         <div class="modal-section">
-          <div class="modal-label">// credits & collaborators</div>
+          <div class="mono"><span class="num">02</span>Credits</div>
           <div id="modalCredits" class="modal-text"></div>
         </div>
-
         <div class="modal-section">
-          <div class="modal-label">// support & institutions</div>
+          <div class="mono"><span class="num">03</span>Support</div>
           <div id="modalSupport" class="modal-text"></div>
         </div>
-
         <div class="modal-section">
-          <div class="modal-label">// performances & exhibitions</div>
+          <div class="mono"><span class="num">04</span>Performances &amp; exhibitions</div>
           <ul id="modalPerformances" class="performance-list"></ul>
         </div>
       </div>
@@ -557,97 +554,175 @@ const projects = [
 
     <script is:inline>
       document.addEventListener('DOMContentLoaded', () => {
-        const videos = Array.from(document.querySelectorAll('.lazy-video'));
-        const isMobile = window.matchMedia('(max-width: 768px)').matches;
+        const cards = Array.from(document.querySelectorAll('.project-card'));
+        const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const saveData = navigator.connection && navigator.connection.saveData;
-        const maxConcurrent = saveData ? 1 : (isMobile ? 2 : 4);
-        const visibleSet = new Set();
+        const cursor = document.querySelector('.cursor');
 
-        function attachSource(video) {
-          if (video.src || !video.dataset.src) return;
-          video.addEventListener('loadeddata', () => video.classList.add('is-loaded'), { once: true });
-          video.addEventListener('error', () => {
-            if (video.dataset.fallback && video.src !== video.dataset.fallback) {
-              video.src = video.dataset.fallback;
-              video.play().catch(() => {});
-            }
-          }, { once: true });
-          video.src = video.dataset.src;
+        // ---------- per-card playback ----------
+        function setup(card) {
+          const video = card.querySelector('video');
+          const bar = card.querySelector('.playhead');
+          const thumb = card.querySelector('.thumb');
+          let raf = 0;
+
+          function attach() {
+            if (video.src || !video.dataset.src) return;
+            video.addEventListener('error', () => {
+              if (video.dataset.fallback && video.src !== video.dataset.fallback) {
+                video.src = video.dataset.fallback;
+                if (card.classList.contains('is-active')) video.play().catch(() => {});
+              }
+            }, { once: true });
+            video.src = video.dataset.src;
+          }
+
+          function tick() {
+            if (video.duration) bar.style.transform = `scaleX(${video.currentTime / video.duration})`;
+            raf = requestAnimationFrame(tick);
+          }
+
+          function start() {
+            card.classList.add('is-active');
+            if (saveData) return;
+            attach();
+            video.play().then(() => {
+              if (!card.classList.contains('is-active')) return video.pause();
+              card.classList.add('is-playing');
+              cancelAnimationFrame(raf);
+              raf = requestAnimationFrame(tick);
+            }).catch(() => {});
+          }
+
+          function stop() {
+            card.classList.remove('is-active', 'is-playing');
+            cancelAnimationFrame(raf);
+            bar.style.transform = 'scaleX(0)';
+            if (!video.paused) video.pause();
+            thumb.style.removeProperty('--rx');
+            thumb.style.removeProperty('--ry');
+          }
+
+          card._start = start;
+          card._stop = stop;
+
+          if (canHover) {
+            card.addEventListener('pointerenter', start);
+            card.addEventListener('pointerleave', stop);
+
+            thumb.addEventListener('pointermove', (e) => {
+              const r = thumb.getBoundingClientRect();
+              const x = (e.clientX - r.left) / r.width;
+              const y = (e.clientY - r.top) / r.height;
+              thumb.style.setProperty('--mx', `${x * 100}%`);
+              thumb.style.setProperty('--my', `${y * 100}%`);
+              if (!reduceMotion) {
+                thumb.style.setProperty('--ry', `${(x - 0.5) * 6}deg`);
+                thumb.style.setProperty('--rx', `${(0.5 - y) * 6}deg`);
+              }
+            });
+          }
+
+          card.addEventListener('focus', start);
+          card.addEventListener('blur', stop);
         }
 
-        function syncPlayback() {
-          let playingCount = 0;
-          videos.forEach((video) => {
-            if (visibleSet.has(video) && playingCount < maxConcurrent) {
-              attachSource(video);
-              video.play().catch(() => {});
-              playingCount++;
-            } else if (!video.paused) {
-              video.pause();
-            }
+        cards.forEach(setup);
+
+        // ---------- floating "view" label ----------
+        if (canHover && cursor) {
+          let cx = 0, cy = 0, tx = 0, ty = 0, moving = false;
+          function follow() {
+            cx += (tx - cx) * 0.25;
+            cy += (ty - cy) * 0.25;
+            cursor.style.left = `${cx}px`;
+            cursor.style.top = `${cy}px`;
+            if (Math.abs(tx - cx) > 0.5 || Math.abs(ty - cy) > 0.5) requestAnimationFrame(follow);
+            else moving = false;
+          }
+          document.querySelectorAll('.thumb').forEach((t) => {
+            t.addEventListener('pointerenter', (e) => {
+              cx = tx = e.clientX; cy = ty = e.clientY;
+              cursor.style.left = `${cx}px`; cursor.style.top = `${cy}px`;
+              cursor.classList.add('is-on');
+            });
+            t.addEventListener('pointerleave', () => cursor.classList.remove('is-on'));
+            t.addEventListener('pointermove', (e) => {
+              tx = e.clientX; ty = e.clientY;
+              if (!moving) { moving = true; requestAnimationFrame(follow); }
+            });
           });
         }
 
-        const observer = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              visibleSet.add(entry.target);
-            } else {
-              visibleSet.delete(entry.target);
+        // ---------- touch screens: play the card nearest the middle of the screen ----------
+        if (!canHover && !reduceMotion && !saveData) {
+          const ratios = new Map();
+          let current = null;
+          const io = new IntersectionObserver((entries) => {
+            entries.forEach((e) => ratios.set(e.target, e.isIntersecting ? e.intersectionRatio : 0));
+            let best = null, bestRatio = 0.6;
+            ratios.forEach((ratio, card) => { if (ratio >= bestRatio) { best = card; bestRatio = ratio; } });
+            if (best !== current) {
+              if (current) current._stop();
+              current = best;
+              if (current) current._start();
             }
-          });
-          syncPlayback();
-        }, { rootMargin: '120px' });
-
-        videos.forEach((video) => observer.observe(video));
+          }, { threshold: [0, 0.6, 0.8, 1], rootMargin: '-20% 0px -20% 0px' });
+          cards.forEach((c) => io.observe(c));
+        }
 
         document.addEventListener('visibilitychange', () => {
-          if (document.hidden) {
-            videos.forEach((v) => v.pause());
-          } else {
-            syncPlayback();
-          }
+          if (document.hidden) document.querySelectorAll('.thumb video').forEach((v) => v.pause());
         });
 
+        // ---------- project overlay ----------
         const modal = document.getElementById('projectModal');
         const closeBtn = document.getElementById('closeModalBtn');
-        const cards = document.querySelectorAll('.project-card');
+        let lastFocus = null;
 
         function openModal(data) {
           document.getElementById('modalTitle').textContent = data.title;
-          document.getElementById('modalSub').textContent = `${data.year} — ${data.subtitle}`;
+          document.getElementById('modalSub').textContent = `${data.year} · ${data.subtitle}`;
           document.getElementById('modalDesc').textContent = data.description;
           document.getElementById('modalCredits').textContent = data.credits;
           document.getElementById('modalSupport').textContent = data.support;
-
-          const perfList = document.getElementById('modalPerformances');
+          const list = document.getElementById('modalPerformances');
           const frag = document.createDocumentFragment();
           data.performances.forEach((p) => {
             const li = document.createElement('li');
-            li.textContent = `> ${p}`;
+            li.textContent = p;
             frag.appendChild(li);
           });
-          perfList.replaceChildren(frag);
-
+          list.replaceChildren(frag);
           modal.classList.add('active');
           document.body.style.overflow = 'hidden';
+          closeBtn.focus();
         }
 
         function closeModal() {
           modal.classList.remove('active');
           document.body.style.overflow = '';
+          if (history.replaceState) history.replaceState(null, '', location.pathname);
+          if (lastFocus) lastFocus.focus();
         }
 
         cards.forEach((card) => {
-          card.addEventListener('click', () => {
+          card.addEventListener('click', (e) => {
+            e.preventDefault();
+            lastFocus = card;
+            if (cursor) cursor.classList.remove('is-on');
             openModal(JSON.parse(card.dataset.project));
+            if (history.replaceState) history.replaceState(null, '', card.getAttribute('href'));
           });
         });
 
+        // open a shared link like nnik.in/#shizukesa
+        const fromHash = cards.find((c) => c.getAttribute('href') === location.hash);
+        if (fromHash) { lastFocus = fromHash; openModal(JSON.parse(fromHash.dataset.project)); }
+
         closeBtn.addEventListener('click', closeModal);
-        modal.addEventListener('click', (e) => {
-          if (e.target === modal) closeModal();
-        });
+        modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
         document.addEventListener('keydown', (e) => {
           if (e.key === 'Escape' && modal.classList.contains('active')) closeModal();
         });
