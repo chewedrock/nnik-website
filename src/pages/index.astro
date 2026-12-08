@@ -822,14 +822,76 @@ const sortedAwards = [...awards].sort(byYear);
     </div>
 
     <script is:inline>
+      // Shared GPU glitch renderer (WebGL). The old version did the glitch per pixel in JavaScript
+      // and read every frame back from the canvas, which starved the page while hovering.
+      window.nnGlitch = function (canvas) {
+        const gl = canvas.getContext('webgl', { alpha: false, antialias: false, depth: false, premultipliedAlpha: false, preserveDrawingBuffer: false, powerPreference: 'low-power' });
+        if (!gl) return null;
+        const vs = 'attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}';
+        const fs = [
+          'precision mediump float;varying vec2 v;uniform sampler2D t;',
+          'uniform vec2 sc,of,res;uniform float sp,sd,bu,rl,mo,br,ct,gr,dm;',
+          'float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}',
+          'vec3 tx(vec2 u){return texture2D(t,clamp(u,0.,1.)*sc+of).rgb;}',
+          'void main(){',
+          ' vec2 px=floor(v*res);float y=px.y;float sh=0.;',
+          ' if(bu>.5){float b=floor(y/(2.+floor(h(vec2(sd,3.))*12.)));if(h(vec2(b,sd))<.4)sh=floor((h(vec2(b,sd+1.))-.5)*70.);}',
+          ' float inr=step(abs(y-rl),6.);sh+=inr*floor(h(vec2(y,sd+2.))*8.);',
+          ' vec2 uv=(vec2(clamp(px.x+sh,0.,res.x-1.),y)+.5)/res;vec2 d=vec2(sp/res.x,0.);',
+          ' vec3 a=tx(uv+d),g=tx(uv),b=tx(uv-d);vec3 c;',
+          ' if(mo>.5){vec3 w=vec3(.3,.59,.11);c=(vec3(dot(a,w),dot(g,w),dot(b,w))*br-.5)*ct+.5;}else c=vec3(a.r,g.g,b.b);',
+          ' c=c*(mod(y,3.)<1.?dm:1.)+(h(px+sd)-.5)*gr/255.+inr*26./255.;',
+          ' gl_FragColor=vec4(c,1.);}'
+        ].join('\n');
+        function sh(type, src) { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; }
+        const pr = gl.createProgram();
+        gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr);
+        if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null;
+        gl.useProgram(pr);
+        gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+        const al = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(al); gl.vertexAttribPointer(al, 2, gl.FLOAT, false, 0, 0);
+        gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+        [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]].forEach(([k, val]) => gl.texParameteri(gl.TEXTURE_2D, k, val));
+        const U = {}; ['sc', 'of', 'res', 'sp', 'sd', 'bu', 'rl', 'mo', 'br', 'ct', 'gr', 'dm'].forEach((n) => { U[n] = gl.getUniformLocation(pr, n); });
+        let lastEl = null, lastT = -1;
+        // o: { zoom, panX, panY (canvas px), split, burst, roll, mono, bright, contrast, grain, dim }
+        return function render(el, ew, eh, o) {
+          const W = canvas.width, H = canvas.height;
+          // upload only when the picture changed: a new source, or a new video frame
+          const vt = el.tagName === 'VIDEO' ? (el.getVideoPlaybackQuality ? el.getVideoPlaybackQuality().totalVideoFrames : el.currentTime) : 0;
+          if (el !== lastEl || vt !== lastT) {
+            try { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, el); } catch (e) { return false; }
+            lastEl = el; lastT = vt;
+          }
+          const s = Math.max(W / ew, H / eh) * (o.zoom || 1), dw = ew * s, dh = eh * s;
+          const dx = (W - dw) / 2 + (o.panX || 0), dy = (H - dh) / 2 + (o.panY || 0);
+          gl.viewport(0, 0, W, H);
+          gl.uniform2f(U.sc, W / dw, H / dh); gl.uniform2f(U.of, -dx / dw, -dy / dh); gl.uniform2f(U.res, W, H);
+          gl.uniform1f(U.sp, o.split || 1); gl.uniform1f(U.sd, Math.random() * 100); gl.uniform1f(U.bu, o.burst ? 1 : 0);
+          gl.uniform1f(U.rl, o.roll == null ? -99 : o.roll); gl.uniform1f(U.mo, o.mono ? 1 : 0);
+          gl.uniform1f(U.br, o.bright || 1); gl.uniform1f(U.ct, o.contrast || 1); gl.uniform1f(U.gr, o.grain || 0); gl.uniform1f(U.dm, o.dim || 1);
+          gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+          return true;
+        };
+      };
+    </script>
+
+    <script is:inline>
       document.addEventListener('DOMContentLoaded', () => {
         const cards = Array.from(document.querySelectorAll('.project-card'));
         const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
         const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const saveData = navigator.connection && navigator.connection.saveData;
         const cursor = document.querySelector('.cursor');
-        // precomputed grain, so the glitch loops don't call Math.random per pixel
-        const NOISE = new Float32Array(8192).map(() => (Math.random() - 0.5) * 22);
+        // one shared GPU canvas for the thumbnail glitch, moved into whichever card is active
+        let thumbGL = null;
+        if (!reduceMotion) {
+          const c = document.createElement('canvas');
+          c.className = 'thumb-glitch'; c.width = 288; c.height = 180; c.setAttribute('aria-hidden', 'true');
+          const render = window.nnGlitch && window.nnGlitch(c);
+          if (render) thumbGL = { canvas: c, render, owner: null };
+        }
 
         // ---------- per-card playback ----------
         function setup(card) {
@@ -839,7 +901,7 @@ const sortedAwards = [...awards].sort(byYear);
 
           // ---------- glitch layer: applies to any poster image or clip by default ----------
           const still = thumb.querySelector('img');
-          let gc = null, gx = null, gRaf = 0, gLast = 0, gBurst = 0, gDead = false, gImg = null;
+          let gRaf = 0, gLast = 0, gBurst = 0;
           function glitchSource() {
             if (video.src && !video.paused && video.readyState >= 2 && video.videoWidth) return [video, video.videoWidth, video.videoHeight];
             if (still && still.complete && still.naturalWidth) return [still, still.naturalWidth, still.naturalHeight];
@@ -847,48 +909,22 @@ const sortedAwards = [...awards].sort(byYear);
           }
           function glitchFrame(t) {
             gRaf = requestAnimationFrame(glitchFrame);
-            if (t - gLast < 1000 / 18) return;
+            if (t - gLast < 1000 / 24) return;
             gLast = t;
             const src = glitchSource();
             if (!src) return;
-            const [el, sw, sh] = src, W = gc.width, H = gc.height;
-            const sc = Math.max(W / sw, H / sh), dw = sw * sc, dh = sh * sc;
-            gx.drawImage(el, (W - dw) / 2, (H - dh) / 2, dw, dh);
-            let d;
-            try { d = gx.getImageData(0, 0, W, H).data; } catch (e) { gDead = true; glitchStop(); return; }
-            if (gBurst === 0 && Math.random() < 0.07) gBurst = 2 + ((Math.random() * 5) | 0);
-            const g = gBurst > 0;
-            const split = g ? 3 + ((Math.random() * 8) | 0) : 1;
-            const o = gImg.data, nOff = (Math.random() * 8192) | 0;
-            let shift = 0, band = 0;
-            for (let y = 0; y < H; y++) {
-              if (g && band-- <= 0) { band = (Math.random() * 12) | 0; shift = Math.random() < 0.4 ? ((Math.random() - 0.5) * 70) | 0 : 0; }
-              const row = y * W, dim = y % 3 === 0 ? 0.78 : 1;
-              for (let x = 0; x < W; x++) {
-                const xs = Math.min(W - 1, Math.max(0, x + shift));
-                const xr = Math.min(W - 1, xs + split), xb = Math.max(0, xs - split);
-                const k = (row + x) * 4, n = NOISE[(nOff + row * 7 + x) & 8191];
-                o[k] = d[(row + xr) * 4] * dim + n;
-                o[k + 1] = d[(row + xs) * 4 + 1] * dim + n;
-                o[k + 2] = d[(row + xb) * 4 + 2] * dim + n;
-                o[k + 3] = 255;
-              }
-            }
+            if (gBurst === 0 && Math.random() < 0.06) gBurst = 3 + ((Math.random() * 6) | 0);
+            const ok = thumbGL.render(src[0], src[1], src[2], { split: gBurst > 0 ? 3 + ((Math.random() * 8) | 0) : 1, burst: gBurst > 0, grain: 22, dim: 0.78 });
             if (gBurst > 0) gBurst--;
-            gx.putImageData(gImg, 0, 0);
-            if (!card.classList.contains('is-glitch')) card.classList.add('is-glitch');
+            if (ok && !card.classList.contains('is-glitch')) card.classList.add('is-glitch');
           }
           function glitchStart() {
-            if (reduceMotion || gDead) return;
-            if (!gc) {
-              gc = document.createElement('canvas');
-              gc.className = 'thumb-glitch';
-              gc.width = 288; gc.height = 180;
-              gc.setAttribute('aria-hidden', 'true');
-              thumb.insertBefore(gc, chip);
-              gx = gc.getContext('2d', { willReadFrequently: true });
-              gImg = gx.createImageData(gc.width, gc.height);
+            if (reduceMotion || !thumbGL) return;
+            if (thumbGL.canvas.parentNode !== thumb) {
+              if (thumbGL.owner) thumbGL.owner();
+              thumb.insertBefore(thumbGL.canvas, chip);
             }
+            thumbGL.owner = glitchStop;
             gBurst = 6;
             cancelAnimationFrame(gRaf);
             gRaf = requestAnimationFrame(glitchFrame);
@@ -967,8 +1003,8 @@ const sortedAwards = [...awards].sort(byYear);
         if (canHover && cursor) {
           let cx = 0, cy = 0, tx = 0, ty = 0, moving = false;
           function follow() {
-            cx += (tx - cx) * 0.5;
-            cy += (ty - cy) * 0.5;
+            cx = tx;
+            cy = ty;
             cursor.style.setProperty('--cx', `${cx}px`);
             cursor.style.setProperty('--cy', `${cy}px`);
             if (Math.abs(tx - cx) > 0.5 || Math.abs(ty - cy) > 0.5) requestAnimationFrame(follow);
@@ -1264,10 +1300,9 @@ const sortedAwards = [...awards].sort(byYear);
 
         const W = 320, H = 180;
         cv.width = W; cv.height = H;
-        const out = cv.getContext('2d');
-        const src = document.createElement('canvas'); src.width = W; src.height = H;
-        const sx = src.getContext('2d', { willReadFrequently: true });
-        const img = out.createImageData(W, H);
+        const render = window.nnGlitch && window.nnGlitch(cv);
+        const out = render ? null : cv.getContext('2d');
+        if (out) cv.style.filter = 'grayscale(1) brightness(.72) contrast(1.15)';
 
         const cards = Array.from(document.querySelectorAll('.project-card'));
         // every project with a thumbnail image joins the backdrop; clips play when there is one
@@ -1353,51 +1388,27 @@ const sortedAwards = [...awards].sort(byYear);
           if (visible && !reduce) video.play().catch(() => {}); else video.pause();
         });
 
-        const BN = new Float32Array(8192).map(() => (Math.random() - 0.5) * 18);
-        const L = new Uint8ClampedArray(W * H); // luminance, computed once per frame
-
         function draw(t = 0) {
           let el = null, ew = 0, eh = 0, still = false;
           if (videoOk && current && current.video && video.readyState >= 2 && video.videoWidth) { el = video; ew = video.videoWidth; eh = video.videoHeight; }
           else if (current) { const im = poster(current); if (im.complete && im.naturalWidth) { el = im; ew = im.naturalWidth; eh = im.naturalHeight; still = true; } }
           if (!el) return;
           // a still has no motion of its own: drift slowly across it and glitch more often so it never freezes
-          const z = still && !reduce ? 1.1 + 0.04 * Math.sin(t / 5200) : 1;
-          const s = Math.max(W / ew, H / eh) * z, dw = ew * s, dh = eh * s;
-          const px = still && !reduce ? Math.sin(t / 7300) * (dw - W) * 0.45 : 0;
-          const py = still && !reduce ? Math.cos(t / 6100) * (dh - H) * 0.45 : 0;
-          sx.drawImage(el, (W - dw) / 2 + px, (H - dh) / 2 + py, dw, dh);
-          let d;
-          try { d = sx.getImageData(0, 0, W, H).data; } catch (e) { return; }
-          // luminance with the old css brightness(.72) contrast(1.15) baked in
-          for (let i = 0, j = 0; i < L.length; i++, j += 4) L[i] = ((d[j] * 0.3 + d[j + 1] * 0.59 + d[j + 2] * 0.11) * 0.72 - 128) * 1.15 + 128;
-          const o = img.data;
+          const move = still && !reduce;
+          const zoom = move ? 1.1 + 0.04 * Math.sin(t / 5200) : 1;
+          const s = Math.max(W / ew, H / eh) * zoom, dw = ew * s, dh = eh * s;
+          const panX = move ? Math.sin(t / 7300) * (dw - W) * 0.45 : 0;
+          const panY = move ? Math.cos(t / 6100) * (dh - H) * 0.45 : 0;
+          if (!render) { out.drawImage(el, (W - dw) / 2 + panX, (H - dh) / 2 + panY, dw, dh); return; }
           if (!reduce && burst === 0 && Math.random() < (still ? 0.05 : 0.012)) burst = 4 + ((Math.random() * 5) | 0);
           const g = burst > 0;
-          const split = g ? 2 + ((Math.random() * 6) | 0) : 1;
-          // rolling tracking band on stills, like a worn tape
-          const roll = still && !reduce ? ((t / 22) % (H + 40)) - 20 : -99;
-          const nOff = (Math.random() * 8192) | 0;
-          let shift = 0, band = 0;
-          for (let y = 0; y < H; y++) {
-            if (g && band-- <= 0) { band = (Math.random() * 14) | 0; shift = Math.random() < 0.35 ? ((Math.random() - 0.5) * 60) | 0 : 0; }
-            const inRoll = Math.abs(y - roll) < 6;
-            const sh = inRoll ? shift + ((Math.random() * 8) | 0) : shift;
-            const lift = inRoll ? 26 : 0;
-            const row = y * W;
-            for (let x = 0; x < W; x++) {
-              const xs = Math.min(W - 1, Math.max(0, x + sh));
-              const xr = Math.min(W - 1, xs + split), xb = Math.max(0, xs - split);
-              const k = (row + x) * 4;
-              const n = (reduce ? 0 : BN[(nOff + row * 7 + x) & 8191]) + lift;
-              o[k] = L[row + xr] + n;
-              o[k + 1] = L[row + xs] + n;
-              o[k + 2] = L[row + xb] + n;
-              o[k + 3] = 255;
-            }
-          }
+          render(el, ew, eh, {
+            zoom, panX, panY,
+            split: g ? 2 + ((Math.random() * 6) | 0) : 1, burst: g,
+            roll: move ? ((t / 22) % (H + 40)) - 20 : null, // rolling tracking band on stills, like a worn tape
+            mono: true, bright: 0.72, contrast: 1.15, grain: reduce ? 0 : 18,
+          });
           if (burst > 0) burst--;
-          out.putImageData(img, 0, 0);
         }
 
         function frame(t) {
