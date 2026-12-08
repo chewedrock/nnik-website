@@ -181,7 +181,6 @@ const projects = [
         text-transform: lowercase;
         color: var(--muted);
       }
-      .num { color: var(--accent); margin-right: 6px; }
       .section-head, .awards-head { font-weight: 400; }
 
       .topbar {
@@ -457,6 +456,13 @@ const projects = [
       .modal-sub { margin-top: 10px; }
       .modal-video { position: relative; aspect-ratio: 16 / 9; background: #000; margin-bottom: 8px; }
       .modal-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+      .yt-cover { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: #000; cursor: pointer; overflow: hidden; }
+      .yt-cover img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1) contrast(1.1) brightness(.7); transition: filter .4s ease, transform .6s ease; }
+      .yt-cover::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(0,0,0,.22) 0 1px, transparent 1px 3px); pointer-events: none; }
+      .yt-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 1; color: var(--text, #e8e6e1); font-size: 12px; padding: 8px 14px; background: rgba(12,12,12,.6); }
+      .yt-play .br { color: var(--accent); font-weight: 700; margin: 0 .5em; }
+      .yt-cover:hover img, .yt-cover:focus-visible img { filter: grayscale(0) contrast(1.05) brightness(.85); transform: scale(1.02); }
+      .yt-cover:hover .yt-play, .yt-cover:focus-visible .yt-play { color: var(--accent); }
       .modal-section { padding-top: 16px; margin-top: 20px; border-top: 1px solid var(--line); }
       .modal-section .mono { margin-bottom: 8px; }
       .modal-text { font-size: 15px; line-height: 1.5; color: #d6d4cf; white-space: pre-line; }
@@ -581,19 +587,19 @@ const projects = [
         </div>
         <div id="modalVideo" class="modal-video" hidden></div>
         <div class="modal-section">
-          <div class="mono"><span class="num">01</span>About the work</div>
+          <div class="mono">About the work</div>
           <div id="modalDesc" class="modal-text"></div>
         </div>
         <div class="modal-section">
-          <div class="mono"><span class="num">02</span>Credits</div>
+          <div class="mono">Credits</div>
           <div id="modalCredits" class="modal-text"></div>
         </div>
         <div class="modal-section">
-          <div class="mono"><span class="num">03</span>Support</div>
+          <div class="mono">Support</div>
           <div id="modalSupport" class="modal-text"></div>
         </div>
         <div class="modal-section">
-          <div class="mono"><span class="num">04</span>Performances &amp; exhibitions</div>
+          <div class="mono">Performances &amp; exhibitions</div>
           <ul id="modalPerformances" class="performance-list"></ul>
         </div>
       </div>
@@ -744,13 +750,29 @@ const projects = [
           list.replaceChildren(frag);
           const vid = document.getElementById('modalVideo');
           if (data.youtube) {
-            const f = document.createElement('iframe');
-            f.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(data.youtube)}?rel=0&modestbranding=1`;
-            f.title = `${data.title}, video`;
-            f.loading = 'lazy';
-            f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-            f.allowFullscreen = true;
-            f.referrerPolicy = 'strict-origin-when-cross-origin';
+            const id = encodeURIComponent(data.youtube);
+            const cover = document.createElement('button');
+            cover.type = 'button';
+            cover.className = 'yt-cover';
+            cover.setAttribute('aria-label', `play ${data.title} video`);
+            const img = document.createElement('img');
+            img.alt = '';
+            img.src = `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
+            img.onerror = () => { img.onerror = null; img.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`; };
+            const lbl = document.createElement('span');
+            lbl.className = 'yt-play mono';
+            lbl.innerHTML = '<span class="br">[</span>play<span class="br">]</span>';
+            cover.append(img, lbl);
+            cover.addEventListener('click', () => {
+              const f = document.createElement('iframe');
+              f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&iv_load_policy=3&playsinline=1&color=white`;
+              f.title = `${data.title}, video`;
+              f.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+              f.allowFullscreen = true;
+              f.referrerPolicy = 'strict-origin-when-cross-origin';
+              vid.replaceChildren(f);
+            });
+            const f = cover;
             vid.replaceChildren(f);
             vid.hidden = false;
           } else {
