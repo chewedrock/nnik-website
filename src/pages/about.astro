@@ -25,6 +25,7 @@ const experience = [
 // lists show the first PREVIEW rows; a + reveals the rest (it only appears when a list is longer)
 const PREVIEW = 3;
 
+// [festival, country code, optional year]: with a year it sorts newest first
 const festivals = [
   ["Zürcher Theater Spektakel", "CH"],
   ["India Week", "DE"],
@@ -45,9 +46,19 @@ const certifications = [
   { title: "Portable System Deployment", from: "Meyer Sound", year: "2018" },
 ];
 
-const yr = (y) => y.split(/[–-]/).map(Number);
-const byYear = (a, b) => { const [as, ae = as] = yr(a.year), [bs, be = bs] = yr(b.year); return be - ae || bs - as; };
-const sortedAwards = [...awards].sort(byYear);
+// every list is shown newest first, whatever order entries are added in:
+// sorted by end year ("now" counts as ongoing), then start year. Entries without a year keep their order at the end.
+const yr = (y) => String(y ?? "").split(/[–-]/).map((v) => (/now/i.test(v) ? 9999 : Number(v))).filter((n) => !Number.isNaN(n) && n > 0);
+const byYear = (a, b) => {
+  const [as, ae = as] = yr(a.year), [bs, be = bs] = yr(b.year);
+  if (as === undefined || bs === undefined) return (as === undefined) - (bs === undefined);
+  return be - ae || bs - as;
+};
+const newestFirst = (list) => list.map((x, i) => ({ x, i })).sort((p, q) => byYear(p.x, q.x) || p.i - q.i).map((p) => p.x);
+const sortedAwards = newestFirst(awards);
+const sortedExperience = newestFirst(experience);
+const sortedCertifications = newestFirst(certifications);
+const sortedFestivals = newestFirst(festivals.map(([name, country, year]) => ({ name, country, year })));
 
 // photo mosaic under the bio: add a photo by adding a line here.
 // shape: "tall" (3:4, one column), "wide" (16:9, full row) or "square"; focus = optional object-position
@@ -113,10 +124,10 @@ const portrait = "/media/about/nikhil-nagaraj.webp?v=2";
 
       <section class="lists">
         <table class="list">
-          <caption>{experience.length > PREVIEW ? <button type="button" class="toggle" aria-expanded="false">Experience <span class="plus" aria-hidden="true">+</span></button> : "Experience"}</caption>
+          <caption>{sortedExperience.length > PREVIEW ? <button type="button" class="toggle" aria-expanded="false">Experience <span class="br" aria-hidden="true">[</span><span class="plus" aria-hidden="true">+</span><span class="br" aria-hidden="true">]</span><span class="more-n">{sortedExperience.length - PREVIEW} more</span></button> : "Experience"}</caption>
           <colgroup><col class="c1" /><col class="c2" /><col class="c3" /></colgroup>
           <tbody>
-            {experience.map((e, i) => (
+            {sortedExperience.map((e, i) => (
               <tr class={i >= PREVIEW ? "more" : undefined}>
                 <td class="t">{e.role}{e.note && <span class="note">{e.note}</span>}</td>
                 <td class="e">{e.place}</td>
@@ -127,7 +138,7 @@ const portrait = "/media/about/nikhil-nagaraj.webp?v=2";
         </table>
 
         <table class="list" id="awards">
-          <caption>{sortedAwards.length > PREVIEW ? <button type="button" class="toggle" aria-expanded="false">Awards &amp; grants <span class="plus" aria-hidden="true">+</span></button> : "Awards &amp; grants"}</caption>
+          <caption>{sortedAwards.length > PREVIEW ? <button type="button" class="toggle" aria-expanded="false">Awards &amp; grants <span class="br" aria-hidden="true">[</span><span class="plus" aria-hidden="true">+</span><span class="br" aria-hidden="true">]</span><span class="more-n">{sortedAwards.length - PREVIEW} more</span></button> : "Awards &amp; grants"}</caption>
           <colgroup><col class="c1" /><col class="c2" /><col class="c3" /></colgroup>
           <tbody>
             {sortedAwards.map((a, i) => (
@@ -137,20 +148,20 @@ const portrait = "/media/about/nikhil-nagaraj.webp?v=2";
         </table>
 
         <table class="list">
-          <caption>{festivals.length > PREVIEW ? <button type="button" class="toggle" aria-expanded="false">Selected festivals <span class="plus" aria-hidden="true">+</span></button> : "Selected festivals"}</caption>
+          <caption>{sortedFestivals.length > PREVIEW ? <button type="button" class="toggle" aria-expanded="false">Selected festivals <span class="br" aria-hidden="true">[</span><span class="plus" aria-hidden="true">+</span><span class="br" aria-hidden="true">]</span><span class="more-n">{sortedFestivals.length - PREVIEW} more</span></button> : "Selected festivals"}</caption>
           <colgroup><col class="c1" /><col class="c2" /><col class="c3" /></colgroup>
           <tbody>
-            {festivals.map(([f, c], i) => (
-              <tr class={i >= PREVIEW ? "more" : undefined}><td class="t">{f}</td><td class="e"></td><td class="y cc">{c}</td></tr>
+            {sortedFestivals.map((f, i) => (
+              <tr class={i >= PREVIEW ? "more" : undefined}><td class="t">{f.name}</td><td class="e"></td><td class="y cc">{f.country}</td></tr>
             ))}
           </tbody>
         </table>
 
         <table class="list">
-          <caption>{certifications.length > PREVIEW ? <button type="button" class="toggle" aria-expanded="false">Certifications <span class="plus" aria-hidden="true">+</span></button> : "Certifications"}</caption>
+          <caption>{sortedCertifications.length > PREVIEW ? <button type="button" class="toggle" aria-expanded="false">Certifications <span class="br" aria-hidden="true">[</span><span class="plus" aria-hidden="true">+</span><span class="br" aria-hidden="true">]</span><span class="more-n">{sortedCertifications.length - PREVIEW} more</span></button> : "Certifications"}</caption>
           <colgroup><col class="c1" /><col class="c2" /><col class="c3" /></colgroup>
           <tbody>
-            {certifications.map((c, i) => (
+            {sortedCertifications.map((c, i) => (
               <tr class={i >= PREVIEW ? "more" : undefined}><td class="t">{c.title}</td><td class="e">{c.from}</td><td class="y">{c.year}</td></tr>
             ))}
           </tbody>
@@ -171,6 +182,7 @@ const portrait = "/media/about/nikhil-nagaraj.webp?v=2";
         const open = b.closest('.list').classList.toggle('open');
         b.setAttribute('aria-expanded', open);
         b.querySelector('.plus').textContent = open ? '\u2212' : '+';
+        b.querySelector('.more-n').hidden = open;
       }));
     </script>
 
@@ -266,8 +278,12 @@ const portrait = "/media/about/nikhil-nagaraj.webp?v=2";
   .list tr.more { display: none; }
   .list.open tr.more { display: table-row; animation: rowin .35s ease both; }
   @keyframes rowin { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
-  .list .toggle { all: unset; cursor: pointer; display: inline-flex; align-items: baseline; gap: 10px; color: inherit; font: inherit; letter-spacing: inherit; }
-  .list .toggle .plus { display: inline-block; width: 1ch; color: var(--text); transition: color .2s ease; }
+  .list .toggle { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 0; color: inherit; font: inherit; letter-spacing: inherit; }
+  .list .toggle .br { margin-left: 10px; font-family: var(--sans); font-size: 18px; font-weight: 800; line-height: 1; color: var(--accent); }
+  .list .toggle .br + .plus { margin: 0 0.3em; }
+  .list .toggle .plus + .br { margin-left: 0; }
+  .list .toggle .plus { display: inline-block; width: 1ch; text-align: center; font-family: var(--sans); font-size: 18px; font-weight: 700; line-height: 1; color: var(--text); transition: color .2s ease, transform .25s ease; }
+  .list .toggle .more-n { margin-left: 10px; color: var(--muted); }
   .list .toggle:hover .plus, .list .toggle:focus-visible .plus { color: var(--accent); }
   .list .toggle:focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; }
   .list td.y { font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; color: var(--muted); text-align: right; padding-right: 0; white-space: nowrap; }
