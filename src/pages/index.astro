@@ -125,6 +125,11 @@ const projects = [
     performances: ["goethe-institut / national tour 2018-2019"],
   }
 ];
+// oldest first; ranges sort by start year, then end year
+const yr = (y) => y.split(/[–-]/).map(Number);
+const byYear = (a, b) => { const [as, ae = as] = yr(a.year), [bs, be = bs] = yr(b.year); return as - bs || ae - be; };
+const sortedProjects = [...projects].sort(byYear);
+const sortedAwards = [...awards].sort(byYear);
 ---
 
 <!doctype html>
@@ -190,8 +195,10 @@ const projects = [
         padding-bottom: 16px;
         border-bottom: 1px solid var(--line);
       }
+      .topbar { justify-content: flex-end; }
       .topbar nav { display: flex; gap: 28px; }
-      .topbar nav a.active { color: var(--text); }
+      .topbar nav a { color: var(--text); }
+      .topbar nav a.active { color: var(--accent); }
 
       .name {
         margin-top: clamp(32px, 4.5vw, 56px);
@@ -328,7 +335,6 @@ const projects = [
         z-index: 2;
         display: flex;
         align-items: center;
-        gap: 8px;
         background: var(--bg);
         color: var(--text);
         padding: 4px 8px;
@@ -337,13 +343,6 @@ const projects = [
         letter-spacing: 0.06em;
       }
 
-      /* tiny level meter that wakes up while the clip plays */
-      .eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 9px; }
-      .eq i { width: 2px; height: 3px; background: var(--muted); }
-      .card.is-playing .eq i { background: var(--accent); animation: eq 0.9s ease-in-out infinite; }
-      .card.is-playing .eq i:nth-child(2) { animation-delay: -0.3s; }
-      .card.is-playing .eq i:nth-child(3) { animation-delay: -0.6s; }
-      @keyframes eq { 0%, 100% { height: 3px; } 50% { height: 9px; } }
 
       /* playhead along the bottom edge */
       .playhead {
@@ -497,7 +496,6 @@ const projects = [
 
       @media (prefers-reduced-motion: reduce) {
         .thumb, .thumb img, .thumb video { transition: none; transform: none !important; }
-        .card.is-playing .eq i { animation: none; height: 9px; }
       }
     </style>
   </head>
@@ -507,7 +505,6 @@ const projects = [
       <div class="backdrop-lines"></div>
     </div>
     <header class="topbar mono">
-      <a href="/">Nikhil Nagaraj</a>
       <nav>
         <a href="#works" class="active">Index</a>
         <a href="#awards">Awards</a>
@@ -522,7 +519,7 @@ const projects = [
     </div>
 
     <main class="grid" id="works">
-      {projects.map((item) => (
+      {sortedProjects.map((item) => (
         <a
           href={`#${item.id}`}
           class="card project-card"
@@ -544,7 +541,7 @@ const projects = [
               preload="none"
               aria-hidden="true">
             </video>
-            <span class="chip"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>{item.year}</span>
+            <span class="chip">{item.year}</span>
             <span class="playhead" aria-hidden="true"></span>
           </div>
           <div>
@@ -561,7 +558,7 @@ const projects = [
     <table class="awards">
       <thead><tr><th>award</th><th>from</th><th class="y">year</th></tr></thead>
       <tbody>
-        {awards.map((a) => (
+        {sortedAwards.map((a) => (
           <tr>
             <td class="t">{a.title}</td>
             <td class="e">{a.event}</td>
