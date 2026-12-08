@@ -15,17 +15,6 @@ const bio = [
   "In 2014 he won the Mahindra Excellence in Theatre Award for his sound design for the production C Sharp C Blunt. In 2018 he was Goethe-Institut artist in residence at WISP Kollektiv in Leipzig, and his work has since been supported by the Prince Claus Fund (Artistic Responses to Environmental Change) and the Goethe-Institut's Internationaler Koproduktionsfonds.",
 ];
 
-const shortBio = "Nikhil Nagaraj (b. 1990, Bangalore) is a sound designer, engineer, eco-acoustics researcher and interdisciplinary artist working with spatial sound. He experiments with sound in pitch-dark rooms to create immersive, hallucinatory listening experiences, combining traditional Indian music with contemporary classical and electronic concepts. He is a founding member of zLLLL and 12 Hz Sound Laboratories, and won the 2014 Mahindra Excellence in Theatre Award for sound design.";
-
-const facts = [
-  ["born", "1990, Bangalore"],
-  ["based in", "Bangalore, open to travel"],
-  ["practice", "sound design, spatial audio, composition, eco-acoustics"],
-  ["formats", "binaural, ambisonics, dolby atmos, multi-speaker arrays"],
-  ["founding member", "zLLLL, 12 Hz Sound Laboratories"],
-  ["experience", "15+ years"],
-];
-
 // from Nik's LinkedIn; latest first
 const experience = [
   { role: "Spatial audio & sound design", place: "12 Hz Sound Laboratories, Bangalore", note: "multi-channel sound systems, binaural productions, sound design and operation for touring theatre and dance", year: "2013–now" },
@@ -97,7 +86,6 @@ const portrait = "/media/about/nikhil-nagaraj.webp?v=1";
 
       <div class="about-grid">
         <article class="bio">
-          <div class="label mono">bio</div>
           {bio.map((p) => <p>{p}</p>)}
         </article>
 
@@ -106,16 +94,6 @@ const portrait = "/media/about/nikhil-nagaraj.webp?v=1";
             <img src={portrait} alt="Nikhil Nagaraj" width="800" height="1000" decoding="async" fetchpriority="high" />
             <canvas width="288" height="360"></canvas>
           </figure>
-          <div class="spec-sheet mono">
-            {facts.map(([k, v]) => <div class="spec-row"><span>{k}</span><span>{v}</span></div>)}
-          </div>
-          <div class="short">
-            <div class="short-head">
-              <span class="label mono">short bio</span>
-              <button type="button" class="copy mono" id="copyShort"><span class="br">[</span>copy<span class="br">]</span></button>
-            </div>
-            <p id="shortBio">{shortBio}</p>
-          </div>
         </aside>
       </div>
 
@@ -206,12 +184,6 @@ const portrait = "/media/about/nikhil-nagaraj.webp?v=1";
         requestAnimationFrame(frame);
       })();
 
-      document.getElementById('copyShort')?.addEventListener('click', async (e) => {
-        const b = e.currentTarget, txt = document.getElementById('shortBio').textContent;
-        try { await navigator.clipboard.writeText(txt); b.innerHTML = '<span class="br">[</span>copied<span class="br">]</span>'; }
-        catch { const r = document.createRange(); r.selectNodeContents(document.getElementById('shortBio')); getSelection().removeAllRanges(); getSelection().addRange(r); }
-        setTimeout(() => { b.innerHTML = '<span class="br">[</span>copy<span class="br">]</span>'; }, 1800);
-      });
     </script>
 
     <Analytics />
@@ -268,13 +240,14 @@ const portrait = "/media/about/nikhil-nagaraj.webp?v=1";
     grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
     gap: clamp(32px, 6vw, 80px);
     align-items: start;
-    margin-top: 56px;
+    margin-top: 64px;
   }
   .bio p { max-width: 640px; font-size: 15px; line-height: 1.65; color: #d6d4cf; }
-  .bio p + p { margin-top: 1.05em; }
-  .bio p:first-of-type { font-size: clamp(17px, 1.4vw, 20px); font-weight: 500; line-height: 1.45; letter-spacing: -0.01em; color: var(--text); }
+  .bio p + p { margin-top: 1.1em; }
+  .bio p:first-of-type + p { margin-top: 1.4em; }
+  .bio p:first-of-type { margin-top: -0.3em; font-size: clamp(17px, 1.4vw, 20px); font-weight: 500; line-height: 1.45; letter-spacing: -0.01em; color: var(--text); }
 
-  .side { position: sticky; top: 28px; display: flex; flex-direction: column; gap: 28px; }
+  .side { position: sticky; top: 28px; }
   .frame { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--surface); }
   .frame img, .frame canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
   .frame img { filter: grayscale(1) contrast(1.1) brightness(0.9); }
@@ -282,21 +255,11 @@ const portrait = "/media/about/nikhil-nagaraj.webp?v=1";
   .frame.is-live canvas { opacity: 1; }
   .frame::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(to bottom, rgba(0,0,0,.35) 0 1px, transparent 1px 3px); }
 
-  .spec-sheet { border-top: 1px solid var(--line); }
-  .spec-row { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid #1f1f1f; }
-  .spec-row span:first-child { color: var(--accent); white-space: nowrap; }
-  .spec-row span:last-child { color: var(--text); text-align: right; }
-
-  .short p { font-size: 13px; line-height: 1.55; color: var(--muted); }
-  .short-head { display: flex; justify-content: space-between; align-items: baseline; }
-  .copy { background: none; border: 0; color: var(--text); cursor: pointer; padding: 0; }
-  .copy .br { color: var(--accent); font-weight: 700; margin: 0 .35em; }
-  .copy:hover { color: var(--accent); }
-
-  .wide { position: relative; margin-top: 72px; aspect-ratio: 16 / 9; max-height: 640px; width: 100%; overflow: hidden; background: var(--surface); }
+  .wide { position: relative; margin-top: 96px; aspect-ratio: 16 / 9; max-height: 640px; width: 100%; overflow: hidden; background: var(--surface); }
   .wide img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1) contrast(1.05); }
   .wide::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(to bottom, rgba(0,0,0,.28) 0 1px, transparent 1px 3px); }
-  .block { margin-top: 64px; }
+  .block { margin-top: 72px; }
+  .wide + .block { margin-top: 56px; }
   .block.two { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 80px); align-items: start; }
   .list { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.5; }
   .list th { text-align: left; font-family: var(--mono); font-size: 12px; font-weight: 400; letter-spacing: 0.06em; color: var(--accent); padding: 10px 12px 6px 0; }
@@ -308,7 +271,7 @@ const portrait = "/media/about/nikhil-nagaraj.webp?v=1";
   .list .e { color: var(--muted); }
   .list td.y { font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; color: var(--muted); text-align: right; padding-right: 0; white-space: nowrap; width: 1%; }
 
-  footer { display: flex; justify-content: space-between; gap: 12px; margin-top: 64px; padding-top: 14px; }
+  footer { display: flex; justify-content: space-between; gap: 12px; margin-top: 96px; padding-top: 14px; }
 
   @media (max-width: 860px) {
     .about-grid { grid-template-columns: 1fr; gap: 40px; }
