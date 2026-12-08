@@ -14,12 +14,28 @@ const bio = [
   "In 2014 he won the Mahindra Excellence in Theatre Award for his sound design for the production C Sharp C Blunt. In 2018 he was Goethe-Institut artist in residence at WISP Kollektiv in Leipzig, and his work has since been supported by the Prince Claus Fund (Artistic Responses to Environmental Change) and the Goethe-Institut's Internationaler Koproduktionsfonds.",
 ];
 
-// from Nik's LinkedIn; latest first
+// from Nik's 2025 CV (+ LinkedIn); order doesn't matter, lists sort newest first
 const experience = [
   { role: "Spatial audio & sound design", place: "12 Hz Sound Laboratories, Bangalore", note: "multi-channel sound systems, binaural productions, sound design and operation for touring theatre and dance", year: "2013–now" },
-  { role: "Sound technician, head sound & light technician", place: "Royal Caribbean International", note: "Icon, Quantum, Explorer and Serenade of the Seas", year: "2023–2025" },
-  { role: "Recording engineer", place: "Basement Tapes Studios, Bangalore", note: "", year: "2011–2017" },
+  { role: "Sound technician", place: "Royal Caribbean International", note: "Icon of the Seas", year: "2025" },
+  { role: "Sound technician", place: "Royal Caribbean International", note: "Quantum of the Seas", year: "2025" },
+  { role: "Sound technician", place: "Royal Caribbean International", note: "Explorer of the Seas", year: "2024–2025" },
+  { role: "Head sound & light technician", place: "Royal Caribbean International", note: "Serenade of the Seas", year: "2023–2024" },
+  { role: "Sound technician", place: "Royal Caribbean International", note: "Serenade of the Seas", year: "2023" },
+  { role: "Touring mix engineer & recording mix engineer", place: "Clown With a Frown", note: "", year: "2014–2019" },
+  { role: "Recording engineer", place: "Basement Tapes Recording Studios, Bangalore", note: "", year: "2012–2017" },
   { role: "Sound designer", place: "Freelance", note: "", year: "2009–2014" },
+];
+
+// selected works from the CV: [title, role · with, year]
+const works = [
+  ["Strange Undertones", "Project director · Arts House, Melbourne", "2023"],
+  ["Scrolls and Leaves", "Sound designer · National Centre for Biological Sciences", "2020–2022"],
+  ["If We Vanish", "Project director · Prince Claus Fonds & Goethe-Institut", "2019–2022"],
+  ["Eidgah ke Jinnat", "Sound designer · Bhasha Centre for Performing Arts", "2019"],
+  ["No Rest in the Kingdom", "Sound designer · Sandbox Collective", "2017–2019"],
+  ["I Am Not Here", "Sound designer · Deepika Arwind, Goethe-Institut", "2018"],
+  ["C sharp C blunt", "Sound designer · Flinn Works, Berlin", "2013–2018"],
 ];
 
 // [festival, country code, optional year]: with a year it sorts newest first
@@ -35,12 +51,18 @@ const festivals = [
   ["Nepal International Theatre Festival", "NP"],
 ];
 
-const certifications = [
+// teaching (no years in the CV) + trainings & qualifications
+const workshops = [
+  { title: "Guest faculty, theatrical sound design", from: "National School of Drama, New Delhi", teaching: true },
+  { title: "Guest lecture, theatrical sound design", from: "The Drama School Mumbai", teaching: true },
+  { title: "Guest lecture, immersive sound design webinar", from: "New York University Abu Dhabi", teaching: true },
   { title: "Dante Domain Manager Administrator, Dante Level 3", from: "Audinate", year: "2025" },
   { title: "Wireless Workbench 7, Axient Digital", from: "Shure", year: "2023–2024" },
   { title: "Installed Audio, Cabling and Audio Essentials", from: "HARMAN", year: "2024" },
-  { title: "d&b Systems Reality", from: "ANSATA", year: "2024" },
+  { title: "d&b System Reality training", from: "d&b audiotechnik, ANSATA", year: "2024" },
   { title: "Portable System Deployment", from: "Meyer Sound", year: "2018" },
+  { title: "QLab programming & basics", from: "Figure 53" },
+  { title: "Sound engineering", from: "Resonance Academy, Bangalore" },
 ];
 
 // every list is shown newest first, whatever order entries are added in:
@@ -54,7 +76,9 @@ const byYear = (a, b) => {
 const newestFirst = (list) => list.map((x, i) => ({ x, i })).sort((p, q) => byYear(p.x, q.x) || p.i - q.i).map((p) => p.x);
 const sortedAwards = newestFirst(awards);
 const sortedExperience = newestFirst(experience);
-const sortedCertifications = newestFirst(certifications);
+// teaching first, then trainings newest first (undated trainings last)
+const sortedWorkshops = [...workshops.filter((w) => w.teaching), ...newestFirst(workshops.filter((w) => !w.teaching))];
+const sortedWorks = newestFirst(works.map(([t, e, year]) => ({ t, e, year })));
 const sortedFestivals = newestFirst(festivals.map(([name, country, year]) => ({ name, country, year })));
 
 // press: { title, outlet, year, href? } — the section appears once it has an entry
@@ -65,8 +89,8 @@ const sortedPress = newestFirst(press);
 const sections = [
   { id: "experience", title: "Experience", rows: sortedExperience.map((e) => ({ t: e.role, note: e.note, e: e.place, y: e.year })) },
   { id: "awards", title: "Awards & grants", rows: sortedAwards.map((a) => ({ t: a.title, e: a.event, y: a.year })) },
-  { id: "exhibitions", title: "Exhibitions, concerts & festivals", rows: sortedFestivals.map((f) => ({ t: f.name, e: f.year ?? "", y: f.country, cc: true })) },
-  { id: "workshops", title: "Workshops & seminars", rows: sortedCertifications.map((c) => ({ t: c.title, e: c.from, y: c.year })) },
+  { id: "exhibitions", title: "Exhibitions, concerts & festivals", rows: [...sortedWorks.map((w) => ({ t: w.t, e: w.e, y: w.year })), ...sortedFestivals.map((f) => ({ t: f.name, e: f.year ?? "", y: f.country, cc: true }))] },
+  { id: "workshops", title: "Workshops & seminars", rows: sortedWorkshops.map((c) => ({ t: c.title, e: c.from, y: c.year ?? "" })) },
   { id: "press", title: "Press", rows: sortedPress.map((p) => ({ t: p.title, e: p.outlet, y: p.year, href: p.href })) },
 ].filter((sec) => sec.rows.length);
 
