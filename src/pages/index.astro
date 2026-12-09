@@ -13,7 +13,6 @@ const projects = [
     category: "sound installation",
     video: null,
     poster: "/media/posters/strange-undertones.webp",
-    fallbackVideo: null,
     soundcloud: "1972299571",
     credits: [
       "concept, composition & spatial audio: nikhil nagaraj",
@@ -47,7 +46,6 @@ const projects = [
       { src: "/media/gallery/if-we-vanish/iwv-6.webp", w: 1280, h: 854 },
       { src: "/media/gallery/if-we-vanish/iwv-7.webp", w: 1280, h: 854 },
     ],
-    fallbackVideo: null,
     credits: [
       "nikhil nagaraj",
       "felix deufel",
@@ -112,7 +110,6 @@ const projects = [
     category: "sound design",
     video: "/media/videos/scrolls-and-leaves.mp4",
     poster: "/media/posters/scrolls-and-leaves.webp",
-    fallbackVideo: "https://12hz.in/wp-content/uploads/2020/10/SL1untitled.m4v",
     credits: [
       "written and hosted by: mary-rose abraham and gayathri vaidyanathan",
       "sound design and 3d audio spatialisation: nikhil nagaraj",
@@ -149,7 +146,6 @@ const projects = [
     category: "composition",
     video: "/media/videos/shizukesa.mp4",
     poster: "/media/posters/shizukesa.webp",
-    fallbackVideo: null,
     youtube: "USmPgP6B-cY",
     gallery: [
       { src: "/media/gallery/shizukesa/shizukesa-1.webp", w: 960, h: 540, wide: true },
@@ -177,7 +173,6 @@ const projects = [
     category: "3d sound",
     video: "/media/videos/once-upon-a-time.mp4",
     poster: "/media/posters/once-upon-a-time.webp",
-    fallbackVideo: null,
     gallery: [
       { src: "/media/gallery/once-upon-a-time/ouat-12.webp", w: 1100, h: 733, wide: true },
       { src: "/media/gallery/once-upon-a-time/ouat-2.webp", w: 1100, h: 733 },
@@ -201,17 +196,15 @@ const projects = [
     category: "sound design",
     video: "/media/videos/eidgah-ke-jinnat.mp4",
     poster: "/media/posters/eidgah-ke-jinnat.webp",
-    fallbackVideo: null,
-    // album tracks in order; played one at a time in the compact player (no inner scrolling)
+    // bandcamp album (only these 6 tracks are on bandcamp); played one at a time in the slim player
+    bandcampAlbum: "372693951",
     tracks: [
-      { id: "1do0QbTAAuAv8nFDU2wTdJ", title: "Ko" },
-      { id: "4XcvmhV3VlWplu5S6lyDOX", title: "Parvz" },
-      { id: "3XjM5wgh6vIQ579x5MRIs8", title: "Te" },
-      { id: "0k21EvEDhOhACo9Y0J40Wj", title: "Osh" },
-      { id: "47TsKtwaUtYDVqfuYwSKb6", title: "At" },
-      { id: "3pgaEVlYYfWZaN2xZYCYTq", title: "Si" },
-      { id: "2mIClqEmeT2XXY4by1AtF4", title: "Hu" },
-      { id: "3zlwbW7QgEUYiVhlNJ2dVp", title: "Sho" },
+      { id: "1041139121", title: "Kó" },
+      { id: "1540598504", title: "Parvz" },
+      { id: "2763327185", title: "Té" },
+      { id: "1652384461", title: "Ósh" },
+      { id: "2614305362", title: "Àt" },
+      { id: "4065947575", title: "Sí" },
     ],
     gallery: [
       { src: "/media/gallery/eidgah-ke-jinnat/ekj-2.webp", w: 1100, h: 733, wide: true },
@@ -233,7 +226,7 @@ const projects = [
     description: "bhasha centre's premier production commissioned by jawahar kala kendra is eidgah ke jinnat. this is the first hindi production of the play and features an ensemble cast mostly from rajasthan, india.\n\nashrafi and bilal are orphaned siblings stranded and defined by the troubles in kashmir. 18 year old bilal is the pride of the region, part of a teenage football team set for great heights, and pushed to the limits by the violence around them. haunted by hope, his sister is caught in the past, and bilal is torn between escaping the myths of war and the cycles of resistance. interweaving true stories and testimonies with islamic storytelling, the play paints a magical portrait of a generation of radicalised kids, and a beautiful landscape lost to conflict.",
     links: [
       ["bhasha centre", "https://www.facebook.com/bhashacentre"],
-      ["eidgah ke jinnat", "https://open.spotify.com/album/1GmDH36Ah6RQfTKlc61C5A"],
+      ["eidgah ke jinnat", "https://nikhilnagaraj.bandcamp.com/album/eidgah-ke-jinnat-original-theatre-soundtrack"],
       ["serendipity arts festival", "https://www.serendipityartsfestival.com/"],
     ],
     performances: [],
@@ -246,7 +239,6 @@ const projects = [
     category: "experiment",
     video: "/media/videos/zllll.mp4",
     poster: "/media/posters/zllll.webp",
-    fallbackVideo: "https://12hz.in/wp-content/uploads/2020/01/zlll-thumbnail_new.mp4",
     credits: ["generative audio & sound art: nikhil nagaraj"],
     description: "an experimental sound synthesis project using low-frequency oscillation (lfo) manipulation, custom feedback loops, and sub-bass resonance research.",
     performances: ["experimental sound archive 2020"],
@@ -259,7 +251,6 @@ const projects = [
     category: "3d sound",
     video: "/media/videos/the-threshold.mp4",
     poster: "/media/posters/the-threshold.webp",
-    fallbackVideo: "https://12hz.in/wp-content/uploads/2020/01/threshold-thumbnail_new.mp4",
     credits: ["3d sound design & live audio mix: nikhil nagaraj"],
     support: "the threshold ensemble",
     description: "an immersive 3d spatial audio concert experience, placing audience members in the center of multi-layered vocal, instrumental, and electronic soundscapes.",
@@ -273,7 +264,6 @@ const projects = [
     category: "3d sound",
     video: "/media/videos/songs-of-sleep.mp4",
     poster: "/media/posters/songs-of-sleep.webp",
-    fallbackVideo: null,
     credits: [
       "artists: deepthi bhaskar, akash narendran",
       "3d binaural audio: nikhil nagaraj",
@@ -290,7 +280,6 @@ const projects = [
     category: "sound design",
     video: "/media/videos/i-am-not-here.mp4",
     poster: "/media/posters/i-am-not-here.webp",
-    fallbackVideo: null,
     bandcampAlbum: "1284040462",
     tracks: [
       { id: "1347355579", title: "Satish, I Love You" },
@@ -644,6 +633,10 @@ const sortedProjects = [...projects].sort(byYear).map((p) => ({ ...p, video: bus
       .modal-photos button.land img { aspect-ratio: 3 / 2; }
       .modal-photos button::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0 1px, transparent 1px 3px); opacity: 0; transition: opacity .3s ease; }
       .modal-photos button:hover img, .modal-photos button:focus-visible img { filter: none; transform: scale(1.03); }
+      /* scroll layers: photo tiles drift at different speeds, the image inside moves against its frame */
+      .modal-photos.is-depth button { transform: translate3d(0, var(--ty, 0px), 0); will-change: transform; }
+      .modal-photos.is-depth img { transform: translate3d(0, var(--py, 0px), 0) scale(1.14); transition: filter 0.4s ease; }
+      .modal-photos.is-depth button:hover img, .modal-photos.is-depth button:focus-visible img { transform: translate3d(0, var(--py, 0px), 0) scale(1.17); }
       .modal-photos button:hover::after, .modal-photos button:focus-visible::after { opacity: 1; }
 
       .lightbox { position: fixed; inset: 0; z-index: 200; background: rgba(6,6,6,.96); display: flex; align-items: center; justify-content: center; padding: 56px 72px; }
@@ -755,7 +748,6 @@ const sortedProjects = [...projects].sort(byYear).map((p) => ({ ...p, video: bus
             )}
             <video
               data-src={item.video}
-              data-fallback={item.fallbackVideo}
               loop
               muted
               playsinline
@@ -885,12 +877,6 @@ const sortedProjects = [...projects].sort(byYear).map((p) => ({ ...p, video: bus
 
           function attach() {
             if (video.src || !video.dataset.src) return;
-            video.addEventListener('error', () => {
-              if (video.dataset.fallback && video.src !== video.dataset.fallback) {
-                video.src = video.dataset.fallback;
-                if (card.classList.contains('is-active')) video.play().catch(() => {});
-              }
-            }, { once: true });
             video.src = video.dataset.src;
           }
 
@@ -1020,6 +1006,30 @@ const sortedProjects = [...projects].sort(byYear).map((p) => ({ ...p, video: bus
         const closeBtn = document.getElementById('closeModalBtn');
         let lastFocus = null;
 
+        // scroll layers in the popup (off for reduced motion): each photo drifts at its own speed while the text holds still
+        const depthBox = modal.querySelector('.modal-content');
+        const depthGrid = document.getElementById('modalPhotos');
+        const SPEEDS = [0.1, -0.07, 0.14, -0.05, 0.08, -0.11];
+        let depthTiles = [], depthQueued = false;
+        const depthFrame = () => {
+          depthQueued = false;
+          const mid = depthBox.clientHeight / 2, top = depthBox.getBoundingClientRect().top;
+          depthTiles.forEach((b, i) => {
+            const r = b.getBoundingClientRect();
+            const off = r.top - top + r.height / 2 - mid;
+            if (Math.abs(off) > depthBox.clientHeight * 1.5) return;
+            const clamp = (v, m) => Math.max(-m, Math.min(m, v));
+            b.style.setProperty('--ty', clamp(off * SPEEDS[i % SPEEDS.length], 56).toFixed(1) + 'px');
+            b.style.setProperty('--py', clamp(off * -0.09, r.height * 0.06).toFixed(1) + 'px');
+          });
+        };
+        const depthTick = () => { if (!depthQueued) { depthQueued = true; requestAnimationFrame(depthFrame); } };
+        if (!reduceMotion && depthBox && depthGrid) {
+          depthGrid.classList.add('is-depth');
+          depthBox.addEventListener('scroll', depthTick, { passive: true });
+          addEventListener('resize', depthTick, { passive: true });
+        }
+
         function openModal(data) {
           document.body.classList.add('modal-open');
           document.dispatchEvent(new CustomEvent('project:open', { detail: data.id }));
@@ -1095,6 +1105,7 @@ const sortedProjects = [...projects].sort(byYear).map((p) => ({ ...p, video: bus
             return b;
           }));
           photosSec.hidden = gal.length === 0;
+          if (depthGrid.classList.contains('is-depth')) { depthTiles = Array.from(photos.children); depthTick(); }
           const audSec = document.getElementById('modalAudioSection');
           const aud = document.getElementById('modalAudio');
           if (data.spotifyShow || (data.episodes && data.episodes.length) || (data.tracks && data.tracks.length)) {
@@ -1213,7 +1224,25 @@ const sortedProjects = [...projects].sort(byYear).map((p) => ({ ...p, video: bus
           if (lastFocus) lastFocus.focus();
         }
 
+        // warm up the player's servers while the pointer is on a card, so the popup's player loads fast
+        const warmed = new Set();
+        const warm = (card) => {
+          let d; try { d = JSON.parse(card.dataset.project); } catch { return; }
+          const hosts = d.bandcampAlbum ? ['https://bandcamp.com', 'https://f4.bcbits.com', 'https://t4.bcbits.com']
+            : d.soundcloud ? ['https://w.soundcloud.com', 'https://widget.sndcdn.com']
+            : (d.spotifyShow || (d.tracks && d.tracks.length)) ? ['https://open.spotify.com', 'https://embed-cdn.spotifycdn.com']
+            : d.youtube ? ['https://i.ytimg.com'] : [];
+          hosts.forEach((h) => {
+            if (warmed.has(h)) return;
+            warmed.add(h);
+            const l = document.createElement('link');
+            l.rel = 'preconnect'; l.href = h; l.crossOrigin = '';
+            document.head.appendChild(l);
+          });
+        };
         cards.forEach((card) => {
+          card.addEventListener('pointerenter', () => warm(card), { once: true, passive: true });
+          card.addEventListener('focus', () => warm(card), { once: true });
           card.addEventListener('click', (e) => {
             e.preventDefault();
             lastFocus = card;
