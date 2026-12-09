@@ -20,8 +20,6 @@ const experience = [
   { role: "Spatial audio & sound design", place: "12 Hz Sound Laboratories, Bangalore", note: "multi-channel sound systems, binaural productions, sound design and operation for touring theatre and dance", year: "2013–now" },
   { role: "Sound technician, head sound & light technician", place: "Royal Caribbean International", note: "Icon, Quantum, Explorer and Serenade of the Seas", year: "2023–2025" },
   { role: "Recording engineer & producer", place: "Basement Tapes Studios, Bangalore", note: "", year: "2011–2017" },
-  { role: "Live & in-house mix engineer", place: "B-Flat, The Humming Tree, CounterCulture, Opus and other venues, Bangalore", note: "", year: "2012–now" },
-  { role: "Audio system design & tech, corporate events and concerts", place: "Transmedia Technologies", note: "", year: "2017" },
 ];
 
 // selected works from the CV: [title, role · with, year]
@@ -31,7 +29,9 @@ const works = [
   ["If We Vanish", "Project director · Prince Claus Fonds & Goethe-Institut", "2019–2022"],
   ["Eidgah ke Jinnat", "Sound designer · Bhasha Centre for Performing Arts", "2019"],
   ["No Rest in the Kingdom", "Sound designer · Sandbox Collective", "2017–2019"],
-  ["I Am Not Here", "Sound designer · Deepika Arwind, Goethe-Institut", "2018"],
+  ["I Am Not Here", "Sound designer · Deepika Arwind, Goethe-Institut national tour", "2018–2019"],
+  ["Shizukesa", "Spatial music & field recordings · Oddbird Theatre, Delhi & Ranga Shankara, Bangalore", "2020"],
+  ["Songs of Sleep", "3D binaural audio · live stream from Bangalore", "2020"],
   ["C sharp C blunt", "Sound designer · Flinn Works, Berlin", "2013–2018"],
   ["Once Upon a Time", "Sound designer · artist Pia Bunglowala", "2019"],
   ["Whirlpool", "Sound designer · dir. John Britton", "2019"],
@@ -60,7 +60,7 @@ const film = [
 ];
 
 // [festival, country code, optional year]: with a year it sorts newest first
-const festivals = []; // e.g. ["Festival name", "DE", "2025"]; old undated festivals removed at Nik's ask
+const festivals = []; // [festival, country code, year]; only add projects not already listed above
 
 // teaching (year where known)
 const workshops = [
@@ -119,7 +119,7 @@ const sortedPress = newestFirst(press);
 const sections = [
   { id: "experience", title: "Experience", rows: sortedExperience.map((e) => ({ t: e.role, e: e.place, y: e.year })) },
   { id: "awards", title: "Awards & grants", rows: sortedAwards.map((a) => ({ t: a.title, e: a.event, y: a.year })) },
-  { id: "exhibitions", title: "Theatre, exhibitions & festivals", rows: [...sortedWorks.map((w) => { const [role, withWho] = w.e.split(" · "); return { t: `${role}, ${w.t}`, e: withWho, y: w.year }; }), ...sortedFestivals.map((f) => ({ t: f.name, cc: f.country, y: f.year ?? "" }))] },
+  { id: "exhibitions", title: "Theatre, concerts & exhibitions", rows: [...sortedWorks.map((w) => { const [role, withWho] = w.e.split(" · "); return { t: `${role}, ${w.t}`, e: withWho, y: w.year }; }), ...sortedFestivals.map((f) => ({ t: f.name, cc: f.country, y: f.year ?? "" }))] },
   { id: "film", title: "Film & television", rows: sortedFilm.map((w) => { const [role, withWho] = w.e.split(" · "); return { t: `${role}, ${w.t}`, e: withWho, y: w.year }; }) },
   { id: "workshops", title: "Workshops & seminars", rows: workshops.map((c) => ({ t: c.title, e: c.from, y: c.year ?? "" })) },
   { id: "certifications", title: "Certifications", rows: sortedCertifications.map((c) => ({ t: c.title, e: c.from, y: c.year ?? "" })) },
