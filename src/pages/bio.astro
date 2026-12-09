@@ -20,15 +20,16 @@ const experience = [
   { role: "Spatial audio & sound design", place: "12 Hz Sound Laboratories, Bangalore", note: "multi-channel sound systems, binaural productions, sound design and operation for touring theatre and dance", year: "2013–now" },
   { role: "Sound technician, head sound & light technician", place: "Royal Caribbean International", note: "Icon, Quantum, Explorer and Serenade of the Seas", year: "2023–2025" },
   { role: "Chief audio engineer & studio manager", place: "Basement Tapes Studios, Bangalore (Lucky Ali, Low Rhyders, Pralayh, Until We Last, King Jassim)", note: "", year: "2011–2017" },
-  { role: "Freelance mix engineer", place: "B-Flat, The Humming Tree, CounterCulture, Opus and other venues, Bangalore", note: "", year: "2012–now" },
+  { role: "Live & in-house mix engineer", place: "B-Flat, The Humming Tree, CounterCulture, Opus and other venues, Bangalore", note: "", year: "2012–now" },
   { role: "Re-recording mix, foley, music & sound design", place: "Yeh Dil Ramta Jogi pilot, dir. Swaroop Kanchi", note: "", year: "2013" },
   { role: "Field recording & sound effects", place: "Playgrounds, dir. Shamik Sen & Pallavi MD", note: "", year: "2014" },
   { role: "Re-recording mix, foley, sound design & ADR", place: "Kaalidas, dir. Swaroop Kanchi", note: "", year: "2012" },
+  { role: "Audio system design & tech, corporate events and concerts", place: "Transmedia Technologies", note: "", year: "2017" },
   { role: "Location sound recordist", place: "Himalayan documentary, dir. Swaroop Kanchi", note: "", year: "2011–2012" },
   { role: "FOH mix engineer", place: "Advaita (Delhi), live in Bangalore", note: "", year: "2011" },
   { role: "FOH mix engineer", place: "Pralayh, Bangalore", note: "", year: "2010–2012" },
   { role: "Location recording", place: "Prapaatha, Kannada feature film, dir. Suchendra Prasad", note: "", year: "2009–2010" },
-  { role: "Foley & sound design", place: "Bangaloored, feature film, dir. Swaroop Kanchi", note: "", year: "2009" },
+  { role: "Foley & assistant sound design", place: "Bangaloored, feature film, dir. Swaroop Kanchi", note: "", year: "2009" },
 ];
 
 // selected works from the CV: [title, role · with, year]
@@ -40,6 +41,11 @@ const works = [
   ["No Rest in the Kingdom", "Sound designer · Sandbox Collective", "2017–2019"],
   ["I Am Not Here", "Sound designer · Deepika Arwind, Goethe-Institut", "2018"],
   ["C sharp C blunt", "Sound designer · Flinn Works, Berlin", "2013–2018"],
+  ["Once Upon a Time", "Sound designer · artist Pia Bunglowala", "2019"],
+  ["Whirlpool", "Sound designer · dir. John Britton", "2019"],
+  ["1-2-Tree", "Sound designer · dir. Anurupa Roy", "2019"],
+  ["Algorithms", "Sound designer · dir. Chanakya Vyas", "2018"],
+  ["Wisp Laboratory", "System engineer · Wisp Kollektiv", "2018"],
   ["How to Open a Coconut", "Field recording & sound design · Benjamin Brix", "2018"],
   ["Ramanaya", "Sound designer · dir. Felix Mathias Ott", "2018"],
   ["Time Shadows", "Sound designer · site-specific dance, IIT Hyderabad", "2018"],
@@ -54,9 +60,9 @@ const works = [
 // [festival, country code, optional year]: with a year it sorts newest first
 const festivals = []; // e.g. ["Festival name", "DE", "2025"]; old undated festivals removed at Nik's ask
 
-// teaching (no years in the CV)
+// teaching (year where known)
 const workshops = [
-  { title: "Guest faculty, theatrical sound design", from: "National School of Drama, New Delhi" },
+  { title: "Guest faculty, sound design in Ableton Live", from: "National School of Drama, New Delhi", year: "2016" },
   { title: "Guest lecture, theatrical sound design", from: "The Drama School Mumbai" },
   { title: "Guest lecture, immersive sound design webinar", from: "New York University Abu Dhabi" },
 ];
@@ -107,7 +113,7 @@ const sections = [
   { id: "experience", title: "Experience", rows: sortedExperience.map((e) => ({ t: e.role, e: e.place, y: e.year })) },
   { id: "awards", title: "Awards & grants", rows: sortedAwards.map((a) => ({ t: a.title, e: a.event, y: a.year })) },
   { id: "exhibitions", title: "Theatre, exhibitions & festivals", rows: [...sortedWorks.map((w) => { const [role, withWho] = w.e.split(" · "); return { t: `${role}, ${w.t}`, e: withWho, y: w.year }; }), ...sortedFestivals.map((f) => ({ t: f.name, cc: f.country, y: f.year ?? "" }))] },
-  { id: "workshops", title: "Workshops & seminars", rows: workshops.map((c) => ({ t: c.title, e: c.from, y: "" })) },
+  { id: "workshops", title: "Workshops & seminars", rows: workshops.map((c) => ({ t: c.title, e: c.from, y: c.year ?? "" })) },
   { id: "certifications", title: "Certifications", rows: sortedCertifications.map((c) => ({ t: c.title, e: c.from, y: c.year ?? "" })) },
   { id: "press", title: "Press", rows: sortedPress.map((p) => ({ t: p.title, e: p.outlet, y: p.year, href: p.href })) },
 ].filter((sec) => sec.rows.length);
