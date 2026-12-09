@@ -92,18 +92,15 @@ const sections = [
 ].filter((sec) => sec.rows.length);
 
 // photo mosaic under the bio: add a photo by adding a line here.
-// give w and h as the photo's real pixel size; the mosaic works out the layout
+// w/h = real pixel size; focus = "x% y%" of the subject so square tiles never cut it off
 const photos = [
-  { src: "/media/about/field-recording.webp?v=2", alt: "Nikhil Nagaraj field recording with a parabolic microphone in the mountains", w: 900, h: 1200 },
-  { src: "/media/about/at-the-console.webp?v=2", alt: "Nikhil Nagaraj mixing a show at a DiGiCo console", w: 1400, h: 788 },
-  { src: "/media/about/stream-recording.webp", alt: "Nikhil Nagaraj recording by a stream with a microphone on a tripod", w: 560, h: 700 },
-  { src: "/media/about/quarry.webp", alt: "Nikhil Nagaraj holding a shotgun microphone above a quarry lake", w: 900, h: 878 },
+  { src: "/media/about/field-recording.webp?v=2", alt: "Nikhil Nagaraj field recording with a parabolic microphone in the mountains", w: 900, h: 1200, focus: "55% 70%" },
+  { src: "/media/about/at-the-console.webp?v=2", alt: "Nikhil Nagaraj mixing a show at a DiGiCo console", w: 1400, h: 788, focus: "72% 50%" },
+  { src: "/media/about/stream-recording.webp", alt: "Nikhil Nagaraj recording by a stream with a microphone on a tripod", w: 560, h: 700, focus: "65% 55%" },
+  { src: "/media/about/quarry.webp", alt: "Nikhil Nagaraj holding a shotgun microphone above a quarry lake", w: 900, h: 878, focus: "55% 50%" },
 ];
 const portrait = "/media/about/nikhil-nagaraj.webp?v=3";
-// mosaic: photos keep their own shape (never cropped). They go in rows of two; within a row
-// both photos get the same height, so widths vary with each photo's shape. Add a photo = add a line above.
-const photoRows = [];
-for (let k = 0; k < photos.length; k += 2) photoRows.push(photos.slice(k, k + 2));
+// photo grid: even square tiles, two per row; focus = where the subject sits, so it stays in frame
 ---
 
 <!doctype html>
@@ -175,14 +172,10 @@ for (let k = 0; k < photos.length; k += 2) photoRows.push(photos.slice(k, k + 2)
           ))}
         </section>
         <div class="mosaic" aria-label="photos">
-          {photoRows.map((row) => (
-            <div class={`mrow${row.length === 1 ? " single" : ""}`}>
-              {row.map((ph) => (
-                <figure class="shot" style={`flex-grow:${(ph.w / ph.h).toFixed(3)};aspect-ratio:${ph.w} / ${ph.h}`}>
-                  <img src={ph.src} alt={ph.alt} width={ph.w} height={ph.h} loading="lazy" decoding="async" />
-                </figure>
-              ))}
-            </div>
+          {photos.map((ph) => (
+            <figure class="shot">
+              <img src={ph.src} alt={ph.alt} width={ph.w} height={ph.h} loading="lazy" decoding="async" style={ph.focus ? `object-position:${ph.focus}` : undefined} />
+            </figure>
           ))}
         </div>
       </div>
@@ -278,15 +271,13 @@ for (let k = 0; k < photos.length; k += 2) photoRows.push(photos.slice(k, k + 2)
 
   /* small tiles: 3 per row on desktop (4 once there are 4+ photos), 2 per row on phones; new photos keep filling rows */
   /* lists and photos side by side, equal weight; photos uncropped */
-  .work { margin-top: 56px; max-width: 980px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.82fr); gap: clamp(28px, 4vw, 48px); align-items: start; }
-  .mosaic { display: flex; flex-direction: column; gap: 10px; }
-  .mrow { display: flex; gap: 10px; }
-  .mrow.single { max-width: 60%; }
-  .shot { position: relative; margin: 0; overflow: hidden; background: var(--surface); flex-basis: 0; min-width: 0; }
-  .shot img { display: block; width: 100%; height: auto; filter: grayscale(1) contrast(1.05); }
+  .work { margin-top: 56px; max-width: 980px; display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: clamp(28px, 4vw, 48px); align-items: start; }
+  .mosaic { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding-top: 8px; }
+  .shot { position: relative; margin: 0; overflow: hidden; background: var(--surface); aspect-ratio: 1 / 1; }
+  .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1) contrast(1.05); }
   .shot::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(to bottom, rgba(0,0,0,.28) 0 1px, transparent 1px 3px); }
   @media (max-width: 860px) { .work { grid-template-columns: 1fr; } .mosaic { order: -1; } }
-  @media (max-width: 640px) { .mosaic, .mrow { gap: 8px; } }
+  @media (max-width: 640px) { .mosaic { gap: 8px; } }
   /* +/− sections: year · role / place, one line each */
   .lists { min-width: 0; }
   .acc-h { margin: 0; font-size: inherit; font-weight: inherit; }
