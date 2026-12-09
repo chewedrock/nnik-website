@@ -32,5 +32,17 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/about",
+      "destination": "/bio",
+      "permanent": true
+    },
+    {
+      "source": "/about/",
+      "destination": "/bio",
+      "permanent": true
+    }
   ]
 }

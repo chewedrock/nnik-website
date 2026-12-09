@@ -1,5 +1,5 @@
 ---
-// src/pages/about.astro — bio page (after felixdeufel.net/about and alexanderschubert.net/bio, in this site's own style)
+// src/pages/bio.astro — bio page (after felixdeufel.net/about and alexanderschubert.net/bio, in this site's own style)
 import Analytics from '@vercel/analytics/astro';
 import { awards } from '../data/awards.js';
 
@@ -107,7 +107,7 @@ const portrait = "/media/about/nikhil-nagaraj.webp?v=3";
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>about · nikhil nagaraj</title>
+    <title>bio · nikhil nagaraj</title>
     <link rel="icon" href="/favicon.ico?v=7" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=7" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=7" />
@@ -124,13 +124,13 @@ const portrait = "/media/about/nikhil-nagaraj.webp?v=3";
     <header class="topbar mono">
       <nav>
         <a href="/">Index</a>
-        <a href="/about" class="active" aria-current="page">About</a>
+        <a href="/bio" class="active" aria-current="page">Bio</a>
         <a href="/contact">Contact</a>
       </nav>
     </header>
 
     <main>
-      <h1 class="name"><span class="br" aria-hidden="true">[</span>About<span class="br" aria-hidden="true">]</span></h1>
+      <h1 class="name"><span class="br" aria-hidden="true">[</span>Bio<span class="br" aria-hidden="true">]</span></h1>
       <div class="intro">
         <p>Sound designer, spatial audio, immersive experiences.</p>
       </div>
@@ -187,7 +187,7 @@ const portrait = "/media/about/nikhil-nagaraj.webp?v=3";
 
 
     <script is:inline>
-      // big + / − sections (after felixdeufel.net/about); a link like /about#awards opens that one
+      // big + / − sections (after felixdeufel.net/about); a link like /bio#awards opens that one
       const setOpen = (acc, open) => {
         const b = acc.querySelector('.acc-head');
         acc.classList.toggle('open', open);
