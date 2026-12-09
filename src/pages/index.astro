@@ -421,7 +421,8 @@ const sortedProjects = [...projects].sort(byYear).map((p) => ({ ...p, video: bus
         margin-top: 20px;
         padding-bottom: 36px;
       }
-      .intro p { max-width: 560px; font-size: clamp(17px, 1.4vw, 20px); font-weight: 500; line-height: 1.4; letter-spacing: -0.01em; color: #c9c7c2; }
+      .intro p { max-width: 640px; font-size: clamp(19px, 1.7vw, 24px); font-weight: 600; line-height: 1.35; letter-spacing: -0.02em; color: var(--text); }
+      .intro .sep { color: var(--accent); }
 
 
 
@@ -750,7 +751,7 @@ const sortedProjects = [...projects].sort(byYear).map((p) => ({ ...p, video: bus
     </div>
 
     <div class="intro">
-      <p>Spatial audio, immersive experiences.</p>
+      <p>Spatial audio<span class="sep">,</span> immersive experiences</p>
     </div>
 
     <main class="grid" id="works">
