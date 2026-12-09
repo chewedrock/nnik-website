@@ -643,6 +643,10 @@ const sortedProjects = [...projects].sort(byYear).map((p) => ({ ...p, video: bus
       .modal-photos button.land img { aspect-ratio: 3 / 2; }
       .modal-photos button::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0 1px, transparent 1px 3px); opacity: 0; transition: opacity .3s ease; }
       .modal-photos button:hover img, .modal-photos button:focus-visible img { filter: none; transform: scale(1.03); }
+      /* scroll layers: photo tiles drift at different speeds, the image inside moves against its frame */
+      .modal-photos.is-depth button { transform: translate3d(0, var(--ty, 0px), 0); will-change: transform; }
+      .modal-photos.is-depth img { transform: translate3d(0, var(--py, 0px), 0) scale(1.14); transition: filter 0.4s ease; }
+      .modal-photos.is-depth button:hover img, .modal-photos.is-depth button:focus-visible img { transform: translate3d(0, var(--py, 0px), 0) scale(1.17); }
       .modal-photos button:hover::after, .modal-photos button:focus-visible::after { opacity: 1; }
 
       .lightbox { position: fixed; inset: 0; z-index: 200; background: rgba(6,6,6,.96); display: flex; align-items: center; justify-content: center; padding: 56px 72px; }
@@ -1019,6 +1023,30 @@ const sortedProjects = [...projects].sort(byYear).map((p) => ({ ...p, video: bus
         const closeBtn = document.getElementById('closeModalBtn');
         let lastFocus = null;
 
+        // scroll layers in the popup (off for reduced motion): each photo drifts at its own speed while the text holds still
+        const depthBox = modal.querySelector('.modal-content');
+        const depthGrid = document.getElementById('modalPhotos');
+        const SPEEDS = [0.1, -0.07, 0.14, -0.05, 0.08, -0.11];
+        let depthTiles = [], depthQueued = false;
+        const depthFrame = () => {
+          depthQueued = false;
+          const mid = depthBox.clientHeight / 2, top = depthBox.getBoundingClientRect().top;
+          depthTiles.forEach((b, i) => {
+            const r = b.getBoundingClientRect();
+            const off = r.top - top + r.height / 2 - mid;
+            if (Math.abs(off) > depthBox.clientHeight * 1.5) return;
+            const clamp = (v, m) => Math.max(-m, Math.min(m, v));
+            b.style.setProperty('--ty', clamp(off * SPEEDS[i % SPEEDS.length], 56).toFixed(1) + 'px');
+            b.style.setProperty('--py', clamp(off * -0.09, r.height * 0.06).toFixed(1) + 'px');
+          });
+        };
+        const depthTick = () => { if (!depthQueued) { depthQueued = true; requestAnimationFrame(depthFrame); } };
+        if (!reduceMotion && depthBox && depthGrid) {
+          depthGrid.classList.add('is-depth');
+          depthBox.addEventListener('scroll', depthTick, { passive: true });
+          addEventListener('resize', depthTick, { passive: true });
+        }
+
         function openModal(data) {
           document.body.classList.add('modal-open');
           document.dispatchEvent(new CustomEvent('project:open', { detail: data.id }));
@@ -1094,6 +1122,7 @@ const sortedProjects = [...projects].sort(byYear).map((p) => ({ ...p, video: bus
             return b;
           }));
           photosSec.hidden = gal.length === 0;
+          if (depthGrid.classList.contains('is-depth')) { depthTiles = Array.from(photos.children); depthTick(); }
           const audSec = document.getElementById('modalAudioSection');
           const aud = document.getElementById('modalAudio');
           if (data.spotifyShow || (data.episodes && data.episodes.length) || (data.tracks && data.tracks.length)) {
