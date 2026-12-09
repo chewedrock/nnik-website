@@ -1,0 +1,68 @@
+{
+  "title": "I Am Not Here",
+  "subtitle": "Theatre sound design & composition",
+  "year": "2018",
+  "filter": "theatre",
+  "order": 10,
+  "category": "sound design",
+  "video": "/media/videos/i-am-not-here.mp4",
+  "poster": "/media/posters/i-am-not-here.webp",
+  "bandcampAlbum": "1284040462",
+  "tracks": [
+    {
+      "id": "1347355579",
+      "title": "Satish, I Love You"
+    },
+    {
+      "id": "3511060146",
+      "title": "The Solo"
+    },
+    {
+      "id": "2990574862",
+      "title": "Lotus Pond"
+    },
+    {
+      "id": "1210135405",
+      "title": "Fish In The Pond"
+    }
+  ],
+  "gallery": [
+    {
+      "src": "/media/gallery/i-am-not-here/ianh-1.webp",
+      "w": 1100,
+      "h": 733,
+      "wide": true
+    },
+    {
+      "src": "/media/gallery/i-am-not-here/ianh-2.webp",
+      "w": 779,
+      "h": 1080
+    }
+  ],
+  "credits": [
+    "director: deepika arwind",
+    "performers: sharanya ramprakash, ronita mookerji",
+    "sound design and composition: nikhil nagaraj, pallavi md",
+    "system design, playback operation, custom dsp and quadraphonic rendering: nikhil nagaraj",
+    "photos: © aparna nori"
+  ],
+  "support": "goethe-institut bangalore",
+  "links": [
+    [
+      "i am not here",
+      "https://nikhilnagaraj.bandcamp.com/album/i-am-not-here-original-theatre-soundtrack-2"
+    ],
+    [
+      "aparna nori",
+      "http://aparnanori.com/"
+    ],
+    [
+      "goethe-institut bangalore",
+      "https://www.goethe.de/ins/in/en/sta/ban.html"
+    ]
+  ],
+  "description": "\"i am not here\" is designed as an 8-step guide in how to censor women's writing. in parts dark, funny and brutal, the dance-theatre production looks at the subtle, almost-invisible and insidious ways in which women's writing has often been flicked to the fringes. women sit uncomfortably just out of the history of literature, while their male counterparts are accorded the status of geniuses, rebels and folk-heroes.",
+  "performances": [
+    "goethe-institut / national tour 2018-2019"
+  ]
+}

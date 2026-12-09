@@ -1,0 +1,91 @@
+{
+  "title": "Eidgah ke Jinnat",
+  "subtitle": "Theatre sound design & composition",
+  "year": "2019",
+  "filter": "theatre",
+  "order": 6,
+  "category": "sound design",
+  "video": "/media/videos/eidgah-ke-jinnat.mp4",
+  "poster": "/media/posters/eidgah-ke-jinnat.webp",
+  "bandcampAlbum": "372693951",
+  "tracks": [
+    {
+      "id": "1041139121",
+      "title": "Kó"
+    },
+    {
+      "id": "1540598504",
+      "title": "Parvz"
+    },
+    {
+      "id": "2763327185",
+      "title": "Té"
+    },
+    {
+      "id": "1652384461",
+      "title": "Ósh"
+    },
+    {
+      "id": "2614305362",
+      "title": "Àt"
+    },
+    {
+      "id": "4065947575",
+      "title": "Sí"
+    }
+  ],
+  "gallery": [
+    {
+      "src": "/media/gallery/eidgah-ke-jinnat/ekj-2.webp",
+      "w": 1100,
+      "h": 733,
+      "wide": true
+    },
+    {
+      "src": "/media/gallery/eidgah-ke-jinnat/ekj-1.webp",
+      "w": 733,
+      "h": 1100
+    },
+    {
+      "src": "/media/gallery/eidgah-ke-jinnat/ekj-3.webp",
+      "w": 1100,
+      "h": 733
+    },
+    {
+      "src": "/media/gallery/eidgah-ke-jinnat/ekj-4.webp",
+      "w": 1100,
+      "h": 733
+    },
+    {
+      "src": "/media/gallery/eidgah-ke-jinnat/ekj-5.webp",
+      "w": 1100,
+      "h": 733
+    }
+  ],
+  "credits": [
+    "written and directed by: abhishek majumdar",
+    "sound design and composition: nikhil nagaraj",
+    "system design, playback, custom dsp and quadraphonic rendering: nikhil nagaraj",
+    "photos: © serendipity arts festival and the lumiere project"
+  ],
+  "support": [
+    "bhasha centre for performing arts",
+    "commissioned by jawahar kala kendra"
+  ],
+  "description": "bhasha centre's premier production commissioned by jawahar kala kendra is eidgah ke jinnat. this is the first hindi production of the play and features an ensemble cast mostly from rajasthan, india.\n\nashrafi and bilal are orphaned siblings stranded and defined by the troubles in kashmir. 18 year old bilal is the pride of the region, part of a teenage football team set for great heights, and pushed to the limits by the violence around them. haunted by hope, his sister is caught in the past, and bilal is torn between escaping the myths of war and the cycles of resistance. interweaving true stories and testimonies with islamic storytelling, the play paints a magical portrait of a generation of radicalised kids, and a beautiful landscape lost to conflict.",
+  "links": [
+    [
+      "bhasha centre",
+      "https://www.facebook.com/bhashacentre"
+    ],
+    [
+      "eidgah ke jinnat",
+      "https://nikhilnagaraj.bandcamp.com/album/eidgah-ke-jinnat-original-theatre-soundtrack"
+    ],
+    [
+      "serendipity arts festival",
+      "https://www.serendipityartsfestival.com/"
+    ]
+  ],
+  "performances": []
+}

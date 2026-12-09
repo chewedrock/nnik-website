@@ -1,0 +1,75 @@
+{
+  "title": "If We Vanish",
+  "subtitle": "Immersive audio-visual & contemporary dance",
+  "year": "2019–2022",
+  "filter": "installations",
+  "order": 1,
+  "youtube": "3-1xRqxF2vc",
+  "category": "project director",
+  "video": "/media/videos/if-we-vanish.mp4",
+  "poster": "/media/posters/if-we-vanish.webp",
+  "gallery": [
+    {
+      "src": "/media/gallery/if-we-vanish/iwv-1.webp",
+      "w": 1497,
+      "h": 1000,
+      "wide": true
+    },
+    {
+      "src": "/media/gallery/if-we-vanish/iwv-2.webp",
+      "w": 1000,
+      "h": 1497
+    },
+    {
+      "src": "/media/gallery/if-we-vanish/iwv-3.webp",
+      "w": 855,
+      "h": 1280
+    },
+    {
+      "src": "/media/gallery/if-we-vanish/iwv-5.webp",
+      "w": 1280,
+      "h": 855,
+      "wide": true
+    },
+    {
+      "src": "/media/gallery/if-we-vanish/iwv-6.webp",
+      "w": 1280,
+      "h": 854
+    },
+    {
+      "src": "/media/gallery/if-we-vanish/iwv-7.webp",
+      "w": 1280,
+      "h": 854
+    }
+  ],
+  "credits": [
+    "nikhil nagaraj",
+    "felix deufel",
+    "ronita mookerji",
+    "tobias feldmeier",
+    "aruna ganesh ram",
+    "spriha nakhare",
+    "niranjan gokhale"
+  ],
+  "support": "supported by international coproduction fund goethe-institut & goethe-institut bangalore",
+  "links": [
+    [
+      "felix deufel",
+      "https://felixdeufel.net/"
+    ],
+    [
+      "goethe-institut bangalore",
+      "https://www.goethe.de/ins/in/en/sta/ban.html"
+    ]
+  ],
+  "description": "if we vanish is an immersive audio-visual and contemporary dance performance presenting an artistic study about some of the most quiet and secluded places in the world. the project was initiated by nikhil nagaraj and felix deufel due to a series of audio field recordings of these isolated spots. the two sound artists, a visual artist along with a solo performer explore the aesthetic representation of these endangered soundscapes and further scout its potential of mutations, which can be caused by the impact and presence of mankind. in the performance this second layer of transforming the space and its characterisation is deriving by tracking the body and gestures of the dancer. it can be seen as the interactive variable, which interpolates in a purely natural dataset and which of course will appear in several states of awareness.\n\nwe are living in a visually dominated society, where sound, hearing and its impact is underestimated. sonic led performances perhaps reduce the audience to hearing only and thereby intensifies this sense in a situation. pure listening can cause crucial and intense experiences. those pure listening experiences are also used in medical context for therapy, like for alzheimer’s or burn out or overload of stress. we want to give the chance to experience the positive influence of naturally quiet places on health and well-being through its natural and spatial perception through our composition and performances and want to create awareness of the importance of auditory perception and the influence of its disturbance on health of humans and the environment.",
+  "performances": [
+    "13.11.2021 zimmt leipzig",
+    "14.11.2021 zimmt leipzig",
+    "20.11.2021 city club augsburg",
+    "11.12.2021 shoonya bangalore",
+    "12.12.2021 shoonya bangalore",
+    "16.12.2021 g5a warehouse mumbai",
+    "19.12.2021 the box pune"
+  ]
+}

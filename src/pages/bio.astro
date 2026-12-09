@@ -24,6 +24,10 @@ const experience = [
 
 // selected works from the CV: [title, role · with, year]
 const works = [
+  ["Aqua Action", "Sound technician & mixer · AquaTheater, Icon of the Seas", "2025"],
+  ["Sonic Odyssey & Sequins and Feathers", "Sound technician & mixer · Royal Theater, Quantum of the Seas", "2025"],
+  ["Invitation to Dance, Fast Forward & Wild, Cool and Swingin\u2019", "Sound technician & mixer · Palace Theater, Explorer of the Seas", "2024"],
+  ["Ultimate World Cruise shows", "Head sound & light technician · Tropical Theater, Serenade of the Seas", "2023–2024"],
   ["Dirty Biryani", "Composer · with Deepthi Bhaskar", "2025"],
   ["Kavan", "A1 mixer · Serendipity Arts Festival", "2025"],
   ["Desdemona Roopakam", "Sound designer · Ranga Shankara, Bangalore", "2021"],
@@ -38,7 +42,7 @@ const works = [
   ["I Am Not Here", "Sound designer · dir. Deepika Arwind, Goethe-Institut national tour", "2018–2019"],
   ["Shizukesa", "Spatial music & field recordings · Oddbird Theatre, Delhi & Ranga Shankara, Bangalore", "2020"],
   ["Songs of Sleep", "3D binaural audio · live stream, Bangalore", "2020"],
-  ["C sharp C blunt", "Sound designer · Flinn Works, Berlin", "2013–2018"],
+  ["C sharp C blunt", "Sound designer · Flinn Works, Berlin, multiple national & international tours", "2013–2018"],
   ["Once Upon a Time", "Sound designer · with Pia Bunglowala", "2019"],
   ["Whirlpool", "Sound designer · dir. John Britton", "2019"],
   ["1-2-Tree", "Sound designer · dir. Anurupa Roy", "2019"],
@@ -138,7 +142,6 @@ const sections = [
 ].filter((sec) => sec.rows.length);
 
 // photo grid beside the lists: add a photo by adding a line here (webp in public/media/about/).
-// 2 per row; switches to 3 per row on desktop once there are 7 or more.
 // w/h = real pixel size; focus = "x% y%" of the subject so square tiles never cut it off
 const photos = [
   { src: "/media/about/field-recording.webp?v=3", alt: "Nikhil Nagaraj field recording with a parabolic microphone in the mountains", w: 600, h: 800, focus: "55% 70%" },
@@ -148,6 +151,8 @@ const photos = [
   { src: "/media/about/quarry.webp?v=2", alt: "Nikhil Nagaraj holding a shotgun microphone above a quarry lake", w: 600, h: 585, focus: "55% 30%" },
 ];
 const portrait = "/media/about/nikhil-nagaraj.webp?v=3";
+// only 4 photos show in the grid; with more, a random 4 is featured on each visit and the 4th tile opens them all
+const FEATURED = 4;
 // photo grid: even square tiles, two per row; focus = where the subject sits, so it stays in frame
 ---
 
@@ -219,16 +224,24 @@ const portrait = "/media/about/nikhil-nagaraj.webp?v=3";
             </div>
           ))}
         </section>
-        <div class="mosaic" aria-label="photos">
-          {photos.map((ph) => (
-            <figure class="shot">
+        <div class="mosaic" aria-label="photos" data-count={photos.length}>
+          {photos.map((ph, i) => (
+            <button type="button" class:list={["shot", { extra: i >= FEATURED }]} data-i={i} aria-label={`open photo: ${ph.alt}`}>
               <img src={ph.src} alt={ph.alt} width={ph.w} height={ph.h} loading="lazy" decoding="async" style={ph.focus ? `object-position:${ph.focus}` : undefined} />
-            </figure>
+            </button>
           ))}
         </div>
       </div>
 
     </main>
+
+    <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="photos">
+      <img id="lbImg" alt="" />
+      <button type="button" class="lb-btn lb-close" id="lbClose">close ×</button>
+      <button type="button" class="lb-btn lb-prev" id="lbPrev" aria-label="previous photo"><span class="br">[</span>←<span class="br">]</span></button>
+      <button type="button" class="lb-btn lb-next" id="lbNext" aria-label="next photo"><span class="br">[</span>→<span class="br">]</span></button>
+      <div class="lb-count" id="lbCount"></div>
+    </div>
 
     <footer class="mono">
       <a href="/contact">Contact</a>
@@ -250,6 +263,41 @@ const portrait = "/media/about/nikhil-nagaraj.webp?v=3";
       });
       const fromHash = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
       if (fromHash && fromHash.classList.contains('acc')) setOpen(fromHash, true);
+
+      // photo grid: 4 featured tiles; with more photos, a random 4 each visit and a "+ more" overlay on the 4th
+      (() => {
+        const grid = document.querySelector('.mosaic');
+        if (!grid) return;
+        const FEATURED = 4;
+        const tiles = [...grid.querySelectorAll('.shot')];
+        const all = tiles.map((b) => b.querySelector('img'));
+        if (tiles.length > FEATURED) {
+          const order = tiles.slice();
+          for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+          order.forEach((b, k) => { b.classList.toggle('extra', k >= FEATURED); if (k < FEATURED) b.querySelector('img').loading = 'eager'; grid.appendChild(b); });
+          const last = order[FEATURED - 1];
+          const more = document.createElement('span');
+          more.className = 'more';
+          more.innerHTML = '<span><b>[</b>+' + (tiles.length - FEATURED) + '<b>]</b></span><span>view all</span>';
+          last.appendChild(more);
+          last.setAttribute('aria-label', 'view all ' + tiles.length + ' photos');
+          last.dataset.first = order[FEATURED].dataset.i;
+        }
+        const lb = document.getElementById('lightbox'), img = document.getElementById('lbImg'), count = document.getElementById('lbCount');
+        let at = 0, lastFocus = null;
+        const show = (i) => { at = (i + all.length) % all.length; img.src = all[at].currentSrc || all[at].src; img.alt = all[at].alt; count.textContent = (at + 1) + ' / ' + all.length; };
+        const open = (i) => { lastFocus = document.activeElement; show(i); lb.hidden = false; document.body.style.overflow = 'hidden'; document.getElementById('lbClose').focus(); };
+        const close = () => { lb.hidden = true; document.body.style.overflow = ''; if (lastFocus) lastFocus.focus(); };
+        tiles.forEach((b) => b.addEventListener('click', () => open(+(b.dataset.first ?? b.dataset.i))));
+        document.getElementById('lbClose').addEventListener('click', close);
+        document.getElementById('lbPrev').addEventListener('click', () => show(at - 1));
+        document.getElementById('lbNext').addEventListener('click', () => show(at + 1));
+        lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
+        addEventListener('keydown', (e) => { if (lb.hidden) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowLeft') show(at - 1); if (e.key === 'ArrowRight') show(at + 1); });
+        let x0 = null;
+        lb.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+        lb.addEventListener('touchend', (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 40) show(at + (dx < 0 ? 1 : -1)); });
+      })();
     </script>
 
     <Analytics />
@@ -316,22 +364,42 @@ const portrait = "/media/about/nikhil-nagaraj.webp?v=3";
   .frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1) contrast(1.1) brightness(0.9); }
   .frame::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(to bottom, rgba(0,0,0,.35) 0 1px, transparent 1px 3px); }
 
-  /* lists and photos side by side, equal weight; even square tiles, 2 per row (3 on desktop at 7+ photos) */
+  /* lists and photos side by side, equal weight; 4 featured square tiles, 2 per row */
   .work { margin-top: 64px; display: grid; grid-template-columns: minmax(0, 1fr) clamp(320px, 42vw, 520px); gap: clamp(32px, 5vw, 72px); align-items: start; }
   .mosaic { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding-top: 8px; }
-  .shot { position: relative; margin: 0; overflow: hidden; background: var(--surface); aspect-ratio: 1 / 1; }
+  .shot { all: unset; box-sizing: border-box; cursor: zoom-in; display: block; position: relative; margin: 0; overflow: hidden; background: var(--surface); aspect-ratio: 1 / 1; }
+  .shot.extra { display: none; }
+  .shot:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+  .shot img { transition: transform .5s ease, opacity .6s ease; }
+  .shot:hover img { transform: scale(1.03); }
+  /* the 4th tile carries a "+ more" overlay when there are more photos than fit */
+  .shot .more { position: absolute; inset: 0; z-index: 1; display: flex; align-items: center; justify-content: center; background: rgba(8,8,8,.62); font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; color: var(--text); text-transform: lowercase; }
+  .shot .more b { color: var(--accent); font-weight: 700; margin: 0 .35em; }
+  .shot:hover .more { background: rgba(8,8,8,.5); }
   .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1) contrast(1.05); }
   .shot::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(to bottom, rgba(0,0,0,.28) 0 1px, transparent 1px 3px); }
   /* no gaps, whatever the count: a photo left alone in the last row stretches wide to fill it */
   .shot:last-child:nth-child(odd) { grid-column: span 2; aspect-ratio: 2 / 1; }
-  @media (min-width: 861px) {
-    .mosaic:has(> .shot:nth-child(7)) { grid-template-columns: repeat(3, 1fr); }
-    .mosaic:has(> .shot:nth-child(7)) > .shot:last-child { grid-column: auto; aspect-ratio: 1 / 1; }
-    .mosaic:has(> .shot:nth-child(7)) > .shot:last-child:nth-child(3n+2) { grid-column: span 2; aspect-ratio: 2 / 1; }
-    .mosaic:has(> .shot:nth-child(7)) > .shot:last-child:nth-child(3n+1) { grid-column: span 3; aspect-ratio: 3 / 1; }
-  }
   @media (max-width: 860px) { .work { grid-template-columns: 1fr; } .mosaic { order: -1; } }
-  @media (max-width: 640px) { .mosaic { gap: 8px; } }
+  /* phones: the 4 featured photos sit in one short row so the lists come straight after */
+  @media (max-width: 640px) {
+    .mosaic { gap: 6px; grid-template-columns: repeat(4, 1fr); }
+    .mosaic > .shot { aspect-ratio: 3 / 4; grid-column: auto; }
+    .mosaic:not(:has(> .shot:nth-child(4))) { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); }
+    .shot .more { font-size: 11px; flex-direction: column; text-align: center; line-height: 1.5; }
+  }
+  /* lightbox */
+  .lightbox { position: fixed; inset: 0; z-index: 200; background: #070707; display: flex; align-items: center; justify-content: center; padding: 56px 72px; }
+  .lightbox[hidden] { display: none; }
+  .lightbox img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; filter: grayscale(1) contrast(1.05); }
+  .lb-btn { all: unset; position: absolute; cursor: pointer; padding: 10px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; color: var(--text); }
+  .lb-btn:hover, .lb-btn:focus-visible { color: var(--accent); }
+  .lb-btn .br { color: var(--accent); font-weight: 700; margin: 0 .4em; }
+  .lb-close { top: 16px; right: 20px; }
+  .lb-prev { left: 12px; top: 50%; transform: translateY(-50%); }
+  .lb-next { right: 12px; top: 50%; transform: translateY(-50%); }
+  .lb-count { position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; color: var(--muted); }
+  @media (max-width: 700px) { .lightbox { padding: 56px 8px; } .lb-prev, .lb-next { top: auto; bottom: 8px; transform: none; } }
   /* +/− sections: year · role / place, one line each */
   .lists { min-width: 0; }
   .acc-h { margin: 0; font-size: inherit; font-weight: inherit; }

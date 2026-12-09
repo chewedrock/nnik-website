@@ -43,6 +43,16 @@
       "source": "/about/",
       "destination": "/bio",
       "permanent": true
+    },
+    {
+      "source": "/works",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/works/",
+      "destination": "/",
+      "permanent": false
     }
   ]
 }

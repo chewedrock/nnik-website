@@ -1,0 +1,18 @@
+{
+  "title": "The Threshold",
+  "subtitle": "3D sound concert & musical journey",
+  "year": "2020",
+  "filter": "concerts",
+  "order": 8,
+  "category": "3d sound",
+  "video": "/media/videos/the-threshold.mp4",
+  "poster": "/media/posters/the-threshold.webp",
+  "credits": [
+    "3d sound design & live audio mix: nikhil nagaraj"
+  ],
+  "support": "the threshold ensemble",
+  "description": "an immersive 3d spatial audio concert experience, placing audience members in the center of multi-layered vocal, instrumental, and electronic soundscapes.",
+  "performances": [
+    "live 3d concert series 2020"
+  ]
+}

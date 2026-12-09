@@ -1,0 +1,19 @@
+{
+  "title": "Songs of Sleep",
+  "subtitle": "3D binaural lullaby concert",
+  "year": "2020",
+  "filter": "concerts",
+  "order": 9,
+  "category": "3d sound",
+  "video": "/media/videos/songs-of-sleep.mp4",
+  "poster": "/media/posters/songs-of-sleep.webp",
+  "credits": [
+    "artists: deepthi bhaskar, akash narendran",
+    "3d binaural audio: nikhil nagaraj",
+    "poster: natalia rebecca isaac"
+  ],
+  "description": "an intimate show of lullabies from across india. inviting you to put to bed the worries off the top of your head for now: your expectations, disappointments, and even your resolutions and high points.\n\nthis time, a new and heightened listening experience, with songs of sleep creating a hyper-realistic soundscape in 3d binaural audio.",
+  "performances": [
+    "28.11.2020 streaming live from bangalore, india"
+  ]
+}
