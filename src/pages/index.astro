@@ -11,7 +11,7 @@ const filters = FILTERS.map((f) => ({ f, n: sortedProjects.filter((p) => p.filte
 // thumbnail shapes cycle so the wall reads as a loose archive, not a strict grid
 // every work gets its own size and shape on the wall, picked from its name so it stays the same between visits
 const hash = (str) => { let h = 2166136261; for (const ch of str) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
-const SIZES = [1, 0.58, 0.84, 0.66, 0.94, 0.52, 0.76];
+const SIZES = [1, 0.74, 0.88, 0.78, 0.95, 0.7, 0.84];
 const RATIOS = [0.72, 1.6, 1, 1.85, 0.8, 1.3, 1.5, 0.66];
 const tileStyle = (id, i) => { const h = hash(id); return `--sz:${SIZES[(h + i * 3) % SIZES.length]};--ar:${RATIOS[(h >>> 8) % RATIOS.length]}`; };
 const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filter((_, i) => i % 2 === 1)];
@@ -140,7 +140,7 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
       .wall.is-live .wall-rows { width: auto; padding: 0; }
       .wall.is-live .wall-row { will-change: transform; }
       .wall.is-drag, .wall.is-drag .card { cursor: grabbing; }
-      .wall .card { flex: 0 0 auto; --tw: calc(var(--th) * var(--sz, 1) * var(--ar, 1)); width: max(var(--tw), var(--min-text, 150px)); }
+      .wall .card { flex: 0 0 auto; --tw: calc(var(--th) * var(--sz, 1) * var(--ar, 1)); width: max(var(--tw), var(--min-text, 170px)); }
       .wall .card .thumb { width: var(--tw); }   /* a small tile keeps enough room beside it for its title */
       /* tiles of different sizes: the top row stands on a shared line, the bottom row hangs from one */
       .wall-row.r0 { align-items: flex-end; }
@@ -148,8 +148,14 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
       .wall .card[hidden] { display: none; }
       .wall .thumb { aspect-ratio: auto; height: calc(var(--th) * var(--sz, 1)); }
       .wall .card-text { min-width: 0; }
-      .wall .card-title, .wall .card-sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .wall .card-title, .wall .card-sub { overflow-wrap: anywhere; }
+      .wall .card { gap: 8px; }
+      .wall .card-title { font-size: 16px; line-height: 1.2; }
+      .wall .card-sub { font-size: 12px; line-height: 1.4; margin-top: 2px; }
+      /* titles and subtitles wrap instead of getting cut; the script leaves room for the tallest text in each row */
+      
       .wall-hint { display: flex; justify-content: space-between; gap: 16px; margin-top: 18px; }
+      @media (max-height: 600px) { .wall-hint { display: none; } } /* very short phones: the hint gives its line to the works */
       .wall-hint .br { color: var(--accent); font-weight: 700; margin: 0 .35em; }
       .wall:not(.is-live) + .wall-hint .wall-how, .wall.is-static + .wall-hint .wall-how { visibility: hidden; }
       .wall.is-static { cursor: default; touch-action: auto; }
@@ -244,7 +250,7 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
           var(--surface);
       }
 
-      .chip {
+      .chip { white-space: nowrap;
         position: absolute;
         left: 10px;
         bottom: 12px;
@@ -432,10 +438,12 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
         .filters::-webkit-scrollbar { display: none; }
         .flt { flex: 0 0 auto; }
         .logo { margin: 22px 0 18px; }
-        .wall { --th: clamp(110px, calc(50svh - 175px), 230px); --min-text: 118px; }
+        .wall { --th: clamp(110px, calc(50svh - 175px), 230px); --min-text: 160px; }
         .wall-rows { gap: 18px; }
         .wall-row { gap: 10px; }
         .card-title { font-size: 17px; }
+        .wall .card-title { font-size: 14px; }
+        .wall .card-sub { font-size: 11px; }
         footer { flex-direction: column; }
         .modal-content { padding: 24px 20px; }
         .modal-header { padding-right: 0; margin-top: 36px; }
@@ -1087,24 +1095,38 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
         // fit both rows (titles, subtitles and the hint line) inside the first screen on every device:
         // start from the css size, then shrink the tiles by whatever spills past the bottom edge
         const hintEl = document.querySelector('.wall-hint');
+        // measures the laid-out wall: the tallest tile and the tallest wrapped text under each row
         function fit() {
-          wall.style.removeProperty('--th');
-          const card = wall.querySelector('.wall-row:not([hidden]) .card');
-          if (!card || !hintEl) return;
-          const sz = parseFloat(card.style.getPropertyValue('--sz')) || 1;
-          const tileH = card.querySelector('.thumb').getBoundingClientRect().height;
-          const th = tileH / sz;                                            // the tallest a tile can be
-          const textH = card.getBoundingClientRect().height - tileH;          // title + subtitle under each tile
+          const shown = rowEls.filter((r) => !r.hidden && r.children.length);
+          if (!shown.length || !hintEl) return false;
+          let th = 0, text = 0;
+          shown.forEach((r) => {
+            let t = 0;
+            for (const c of r.children) {
+              const tile = c.querySelector('.thumb').getBoundingClientRect().height;
+              th = Math.max(th, tile / (parseFloat(c.style.getPropertyValue('--sz')) || 1));
+              t = Math.max(t, c.getBoundingClientRect().height - tile);
+            }
+            text += t;
+          });
+          if (shown.length === 1) text *= 2;                                 // always sized for two rows
           const gap = parseFloat(getComputedStyle(wall.querySelector('.wall-rows')).rowGap) || 22;
-          const hintH = hintEl.getBoundingClientRect().height + parseFloat(getComputedStyle(hintEl).marginTop);
+          const hintH = hintEl.offsetParent ? hintEl.getBoundingClientRect().height + parseFloat(getComputedStyle(hintEl).marginTop) : 0;
           const top = wall.getBoundingClientRect().top + scrollY;
-          // always sized for two rows, so a filter showing one row keeps the same tile size
-          const room = Math.floor((innerHeight - 20 - top - 2 * textH - gap - hintH) / 2);
-          if (room < th) wall.style.setProperty('--th', Math.max(96, room) + 'px');
+          const room = Math.floor((innerHeight - 24 - top - text - gap - hintH) / 2);
+          if (room >= th) return false;
+          wall.style.setProperty('--th', Math.max(84, room) + 'px');
+          return true;
         }
 
+        // lay out at the css size, then shrink once if the rows with their text would spill below the screen
         function build() {
-          fit();
+          wall.style.removeProperty('--th');
+          layout();
+          if (fit()) layout();
+        }
+
+        function layout() {
           if (centred) { centred._stop(); centred = null; }
           const list = pool.filter((c) => !filter || c.dataset.f === filter);
           let sets = [list.filter((_, i) => i % 2 === 0), list.filter((_, i) => i % 2 === 1)];
@@ -1248,11 +1270,8 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
         wall.classList.add('is-live');
         build();
         // once the fonts are in, re-check the fit; rebuild only if the tile size actually changed
-        if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => {
-          const before = wall.style.getPropertyValue('--th');
-          fit();
-          if (wall.style.getPropertyValue('--th') !== before) build();
-        });
+        // text wraps differently once the fonts are in: lay out again if they weren't ready yet
+        if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(build);
 
         // open a shared popup link: the old style nnik.in/#shizukesa still works
         const hashId = decodeURIComponent(location.hash.slice(1));
