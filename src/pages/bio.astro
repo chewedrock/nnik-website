@@ -92,14 +92,18 @@ const sections = [
 ].filter((sec) => sec.rows.length);
 
 // photo mosaic under the bio: add a photo by adding a line here.
-// shape: "tall" (4:5, one tile), "wide" (8:5, two tiles) or "square"; focus = optional object-position
+// give w and h as the photo's real pixel size; the mosaic works out the layout
 const photos = [
-  { src: "/media/about/field-recording.webp?v=2", alt: "Nikhil Nagaraj field recording with a parabolic microphone in the mountains", w: 900, h: 1200, shape: "tall" },
-  { src: "/media/about/at-the-console.webp?v=2", alt: "Nikhil Nagaraj mixing a show at a DiGiCo console", w: 1400, h: 788, shape: "tall", focus: "72% 50%" },
-  { src: "/media/about/stream-recording.webp", alt: "Nikhil Nagaraj recording by a stream with a microphone on a tripod", w: 560, h: 700, shape: "tall", focus: "70% 50%" },
-  { src: "/media/about/quarry.webp", alt: "Nikhil Nagaraj holding a shotgun microphone above a quarry lake", w: 900, h: 878, shape: "tall", focus: "52% 50%" },
+  { src: "/media/about/field-recording.webp?v=2", alt: "Nikhil Nagaraj field recording with a parabolic microphone in the mountains", w: 900, h: 1200 },
+  { src: "/media/about/at-the-console.webp?v=2", alt: "Nikhil Nagaraj mixing a show at a DiGiCo console", w: 1400, h: 788 },
+  { src: "/media/about/stream-recording.webp", alt: "Nikhil Nagaraj recording by a stream with a microphone on a tripod", w: 560, h: 700 },
+  { src: "/media/about/quarry.webp", alt: "Nikhil Nagaraj holding a shotgun microphone above a quarry lake", w: 900, h: 878 },
 ];
 const portrait = "/media/about/nikhil-nagaraj.webp?v=3";
+// mosaic: photos keep their own shape (never cropped). They go in rows of two; within a row
+// both photos get the same height, so widths vary with each photo's shape. Add a photo = add a line above.
+const photoRows = [];
+for (let k = 0; k < photos.length; k += 2) photoRows.push(photos.slice(k, k + 2));
 ---
 
 <!doctype html>
@@ -147,36 +151,41 @@ const portrait = "/media/about/nikhil-nagaraj.webp?v=3";
         </aside>
       </div>
 
-      <div class="mosaic">
-        {photos.map((ph) => (
-          <figure class={`shot ${ph.shape ?? "tall"}`}>
-            <img src={ph.src} alt={ph.alt} width={ph.w} height={ph.h} loading="lazy" decoding="async" style={ph.focus ? `object-position:${ph.focus}` : undefined} />
-          </figure>
-        ))}
-      </div>
-
-      <section class="lists">
-        {sections.map((sec) => (
-          <div class="acc" id={sec.id}>
-            <h2 class="acc-h">
-              <button type="button" class="acc-head" aria-expanded="false" aria-controls={`${sec.id}-list`}>
-                <span class="acc-title">{sec.title}<span class="acc-n" aria-hidden="true">{String(sec.rows.length).padStart(2, "0")}</span></span>
-                <span class="acc-sign mono" aria-hidden="true">[+]</span>
-              </button>
-            </h2>
-            <div class="acc-body" id={`${sec.id}-list`} hidden>
-              <ul class="list">
-                {sec.rows.map((r) => (
-                  <li>
-                    <span class="y">{r.y}</span>
-                    <span class="w">{r.href ? <a href={r.href} target="_blank" rel="noopener">{r.t}</a> : r.t}{r.e && <span class="e"><span class="sep" aria-hidden="true">/</span><span class="sr"> at </span>{r.e}</span>}{r.cc && <span class="e cc"> ({r.cc})</span>}</span>
-                  </li>
-                ))}
-              </ul>
+      <div class="work">
+        <section class="lists">
+          {sections.map((sec) => (
+            <div class="acc" id={sec.id}>
+              <h2 class="acc-h">
+                <button type="button" class="acc-head" aria-expanded="false" aria-controls={`${sec.id}-list`}>
+                  <span class="acc-title">{sec.title}<span class="acc-n" aria-hidden="true">{String(sec.rows.length).padStart(2, "0")}</span></span>
+                  <span class="acc-sign mono" aria-hidden="true">[+]</span>
+                </button>
+              </h2>
+              <div class="acc-body" id={`${sec.id}-list`} hidden>
+                <ul class="list">
+                  {sec.rows.map((r) => (
+                    <li>
+                      <span class="y">{r.y}</span>
+                      <span class="w">{r.href ? <a href={r.href} target="_blank" rel="noopener">{r.t}</a> : r.t}{r.e && <span class="e"><span class="sep" aria-hidden="true">/</span><span class="sr"> at </span>{r.e}</span>}{r.cc && <span class="e cc"> ({r.cc})</span>}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
-          </div>
-        ))}
-      </section>
+          ))}
+        </section>
+        <div class="mosaic" aria-label="photos">
+          {photoRows.map((row) => (
+            <div class={`mrow${row.length === 1 ? " single" : ""}`}>
+              {row.map((ph) => (
+                <figure class="shot" style={`flex-grow:${(ph.w / ph.h).toFixed(3)};aspect-ratio:${ph.w} / ${ph.h}`}>
+                  <img src={ph.src} alt={ph.alt} width={ph.w} height={ph.h} loading="lazy" decoding="async" />
+                </figure>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
 
     </main>
 
@@ -268,16 +277,18 @@ const portrait = "/media/about/nikhil-nagaraj.webp?v=3";
   .frame::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(to bottom, rgba(0,0,0,.35) 0 1px, transparent 1px 3px); }
 
   /* small tiles: 3 per row on desktop (4 once there are 4+ photos), 2 per row on phones; new photos keep filling rows */
-  .mosaic { margin-top: 48px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: row dense; gap: 14px; max-width: 980px; }
-  .shot { position: relative; margin: 0; overflow: hidden; background: var(--surface); aspect-ratio: 4 / 5; }
-  .shot.wide { grid-column: span 2; aspect-ratio: 8 / 5; }
-  .shot.square { aspect-ratio: 1 / 1; }
-  .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1) contrast(1.05); }
+  /* lists and photos side by side, equal weight; photos uncropped */
+  .work { margin-top: 56px; max-width: 980px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.82fr); gap: clamp(28px, 4vw, 48px); align-items: start; }
+  .mosaic { display: flex; flex-direction: column; gap: 10px; }
+  .mrow { display: flex; gap: 10px; }
+  .mrow.single { max-width: 60%; }
+  .shot { position: relative; margin: 0; overflow: hidden; background: var(--surface); flex-basis: 0; min-width: 0; }
+  .shot img { display: block; width: 100%; height: auto; filter: grayscale(1) contrast(1.05); }
   .shot::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(to bottom, rgba(0,0,0,.28) 0 1px, transparent 1px 3px); }
-  @media (min-width: 900px) { .mosaic:has(> .shot:nth-child(4)) { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-  @media (max-width: 640px) { .mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 40px; } .shot.wide { grid-column: 1 / -1; } }
+  @media (max-width: 860px) { .work { grid-template-columns: 1fr; } .mosaic { order: -1; } }
+  @media (max-width: 640px) { .mosaic, .mrow { gap: 8px; } }
   /* +/− sections: year · role / place, one line each */
-  .lists { margin-top: 56px; max-width: 980px; }
+  .lists { min-width: 0; }
   .acc-h { margin: 0; font-size: inherit; font-weight: inherit; }
   .acc-head { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: baseline; gap: 0.9em; width: 100%; padding: 6px 0; font-family: var(--sans); font-size: var(--acc-size); font-weight: 800; letter-spacing: -0.035em; line-height: 1.08; color: var(--text); }
   .acc-n { font-family: var(--mono); font-size: 12px; font-weight: 400; letter-spacing: 0.06em; color: var(--muted); vertical-align: super; margin-left: 0.35em; }
@@ -306,6 +317,8 @@ const portrait = "/media/about/nikhil-nagaraj.webp?v=3";
   @media (max-width: 640px) {
     .topbar nav { gap: 18px; }
     .acc-body { padding-bottom: 32px; }
+    .acc-head { display: block; }
+    .acc-sign { display: inline-block; margin-left: 0.9em; vertical-align: 0.35em; }
     footer { flex-direction: column; }
   }
 </style>
