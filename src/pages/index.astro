@@ -409,20 +409,10 @@ const sortedProjects = [...projects].sort(byYear).map((p) => ({ ...p, video: bus
       .name .br:first-child { margin-right: 0.14em; }
       .name .br:last-child { margin-left: 0.14em; }
       /* logo lockup: name with a spaced mono line under it, right-aligned (nik's sticker) */
-      .logo { display: inline-flex; flex-direction: column; align-items: flex-end; font-size: clamp(36px, 4.4vw, 60px); margin-top: clamp(32px, 4.5vw, 56px); }
+      .logo { display: inline-flex; flex-direction: column; align-items: flex-end; font-size: clamp(36px, 4.4vw, 60px); margin: clamp(32px, 4.5vw, 56px) 0 clamp(24px, 3vw, 40px); }
       .logo .name { margin-top: 0; font-size: 1em; }
       .logo-sub { margin: 0.58em -0.32em 0 0; font-size: max(11px, 0.3em); font-weight: 400; letter-spacing: 0.32em; line-height: 1; color: #8a8a8a; }
 
-      .intro {
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-end;
-        gap: 24px;
-        margin-top: 20px;
-        padding-bottom: 36px;
-      }
-      .intro p { max-width: 640px; font-size: clamp(19px, 1.7vw, 24px); font-weight: 600; line-height: 1.35; letter-spacing: -0.02em; color: var(--text); }
-      .intro .sep { color: var(--accent); }
 
 
 
@@ -714,8 +704,7 @@ const sortedProjects = [...projects].sort(byYear).map((p) => ({ ...p, video: bus
 
       @media (max-width: 640px) {
         .topbar nav { gap: 18px; }
-        .intro { flex-direction: column; align-items: flex-start; }
-        .grid { grid-template-columns: 1fr; gap: 36px; }
+          .grid { grid-template-columns: 1fr; gap: 36px; }
         footer { flex-direction: column; }
         .modal-content { padding: 24px 20px; }
         .modal-header { padding-right: 0; margin-top: 36px; }
@@ -750,9 +739,6 @@ const sortedProjects = [...projects].sort(byYear).map((p) => ({ ...p, video: bus
       <p class="logo-sub mono">sound design</p>
     </div>
 
-    <div class="intro">
-      <p>Spatial audio<span class="sep">,</span> immersive experiences</p>
-    </div>
 
     <main class="grid" id="works">
       {sortedProjects.map((item, i) => (
