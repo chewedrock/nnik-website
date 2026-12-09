@@ -19,8 +19,9 @@ const bio = [
 const experience = [
   { role: "Spatial audio & sound design", place: "12 Hz Sound Laboratories, Bangalore", note: "multi-channel sound systems, binaural productions, sound design and operation for touring theatre and dance", year: "2013–now" },
   { role: "Sound technician, head sound & light technician", place: "Royal Caribbean International", note: "Icon, Quantum, Explorer and Serenade of the Seas", year: "2023–2025" },
-  { role: "Recording engineer", place: "Basement Tapes Recording Studios, Bangalore", note: "", year: "2012–2017" },
-  { role: "Sound designer & engineer", place: "Freelance", note: "", year: "2009–2014" },
+  { role: "Chief audio engineer & studio manager", place: "Basement Tapes Studios, Bangalore (Lucky Ali, Low Rhyders, Pralayh, Until We Last, King Jassim)", note: "", year: "2011–2017" },
+  { role: "Live & in-house mix engineer", place: "B-Flat, The Humming Tree, CounterCulture, Opus and other venues, Bangalore", note: "", year: "2012–now" },
+  { role: "Audio system design & tech, corporate events and concerts", place: "Transmedia Technologies", note: "", year: "2017" },
 ];
 
 // selected works from the CV: [title, role · with, year]
@@ -32,16 +33,46 @@ const works = [
   ["No Rest in the Kingdom", "Sound designer · Sandbox Collective", "2017–2019"],
   ["I Am Not Here", "Sound designer · Deepika Arwind, Goethe-Institut", "2018"],
   ["C sharp C blunt", "Sound designer · Flinn Works, Berlin", "2013–2018"],
+  ["Once Upon a Time", "Sound designer · artist Pia Bunglowala", "2019"],
+  ["Whirlpool", "Sound designer · dir. John Britton", "2019"],
+  ["1-2-Tree", "Sound designer · dir. Anurupa Roy", "2019"],
+  ["Algorithms", "Sound designer · dir. Chanakya Vyas", "2018"],
+  ["Wisp Laboratory", "System engineer · Wisp Kollektiv", "2018"],
+  ["Ramanaya", "Sound designer · dir. Felix Mathias Ott", "2018"],
+  ["Time Shadows", "Sound designer · site-specific dance, IIT Hyderabad", "2018"],
+  ["#supernova", "Sound designer · dir. Abhishek Majumdar", "2017"],
+  ["Shiva", "Sound designer · dir. Daya Sakrepatna", "2017"],
+  ["Urban Chaos", "Sound designer · Parth Bhardwaj", "2016–2017"],
+  ["Attakkalari Biennial", "Technical team · Transmedia Technologies, Bangalore", "2017"],
+  ["Keep Calm and Hashtag", "Sound design & music · dir. Ritu Bhattacharya & Shabari Rao", "2015"],
+  ["Attakkalari Biennial", "Music editor & live sound mix · Bangalore", "2013"],
+  ["Pralayh", "FOH mix engineer · Bangalore", "2010–2012"],
+  ["Advaita (Delhi)", "FOH mix engineer · live in Bangalore", "2011"],
+];
+
+// film & tv: [title, role · with, year]
+const film = [
+  ["How to Open a Coconut", "Field recording & sound design · dir. Benjamin Brix", "2018"],
+  ["Playgrounds", "Field recording & sound effects · dir. Shamik Sen & Pallavi MD", "2014"],
+  ["Yeh Dil Ramta Jogi (pilot)", "Sound design, re-recording mix, foley & music · dir. Swaroop Kanchi", "2013"],
+  ["Kaalidas", "Re-recording mix, foley, sound design & ADR · dir. Swaroop Kanchi", "2012"],
+  ["Himalayan documentary", "Location sound recordist · dir. Swaroop Kanchi", "2011–2012"],
+  ["Prapaatha", "Location recording & sound effects · dir. Suchendra Prasad", "2009–2010"],
+  ["Bangaloored", "Foley & assistant sound design · dir. Swaroop Kanchi", "2009"],
 ];
 
 // [festival, country code, optional year]: with a year it sorts newest first
 const festivals = []; // e.g. ["Festival name", "DE", "2025"]; old undated festivals removed at Nik's ask
 
-// teaching (no years in the CV) + trainings & qualifications
+// teaching (year where known)
 const workshops = [
-  { title: "Guest faculty, theatrical sound design", from: "National School of Drama, New Delhi", teaching: true },
-  { title: "Guest lecture, theatrical sound design", from: "The Drama School Mumbai", teaching: true },
-  { title: "Guest lecture, immersive sound design webinar", from: "New York University Abu Dhabi", teaching: true },
+  { title: "Guest faculty, sound design in Ableton Live", from: "National School of Drama, New Delhi", year: "2016" },
+  { title: "Guest lecture, theatrical sound design", from: "The Drama School Mumbai" },
+  { title: "Guest lecture, immersive sound design webinar", from: "New York University Abu Dhabi" },
+];
+
+// certifications & trainings: newest first, undated ones last
+const certifications = [
   { title: "Dante Domain Manager Administrator, Dante Level 3", from: "Audinate", year: "2025" },
   { title: "Wireless Workbench 7, Axient Digital", from: "Shure", year: "2023–2024" },
   { title: "Installed Audio, Cabling and Audio Essentials", from: "HARMAN", year: "2024" },
@@ -62,9 +93,9 @@ const byYear = (a, b) => {
 const newestFirst = (list) => list.map((x, i) => ({ x, i })).sort((p, q) => byYear(p.x, q.x) || p.i - q.i).map((p) => p.x);
 const sortedAwards = newestFirst(awards);
 const sortedExperience = newestFirst(experience);
-// teaching first, then trainings newest first (undated trainings last)
-const sortedWorkshops = [...workshops.filter((w) => w.teaching), ...newestFirst(workshops.filter((w) => !w.teaching))];
+const sortedCertifications = newestFirst(certifications);
 const sortedWorks = newestFirst(works.map(([t, e, year]) => ({ t, e, year })));
+const sortedFilm = newestFirst(film.map(([t, e, year]) => ({ t, e, year })));
 const sortedFestivals = newestFirst(festivals.map(([name, country, year]) => ({ name, country, year })));
 
 // press: { title, outlet, year, href? } — the section appears once it has an entry
@@ -87,7 +118,9 @@ const sections = [
   { id: "experience", title: "Experience", rows: sortedExperience.map((e) => ({ t: e.role, e: e.place, y: e.year })) },
   { id: "awards", title: "Awards & grants", rows: sortedAwards.map((a) => ({ t: a.title, e: a.event, y: a.year })) },
   { id: "exhibitions", title: "Theatre, exhibitions & festivals", rows: [...sortedWorks.map((w) => { const [role, withWho] = w.e.split(" · "); return { t: `${role}, ${w.t}`, e: withWho, y: w.year }; }), ...sortedFestivals.map((f) => ({ t: f.name, cc: f.country, y: f.year ?? "" }))] },
-  { id: "workshops", title: "Workshops & seminars", rows: sortedWorkshops.map((c) => ({ t: c.title, e: c.from, y: c.year ?? "" })) },
+  { id: "film", title: "Film & TV", rows: sortedFilm.map((w) => { const [role, withWho] = w.e.split(" · "); return { t: `${role}, ${w.t}`, e: withWho, y: w.year }; }) },
+  { id: "workshops", title: "Workshops & seminars", rows: workshops.map((c) => ({ t: c.title, e: c.from, y: c.year ?? "" })) },
+  { id: "certifications", title: "Certifications", rows: sortedCertifications.map((c) => ({ t: c.title, e: c.from, y: c.year ?? "" })) },
   { id: "press", title: "Press", rows: sortedPress.map((p) => ({ t: p.title, e: p.outlet, y: p.year, href: p.href })) },
 ].filter((sec) => sec.rows.length);
 
@@ -111,9 +144,9 @@ const portrait = "/media/about/nikhil-nagaraj.webp?v=3";
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>bio · nikhil nagaraj</title>
-    <link rel="icon" href="/favicon.ico?v=7" sizes="32x32" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=7" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=7" />
+    <link rel="icon" href="/favicon.ico?v=8" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=8" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=8" />
     <meta name="description" content="Nikhil Nagaraj is a sound designer and artist working with spatial audio, composition, field recording and live sound for theatre and dance." />
     <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
