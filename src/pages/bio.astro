@@ -160,8 +160,8 @@ const portrait = "/media/about/nikhil-nagaraj.webp?v=3";
           <div class="acc" id={sec.id}>
             <h2 class="acc-h">
               <button type="button" class="acc-head" aria-expanded="false" aria-controls={`${sec.id}-list`}>
-                <span class="acc-sign" aria-hidden="true">+</span>
-                <span class="acc-title">{sec.title}</span>
+                <span class="acc-title">{sec.title}<span class="acc-n" aria-hidden="true">{String(sec.rows.length).padStart(2, "0")}</span></span>
+                <span class="acc-sign mono" aria-hidden="true">[+]</span>
               </button>
             </h2>
             <div class="acc-body" id={`${sec.id}-list`} hidden>
@@ -187,13 +187,13 @@ const portrait = "/media/about/nikhil-nagaraj.webp?v=3";
 
 
     <script is:inline>
-      // big + / − sections (after felixdeufel.net/about); a link like /bio#awards opens that one
+      // collapsible sections with a mono [+] / [−] toggle; a link like /bio#awards opens that one
       const setOpen = (acc, open) => {
         const b = acc.querySelector('.acc-head');
         acc.classList.toggle('open', open);
         b.setAttribute('aria-expanded', open);
         acc.querySelector('.acc-body').hidden = !open;
-        b.querySelector('.acc-sign').textContent = open ? '\u2212' : '+';
+        b.querySelector('.acc-sign').textContent = open ? '[\u2212]' : '[+]';
       };
       document.querySelectorAll('.acc').forEach((acc) => {
         acc.querySelector('.acc-head').addEventListener('click', () => setOpen(acc, !acc.classList.contains('open')));
@@ -218,7 +218,7 @@ const portrait = "/media/about/nikhil-nagaraj.webp?v=3";
     --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
     --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
     --pad: clamp(20px, 4vw, 40px);
-    --acc-size: clamp(24px, 3vw, 36px);
+    --acc-size: clamp(22px, 2.4vw, 28px);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { background: var(--bg); color: var(--text); text-transform: lowercase; }
@@ -278,11 +278,10 @@ const portrait = "/media/about/nikhil-nagaraj.webp?v=3";
   /* +/− sections: year · role / place, one line each */
   .lists { margin-top: 72px; }
   .acc-h { margin: 0; font-size: inherit; font-weight: inherit; }
-  .acc-head { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: baseline; gap: 0.32em; width: 100%; padding: 6px 0; font-family: var(--sans); font-size: var(--acc-size); font-weight: 800; letter-spacing: -0.035em; line-height: 1.08; color: var(--text); }
-  .acc-sign { display: inline-block; width: 0.62em; text-align: center; color: var(--accent); transition: transform .3s ease; }
-  .acc-head:hover .acc-title, .acc-head:focus-visible .acc-title { color: var(--accent); }
-  .acc-head:hover .acc-sign { transform: rotate(90deg); }
-  .acc.open .acc-head:hover .acc-sign { transform: none; }
+  .acc-head { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: baseline; gap: 0.9em; width: 100%; padding: 6px 0; font-family: var(--sans); font-size: var(--acc-size); font-weight: 800; letter-spacing: -0.035em; line-height: 1.08; color: var(--text); }
+  .acc-n { font-family: var(--mono); font-size: 12px; font-weight: 400; letter-spacing: 0.06em; color: var(--muted); vertical-align: super; margin-left: 0.35em; }
+  .acc-sign { font-size: 13px; color: var(--accent); align-self: center; transition: color .2s ease; }
+  .acc-head:hover .acc-sign, .acc-head:focus-visible .acc-sign { color: var(--text); }
   .acc-head:focus-visible { outline: 1px solid var(--accent); outline-offset: 6px; }
   .list { list-style: none; margin: 0; padding: 0; max-width: 980px; font-size: 15px; line-height: 1.5; }
   .list li { display: grid; grid-template-columns: 92px 1fr; column-gap: 16px; padding: 3px 0; }
@@ -293,7 +292,7 @@ const portrait = "/media/about/nikhil-nagaraj.webp?v=3";
   .list .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .list .sep { color: var(--accent); font-family: var(--mono); font-size: 12px; padding: 0 0.5em; }
   .list a { color: inherit; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
-  .acc-body { padding: 14px 0 36px calc(var(--acc-size) * 0.94); animation: accin .35s ease both; }
+  .acc-body { padding: 14px 0 36px; animation: accin .35s ease both; }
   @keyframes accin { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 
   footer { display: flex; justify-content: space-between; gap: 12px; margin-top: 96px; padding-top: 14px; }
