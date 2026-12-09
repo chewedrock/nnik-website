@@ -13,7 +13,6 @@ const projects = [
     category: "sound installation",
     video: null,
     poster: "/media/posters/strange-undertones.webp",
-    fallbackVideo: null,
     soundcloud: "1972299571",
     credits: [
       "concept, composition & spatial audio: nikhil nagaraj",
@@ -47,7 +46,6 @@ const projects = [
       { src: "/media/gallery/if-we-vanish/iwv-6.webp", w: 1280, h: 854 },
       { src: "/media/gallery/if-we-vanish/iwv-7.webp", w: 1280, h: 854 },
     ],
-    fallbackVideo: null,
     credits: [
       "nikhil nagaraj",
       "felix deufel",
@@ -112,7 +110,6 @@ const projects = [
     category: "sound design",
     video: "/media/videos/scrolls-and-leaves.mp4",
     poster: "/media/posters/scrolls-and-leaves.webp",
-    fallbackVideo: "https://12hz.in/wp-content/uploads/2020/10/SL1untitled.m4v",
     credits: [
       "written and hosted by: mary-rose abraham and gayathri vaidyanathan",
       "sound design and 3d audio spatialisation: nikhil nagaraj",
@@ -149,7 +146,6 @@ const projects = [
     category: "composition",
     video: "/media/videos/shizukesa.mp4",
     poster: "/media/posters/shizukesa.webp",
-    fallbackVideo: null,
     youtube: "USmPgP6B-cY",
     gallery: [
       { src: "/media/gallery/shizukesa/shizukesa-1.webp", w: 960, h: 540, wide: true },
@@ -177,7 +173,6 @@ const projects = [
     category: "3d sound",
     video: "/media/videos/once-upon-a-time.mp4",
     poster: "/media/posters/once-upon-a-time.webp",
-    fallbackVideo: null,
     gallery: [
       { src: "/media/gallery/once-upon-a-time/ouat-12.webp", w: 1100, h: 733, wide: true },
       { src: "/media/gallery/once-upon-a-time/ouat-2.webp", w: 1100, h: 733 },
@@ -201,7 +196,6 @@ const projects = [
     category: "sound design",
     video: "/media/videos/eidgah-ke-jinnat.mp4",
     poster: "/media/posters/eidgah-ke-jinnat.webp",
-    fallbackVideo: null,
     // bandcamp album (only these 6 tracks are on bandcamp); played one at a time in the slim player
     bandcampAlbum: "372693951",
     tracks: [
@@ -245,7 +239,6 @@ const projects = [
     category: "experiment",
     video: "/media/videos/zllll.mp4",
     poster: "/media/posters/zllll.webp",
-    fallbackVideo: "https://12hz.in/wp-content/uploads/2020/01/zlll-thumbnail_new.mp4",
     credits: ["generative audio & sound art: nikhil nagaraj"],
     description: "an experimental sound synthesis project using low-frequency oscillation (lfo) manipulation, custom feedback loops, and sub-bass resonance research.",
     performances: ["experimental sound archive 2020"],
@@ -258,7 +251,6 @@ const projects = [
     category: "3d sound",
     video: "/media/videos/the-threshold.mp4",
     poster: "/media/posters/the-threshold.webp",
-    fallbackVideo: "https://12hz.in/wp-content/uploads/2020/01/threshold-thumbnail_new.mp4",
     credits: ["3d sound design & live audio mix: nikhil nagaraj"],
     support: "the threshold ensemble",
     description: "an immersive 3d spatial audio concert experience, placing audience members in the center of multi-layered vocal, instrumental, and electronic soundscapes.",
@@ -272,7 +264,6 @@ const projects = [
     category: "3d sound",
     video: "/media/videos/songs-of-sleep.mp4",
     poster: "/media/posters/songs-of-sleep.webp",
-    fallbackVideo: null,
     credits: [
       "artists: deepthi bhaskar, akash narendran",
       "3d binaural audio: nikhil nagaraj",
@@ -289,7 +280,6 @@ const projects = [
     category: "sound design",
     video: "/media/videos/i-am-not-here.mp4",
     poster: "/media/posters/i-am-not-here.webp",
-    fallbackVideo: null,
     bandcampAlbum: "1284040462",
     tracks: [
       { id: "1347355579", title: "Satish, I Love You" },
@@ -758,7 +748,6 @@ const sortedProjects = [...projects].sort(byYear).map((p) => ({ ...p, video: bus
             )}
             <video
               data-src={item.video}
-              data-fallback={item.fallbackVideo}
               loop
               muted
               playsinline
@@ -888,12 +877,6 @@ const sortedProjects = [...projects].sort(byYear).map((p) => ({ ...p, video: bus
 
           function attach() {
             if (video.src || !video.dataset.src) return;
-            video.addEventListener('error', () => {
-              if (video.dataset.fallback && video.src !== video.dataset.fallback) {
-                video.src = video.dataset.fallback;
-                if (card.classList.contains('is-active')) video.play().catch(() => {});
-              }
-            }, { once: true });
             video.src = video.dataset.src;
           }
 
