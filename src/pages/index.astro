@@ -132,7 +132,8 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
         scrollbar-width: none;
       }
       .wall::-webkit-scrollbar { display: none; }
-      .wall-rows { display: flex; flex-direction: column; gap: 22px; width: max-content; padding: 0 var(--pad); }
+      .js .wall:not(.is-live) .wall-rows { visibility: hidden; } /* the wall shows once it's laid out, so nothing jumps on load */
+      .wall-rows { display: flex; flex-direction: column; gap: 22px; width: max-content; padding: 0 calc(max(0px, (100vw - 1280px) / 2) + var(--pad)); } /* before the script runs, works start where they will once it does, so nothing jumps */
       .wall-row { display: flex; gap: 14px; width: max-content; }
       /* once the script runs: rows move with transforms, the page itself never scrolls sideways */
       .wall.is-live { overflow: hidden; touch-action: pan-y; cursor: grab; -webkit-user-select: none; user-select: none; }
@@ -451,6 +452,7 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
         .wall.is-live .wall-row { will-change: auto; }
       }
     </style>
+    <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
   <body>
     <GlitchLib />
@@ -1244,9 +1246,13 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
         addEventListener('resize', () => { if (innerWidth === lastW) return; lastW = innerWidth; clearTimeout(rz); rz = setTimeout(build, 200); });
 
         wall.classList.add('is-live');
-        const go = () => build();
-        if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true });
         build();
+        // once the fonts are in, re-check the fit; rebuild only if the tile size actually changed
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => {
+          const before = wall.style.getPropertyValue('--th');
+          fit();
+          if (wall.style.getPropertyValue('--th') !== before) build();
+        });
 
         // open a shared popup link: the old style nnik.in/#shizukesa still works
         const hashId = decodeURIComponent(location.hash.slice(1));
