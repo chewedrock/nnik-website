@@ -276,7 +276,14 @@ const portrait = "/media/about/nikhil-nagaraj.webp?v=3";
   .shot { position: relative; margin: 0; overflow: hidden; background: var(--surface); aspect-ratio: 1 / 1; }
   .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1) contrast(1.05); }
   .shot::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(to bottom, rgba(0,0,0,.28) 0 1px, transparent 1px 3px); }
-  @media (min-width: 861px) { .mosaic:has(> .shot:nth-child(7)) { grid-template-columns: repeat(3, 1fr); } }
+  /* no gaps, whatever the count: a photo left alone in the last row stretches wide to fill it */
+  .shot:last-child:nth-child(odd) { grid-column: span 2; aspect-ratio: 2 / 1; }
+  @media (min-width: 861px) {
+    .mosaic:has(> .shot:nth-child(7)) { grid-template-columns: repeat(3, 1fr); }
+    .mosaic:has(> .shot:nth-child(7)) > .shot:last-child { grid-column: auto; aspect-ratio: 1 / 1; }
+    .mosaic:has(> .shot:nth-child(7)) > .shot:last-child:nth-child(3n+2) { grid-column: span 2; aspect-ratio: 2 / 1; }
+    .mosaic:has(> .shot:nth-child(7)) > .shot:last-child:nth-child(3n+1) { grid-column: span 3; aspect-ratio: 3 / 1; }
+  }
   @media (max-width: 860px) { .work { grid-template-columns: 1fr; } .mosaic { order: -1; } }
   @media (max-width: 640px) { .mosaic { gap: 8px; } }
   /* +/− sections: year · role / place, one line each */
