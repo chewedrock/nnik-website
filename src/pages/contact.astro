@@ -1,6 +1,11 @@
 ---
 // src/pages/contact.astro — contact form with the 'moment of silence' human check
 import Analytics from '@vercel/analytics/astro';
+import GlitchLib from '../components/GlitchLib.astro';
+import Backdrop from '../components/Backdrop.astro';
+import { getProjects } from '../data/projects.js';
+// the glitch backdrop loops through every work (no hover here, so it keeps cycling)
+const projects = await getProjects();
 ---
 
 <!doctype html>
@@ -12,7 +17,7 @@ import Analytics from '@vercel/analytics/astro';
     <link rel="icon" href="/favicon.ico?v=8" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=8" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=8" />
-    <meta name="description" content="Get in touch with Nikhil Nagaraj, sound designer working in spatial audio, based in Bangalore." />
+    <meta name="description" content="Get in touch with Nikhil Nagaraj, sound designer working in spatial audio." />
     <!-- self-hosted variable fonts (latin), no render-blocking trip to google -->
     <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
@@ -24,6 +29,8 @@ import Analytics from '@vercel/analytics/astro';
     <link rel="prefetch" href="/" />
   </head>
   <body>
+    <GlitchLib />
+    <Backdrop projects={projects} />
     <header class="topbar mono">
       <nav>
         <a href="/">Index</a>
@@ -34,14 +41,10 @@ import Analytics from '@vercel/analytics/astro';
 
     <main>
       <h1 class="name"><span class="br" aria-hidden="true">[</span>Contact<span class="br" aria-hidden="true">]</span></h1>
-      <div class="intro">
-        <p>Available for select film, interactive and spatial audio commissions.</p>
-      </div>
 
       <div class="contact-grid">
         <div class="contact-info">
                     <div class="spec-sheet mono">
-            <div class="spec-row"><span>based in</span><span>Bangalore</span></div>
             <div class="spec-row"><span>human check</span><span>a moment of silence</span></div>
             <div class="spec-row"><span>status</span><span id="sidebarStatus">waiting</span></div>
           </div>
@@ -88,7 +91,7 @@ import Analytics from '@vercel/analytics/astro';
           </div>
 
           <div class="submit-row">
-            <button type="submit" id="submitBtn" class="submit-btn" disabled>Send</button>
+            <button type="submit" id="submitBtn" class="submit-btn mono" disabled><span class="br" aria-hidden="true">[</span>Send<span class="br" aria-hidden="true">]</span></button>
           </div>
         </form>
       </div>
@@ -297,27 +300,32 @@ import Analytics from '@vercel/analytics/astro';
   .name .br:first-child { margin-right: 0.14em; }
   .name .br:last-child { margin-left: 0.14em; }
 
-  .intro {
-    margin-top: 20px;
-    padding-bottom: 36px;
+  /* the same glitch backdrop as the homepage, looping through all the works */
+  html { background: var(--bg); }
+  body { background: transparent; }
+  .backdrop { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; background: var(--bg); }
+  .backdrop-canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.2s ease; }
+  .backdrop.is-on .backdrop-canvas { opacity: 0.34; }
+  .backdrop-lines {
+    position: absolute; inset: 0;
+    background:
+      repeating-linear-gradient(to bottom, rgba(0,0,0,0.55) 0 1px, transparent 1px 3px),
+      radial-gradient(ellipse at center, transparent 35%, rgba(12,12,12,0.85) 100%);
   }
-  .intro p { max-width: 560px; font-size: clamp(17px, 1.4vw, 20px); font-weight: 500; line-height: 1.4; letter-spacing: -0.01em; color: #c9c7c2; }
 
   .contact-grid {
     display: grid;
     grid-template-columns: 1fr 1.65fr;
     gap: clamp(32px, 6vw, 80px);
     align-items: start;
-    margin-top: 40px;
+    margin-top: 48px;
   }
 
-  .spec-sheet { border-top: 1px solid var(--line); }
   .spec-row {
     display: flex;
     justify-content: space-between;
     gap: 16px;
-    padding: 11px 0;
-    border-bottom: 1px solid #1f1f1f;
+    padding: 7px 0;
   }
   .spec-row span:first-child { color: var(--accent); }
   .spec-row span:last-child { color: var(--text); }
@@ -337,7 +345,9 @@ import Analytics from '@vercel/analytics/astro';
   input,
   textarea {
     width: 100%;
-    background: var(--surface);
+    background: rgba(12, 12, 12, 0.72);
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
     border: 1px solid var(--line);
     border-radius: 0;
     padding: 13px 14px;
@@ -363,7 +373,9 @@ import Analytics from '@vercel/analytics/astro';
   /* Human check: a moment of silence */
   .gate-module {
     border: 1px solid var(--border);
-    background: var(--surface);
+    background: rgba(12, 12, 12, 0.72);
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
     padding: 1.25rem;
     transition: border-color 0.3s ease;
   }
@@ -465,14 +477,13 @@ import Analytics from '@vercel/analytics/astro';
   .submit-btn {
     align-self: flex-start;
     background: transparent;
-    border: 1px solid var(--line);
+    border: 0;
     color: var(--text);
-    font-family: var(--sans);
-    font-size: 15px;
-    font-weight: 600;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.06em;
     line-height: 1.5;
-    letter-spacing: -0.01em;
-    padding: 12px 28px;
+    padding: 10px 0;
     cursor: pointer;
     transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     touch-action: manipulation;
@@ -483,15 +494,11 @@ import Analytics from '@vercel/analytics/astro';
     cursor: not-allowed;
   }
 
-  .submit-btn:not(:disabled) {
-    border-color: var(--accent);
-    color: var(--accent);
-  }
-
-  .submit-btn:not(:disabled):hover {
-    background: var(--accent);
-    color: var(--bg);
-  }
+  .submit-btn .br { color: var(--accent); font-weight: 700; margin: 0 .5em; }
+  .submit-btn .br:first-child { margin-left: 0; }
+  .submit-btn:disabled .br { color: var(--muted); }
+  .submit-btn:not(:disabled) { color: var(--accent); }
+  .submit-btn:not(:disabled):hover { color: var(--text); }
 
   @media (max-width: 768px) {
     .contact-grid {
@@ -502,7 +509,6 @@ import Analytics from '@vercel/analytics/astro';
 
   @media (max-width: 640px) {
     .topbar nav { gap: 18px; }
-    .spec-sheet { border-top: 0; }
     footer { flex-direction: column; }
   }
 </style>
