@@ -6,6 +6,26 @@ import GlitchLib from '../components/GlitchLib.astro';
 
 const projects = [
   {
+    id: "strange-undertones",
+    title: "Strange Undertones",
+    subtitle: "16-channel sound installation",
+    year: "2023",
+    category: "sound installation",
+    video: null,
+    poster: "/media/posters/strange-undertones.webp",
+    fallbackVideo: null,
+    soundcloud: "1972299571",
+    credits: [
+      "composition & spatial audio: nikhil nagaraj",
+      "mridangam: bangalore ramdas ramanath",
+    ],
+    links: [
+      ["arts house", "https://www.artshouse.com.au/situating-the-sonic-with-okkoota/"],
+    ],
+    description: "strange undertones is a sixteen-channel sound work that brings carnatic music and electroacoustic composition together around the mridangam, the barrel-shaped drum that leads south indian classical music and dance.\n\nthe mridangam is carved from jackfruit wood and covered in layers of cowhide, laced with leather straps. the hide is sourced, handled and built into the drum by dalit instrument makers, yet the art and the credit are kept for brahmin performers, and the makers' knowledge is treated as manual labour. the piece looks at this caste divide inside classical music.\n\nat its centre are mridangam recordings played by instrument builder bangalore ramdas ramanath. his rhythms are stretched, warped and layered with voice and the drone of a tanpura, moving around the listener in a dark room lit only in red. putting the maker's own playing first, the work asks how caste has held back the form itself.\n\nshown at arts house, melbourne as part of okkoota, alongside works by shareeka helaluddin and nc qin.",
+    performances: ["2023 okkoota, arts house melbourne"],
+  },
+  {
     id: "if-we-vanish",
     youtube: "3-1xRqxF2vc",
     title: "If We Vanish",
@@ -643,6 +663,7 @@ const sortedProjects = [...projects].sort(byYear).map((p) => ({ ...p, video: bus
       .sp-player { position: relative; background: var(--bg); overflow: hidden; }
       .sp-player iframe { display: block; width: 100%; height: 152px; border: 0; background: var(--bg); filter: grayscale(1) contrast(1.05) brightness(0.9); transition: filter 0.4s ease; }
       .sp-player.is-bc iframe { height: 120px; }
+      .sp-player.is-sc iframe { height: 166px; }
       .sp-player::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0,0,0,.16) 0 1px, transparent 1px 3px); transition: opacity .3s ease; }
       .sp-player:hover iframe, .sp-player:focus-within iframe { filter: none; }
       .sp-player:hover::after, .sp-player:focus-within::after { opacity: 0; }
@@ -1133,6 +1154,17 @@ const sortedProjects = [...projects].sort(byYear).map((p) => ({ ...p, video: bus
               }
             }
             aud.replaceChildren(...kids); audSec.hidden = false;
+          } else if (data.soundcloud) {
+            // a single soundcloud track: slim player in the site's green
+            const sc = document.createElement('iframe');
+            sc.src = `https://w.soundcloud.com/player/?url=${encodeURIComponent('https://api.soundcloud.com/tracks/' + data.soundcloud)}&color=%237dff9b&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=false`;
+            sc.title = `${data.title} on soundcloud`;
+            sc.loading = 'lazy';
+            sc.allow = 'autoplay';
+            const wrapS = document.createElement('div');
+            wrapS.className = 'sp-player is-sc';
+            wrapS.appendChild(sc);
+            aud.replaceChildren(wrapS); audSec.hidden = false;
           } else { aud.replaceChildren(); audSec.hidden = true; }
           const vid = document.getElementById('modalVideo');
           if (data.youtube) {
