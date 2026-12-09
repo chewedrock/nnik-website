@@ -1,5 +1,5 @@
 ---
-// src/pages/bio.astro — bio page (after felixdeufel.net/about and alexanderschubert.net/bio, in this site's own style)
+// src/pages/bio.astro: bio text, portrait, photo grid and the collapsible lists
 import Analytics from '@vercel/analytics/astro';
 import { awards } from '../data/awards.js';
 
@@ -91,13 +91,14 @@ const sections = [
   { id: "press", title: "Press", rows: sortedPress.map((p) => ({ t: p.title, e: p.outlet, y: p.year, href: p.href })) },
 ].filter((sec) => sec.rows.length);
 
-// photo mosaic under the bio: add a photo by adding a line here.
+// photo grid beside the lists: add a photo by adding a line here (webp in public/media/about/).
+// 2 per row; switches to 3 per row on desktop once there are 7 or more.
 // w/h = real pixel size; focus = "x% y%" of the subject so square tiles never cut it off
 const photos = [
-  { src: "/media/about/field-recording.webp?v=2", alt: "Nikhil Nagaraj field recording with a parabolic microphone in the mountains", w: 900, h: 1200, focus: "55% 70%" },
-  { src: "/media/about/at-the-console.webp?v=2", alt: "Nikhil Nagaraj mixing a show at a DiGiCo console", w: 1400, h: 788, focus: "72% 50%" },
-  { src: "/media/about/stream-recording.webp", alt: "Nikhil Nagaraj recording by a stream with a microphone on a tripod", w: 560, h: 700, focus: "65% 55%" },
-  { src: "/media/about/quarry.webp", alt: "Nikhil Nagaraj holding a shotgun microphone above a quarry lake", w: 900, h: 878, focus: "55% 50%" },
+  { src: "/media/about/field-recording.webp?v=3", alt: "Nikhil Nagaraj field recording with a parabolic microphone in the mountains", w: 600, h: 800, focus: "55% 70%" },
+  { src: "/media/about/at-the-console.webp?v=3", alt: "Nikhil Nagaraj mixing a show at a DiGiCo console", w: 1000, h: 563, focus: "72% 50%" },
+  { src: "/media/about/stream-recording.webp?v=2", alt: "Nikhil Nagaraj recording by a stream with a microphone on a tripod", w: 520, h: 650, focus: "65% 55%" },
+  { src: "/media/about/quarry.webp?v=2", alt: "Nikhil Nagaraj holding a shotgun microphone above a quarry lake", w: 600, h: 585, focus: "55% 50%" },
 ];
 const portrait = "/media/about/nikhil-nagaraj.webp?v=3";
 // photo grid: even square tiles, two per row; focus = where the subject sits, so it stays in frame
@@ -275,6 +276,7 @@ const portrait = "/media/about/nikhil-nagaraj.webp?v=3";
   .shot { position: relative; margin: 0; overflow: hidden; background: var(--surface); aspect-ratio: 1 / 1; }
   .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1) contrast(1.05); }
   .shot::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(to bottom, rgba(0,0,0,.28) 0 1px, transparent 1px 3px); }
+  @media (min-width: 861px) { .mosaic:has(> .shot:nth-child(7)) { grid-template-columns: repeat(3, 1fr); } }
   @media (max-width: 860px) { .work { grid-template-columns: 1fr; } .mosaic { order: -1; } }
   @media (max-width: 640px) { .mosaic { gap: 8px; } }
   /* +/− sections: year · role / place, one line each */
