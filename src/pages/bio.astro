@@ -253,26 +253,25 @@ const portrait = "/media/about/nikhil-nagaraj.webp?v=3";
 
   .about-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 280px;
-    gap: clamp(32px, 5vw, 60px);
-    max-width: 980px;
+    grid-template-columns: minmax(0, 1fr) clamp(320px, 42vw, 520px);
+    gap: clamp(32px, 5vw, 72px);
     align-items: start;
     margin-top: 48px;
   }
-  .bio p { font-size: 15px; line-height: 1.65; color: #d6d4cf; }
+  .bio p { max-width: 640px; font-size: 15px; line-height: 1.65; color: #d6d4cf; }
   .bio p + p { margin-top: 1.1em; }
   .bio p:first-of-type + p { margin-top: 1.4em; }
   .bio p:first-of-type { margin-top: -0.3em; font-size: clamp(17px, 1.4vw, 20px); font-weight: 500; line-height: 1.45; letter-spacing: -0.01em; color: var(--text); }
 
-  .side { position: sticky; top: 28px; width: 100%; }
+  .side { position: sticky; top: 28px; width: 100%; max-width: 300px; justify-self: start; }
   .frame { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--surface); }
   .frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1) contrast(1.1) brightness(0.9); }
   .frame::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(to bottom, rgba(0,0,0,.35) 0 1px, transparent 1px 3px); }
 
   /* small tiles: 3 per row on desktop (4 once there are 4+ photos), 2 per row on phones; new photos keep filling rows */
   /* lists and photos side by side, equal weight; photos uncropped */
-  .work { margin-top: 56px; max-width: 980px; display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: clamp(28px, 4vw, 48px); align-items: start; }
-  .mosaic { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding-top: 8px; }
+  .work { margin-top: 64px; display: grid; grid-template-columns: minmax(0, 1fr) clamp(320px, 42vw, 520px); gap: clamp(32px, 5vw, 72px); align-items: start; }
+  .mosaic { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding-top: 8px; }
   .shot { position: relative; margin: 0; overflow: hidden; background: var(--surface); aspect-ratio: 1 / 1; }
   .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1) contrast(1.05); }
   .shot::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(to bottom, rgba(0,0,0,.28) 0 1px, transparent 1px 3px); }
