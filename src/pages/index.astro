@@ -120,7 +120,7 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
       /* ---------- the wall: two rows that slide sideways in opposite directions and loop (after julian charrière) ---------- */
       html, body { overflow-x: clip; }
       .wall {
-        --th: clamp(170px, 26vh, 300px);
+        --th: clamp(120px, calc(50svh - 219px), 300px); /* both rows + titles fit the first screen; the script fine-tunes it */
         position: relative;
         width: 100vw;
         margin: 8px calc(50% - 50vw) 0;
@@ -420,8 +420,11 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
       @media (max-width: 640px) {
         .topbar nav { gap: 18px; }
         .topbar { flex-direction: column-reverse; align-items: flex-end; }
-        .filters { align-self: flex-start; gap: 6px 14px; }
-        .wall { --th: clamp(150px, 24vh, 230px); }
+        .filters { align-self: stretch; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 14px; margin: 0 calc(-1 * var(--pad)); padding: 0 var(--pad); }
+        .filters::-webkit-scrollbar { display: none; }
+        .flt { flex: 0 0 auto; }
+        .logo { margin: 22px 0 18px; }
+        .wall { --th: clamp(110px, calc(50svh - 175px), 230px); }
         .wall-rows { gap: 18px; }
         .wall-row { gap: 10px; }
         .card-title { font-size: 17px; }
@@ -1071,7 +1074,21 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
           const th = card.querySelector('.thumb'); if (th) bindCursor(th);
         }
 
+        // fit both rows (titles, subtitles and the hint line) inside the first screen on every device:
+        // start from the css size, then shrink the tiles by whatever spills past the bottom edge
+        const hintEl = document.querySelector('.wall-hint');
+        function fit() {
+          wall.style.removeProperty('--th');
+          const thumb = wall.querySelector('.wall-row:not([hidden]) .thumb');
+          if (!thumb || !hintEl) return;
+          const th = thumb.getBoundingClientRect().height;
+          const bottom = hintEl.getBoundingClientRect().bottom + scrollY;
+          const spill = bottom + 20 - innerHeight;
+          if (spill > 0) wall.style.setProperty('--th', Math.max(96, Math.floor(th - spill / 2)) + 'px');
+        }
+
         function build() {
+          fit();
           if (centred) { centred._stop(); centred = null; }
           const list = pool.filter((c) => !filter || c.dataset.f === filter);
           const sets = [list.filter((_, i) => i % 2 === 0), list.filter((_, i) => i % 2 === 1)];
@@ -1194,7 +1211,8 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
         }));
 
         let rz = 0;
-        addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(build, 200); });
+        let lastW = innerWidth;
+        addEventListener('resize', () => { if (innerWidth === lastW) return; lastW = innerWidth; clearTimeout(rz); rz = setTimeout(build, 200); });
 
         wall.classList.add('is-live');
         const go = () => build();
