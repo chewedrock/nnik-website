@@ -9,7 +9,11 @@ import { getProjects, FILTERS } from '../data/projects.js';
 const sortedProjects = await getProjects();
 const filters = FILTERS.map((f) => ({ f, n: sortedProjects.filter((p) => p.filter === f).length })).filter((x) => x.n);
 // thumbnail shapes cycle so the wall reads as a loose archive, not a strict grid
-const SHAPES = ['p', 'l', 's', 'l', 'p', 's', 'l'];
+// every work gets its own size and shape on the wall, picked from its name so it stays the same between visits
+const hash = (str) => { let h = 2166136261; for (const ch of str) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
+const SIZES = [1, 0.58, 0.84, 0.66, 0.94, 0.52, 0.76];
+const RATIOS = [0.72, 1.6, 1, 1.85, 0.8, 1.3, 1.5, 0.66];
+const tileStyle = (id, i) => { const h = hash(id); return `--sz:${SIZES[(h + i * 3) % SIZES.length]};--ar:${RATIOS[(h >>> 8) % RATIOS.length]}`; };
 const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filter((_, i) => i % 2 === 1)];
 ---
 
@@ -135,11 +139,13 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
       .wall.is-live .wall-rows { width: auto; padding: 0; }
       .wall.is-live .wall-row { will-change: transform; }
       .wall.is-drag, .wall.is-drag .card { cursor: grabbing; }
-      .wall .card { flex: 0 0 auto; width: calc(var(--th) * var(--ar)); --ar: 0.8; }
-      .wall .card.s-l { --ar: 1.6; }
-      .wall .card.s-s { --ar: 1; }
+      .wall .card { flex: 0 0 auto; --tw: calc(var(--th) * var(--sz, 1) * var(--ar, 1)); width: max(var(--tw), var(--min-text, 150px)); }
+      .wall .card .thumb { width: var(--tw); }   /* a small tile keeps enough room beside it for its title */
+      /* tiles of different sizes: the top row stands on a shared line, the bottom row hangs from one */
+      .wall-row.r0 { align-items: flex-end; }
+      .wall-row.r1 { align-items: flex-start; }
       .wall .card[hidden] { display: none; }
-      .wall .thumb { aspect-ratio: auto; height: var(--th); }
+      .wall .thumb { aspect-ratio: auto; height: calc(var(--th) * var(--sz, 1)); }
       .wall .card-text { min-width: 0; }
       .wall .card-title, .wall .card-sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
       .wall-hint { display: flex; justify-content: space-between; gap: 16px; margin-top: 18px; }
@@ -425,7 +431,7 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
         .filters::-webkit-scrollbar { display: none; }
         .flt { flex: 0 0 auto; }
         .logo { margin: 22px 0 18px; }
-        .wall { --th: clamp(110px, calc(50svh - 175px), 230px); }
+        .wall { --th: clamp(110px, calc(50svh - 175px), 230px); --min-text: 118px; }
         .wall-rows { gap: 18px; }
         .wall-row { gap: 10px; }
         .card-title { font-size: 17px; }
@@ -475,7 +481,8 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
             {row.map((item) => (
               <a
                 href={`/works/${item.id}`}
-                class={`card project-card s-${SHAPES[sortedProjects.indexOf(item) % SHAPES.length]}`}
+                class="card project-card"
+                style={tileStyle(item.id, sortedProjects.indexOf(item))}
                 data-id={item.id}
                 data-f={item.filter}
                 aria-label={`${item.title}, ${item.year}. Open project details`}>
@@ -1082,8 +1089,10 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
           wall.style.removeProperty('--th');
           const card = wall.querySelector('.wall-row:not([hidden]) .card');
           if (!card || !hintEl) return;
-          const th = card.querySelector('.thumb').getBoundingClientRect().height;
-          const textH = card.getBoundingClientRect().height - th;          // title + subtitle under each tile
+          const sz = parseFloat(card.style.getPropertyValue('--sz')) || 1;
+          const tileH = card.querySelector('.thumb').getBoundingClientRect().height;
+          const th = tileH / sz;                                            // the tallest a tile can be
+          const textH = card.getBoundingClientRect().height - tileH;          // title + subtitle under each tile
           const gap = parseFloat(getComputedStyle(wall.querySelector('.wall-rows')).rowGap) || 22;
           const hintH = hintEl.getBoundingClientRect().height + parseFloat(getComputedStyle(hintEl).marginTop);
           const top = wall.getBoundingClientRect().top + scrollY;
@@ -1102,8 +1111,9 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
           const widthOf = (set, el) => { el.replaceChildren(...set); return el.scrollWidth; };
           rowEls.forEach((el) => { el.hidden = false; });
           isStatic = false;
-          if (widthOf(list, rowEls[0]) <= avail) { sets = [list, []]; isStatic = true; }
-          else if (widthOf(sets[0], rowEls[0]) <= avail && widthOf(sets[1], rowEls[1]) <= avail) isStatic = true;
+          // "all" always loops; only a filter can stand still
+          if (filter && widthOf(list, rowEls[0]) <= avail) { sets = [list, []]; isStatic = true; }
+          else if (filter && widthOf(sets[0], rowEls[0]) <= avail && widthOf(sets[1], rowEls[1]) <= avail) isStatic = true;
           wall.classList.toggle('is-static', isStatic);
           rows = rowEls.map((el, r) => {
             el.replaceChildren(...sets[r]);
