@@ -1,0 +1,17 @@
+{
+  "title": "[z]llll",
+  "subtitle": "Generative electronic & sound art",
+  "year": "2020",
+  "filter": "compositions",
+  "order": 7,
+  "category": "experiment",
+  "video": "/media/videos/zllll.mp4",
+  "poster": "/media/posters/zllll.webp",
+  "credits": [
+    "generative audio & sound art: nikhil nagaraj"
+  ],
+  "description": "an experimental sound synthesis project using low-frequency oscillation (lfo) manipulation, custom feedback loops, and sub-bass resonance research.",
+  "performances": [
+    "experimental sound archive 2020"
+  ]
+}

@@ -1,0 +1,151 @@
+---
+// full-page glitch video backdrop (after susana moya ho). Follows the project events:
+// project:hover / project:unhover (wall + cards), project:open / project:close (popup or project page)
+const { projects = [] } = Astro.props;
+const data = projects.map((p) => ({ id: p.id, poster: p.poster, video: p.video || null }));
+---
+<div class="backdrop" aria-hidden="true">
+  <canvas class="backdrop-canvas"></canvas>
+  <div class="backdrop-lines"></div>
+</div>
+<script type="application/json" id="backdrop-data" set:html={JSON.stringify(data)} />
+<script is:inline>
+      // Glitch backdrop: the active project's clip (or its poster still when video can't autoplay,
+      // e.g. iOS Low Power Mode / data saver), low-res mono with RGB-split / slice glitches and scanlines.
+      (() => {
+        const wrap = document.querySelector('.backdrop');
+        const cv = wrap && wrap.querySelector('canvas');
+        if (!cv) return;
+        const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const saveData = !!(navigator.connection && navigator.connection.saveData);
+
+        const W = 320, H = 180;
+        cv.width = W; cv.height = H;
+        const render = window.nnGlitch && window.nnGlitch(cv);
+        const out = render ? null : cv.getContext('2d');
+        if (out) cv.style.filter = 'grayscale(1) brightness(.72) contrast(1.15)';
+
+        // every project with a thumbnail image joins the backdrop; clips play when there is one
+        let local = [];
+        try { local = JSON.parse(document.getElementById('backdrop-data').textContent).filter((p) => p.poster); } catch {}
+        if (!local.length) return;
+
+        // The video must live in the DOM: iOS Safari won't decode frames of a detached element.
+        const video = document.createElement('video');
+        video.muted = true; video.defaultMuted = true; video.loop = true; video.playsInline = true;
+        video.setAttribute('muted', ''); video.setAttribute('playsinline', ''); video.setAttribute('webkit-playsinline', '');
+        video.preload = 'auto';
+        video.style.cssText = 'position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;';
+        wrap.appendChild(video);
+
+        const posters = new Map();
+        function poster(p) {
+          if (!posters.has(p.id)) { const im = new Image(); im.decoding = 'async'; im.src = p.poster; posters.set(p.id, im); }
+          return posters.get(p.id);
+        }
+
+        let current = null, burst = 0, cycleTimer = 0, last = 0, visible = true;
+        let videoOk = !saveData;
+
+        function load(p, glitch = true) {
+          if (!p || p === current) return;
+          current = p;
+          if (glitch) burst = reduce ? 0 : 14;
+          const still = poster(p);
+          if (still.complete) wrap.classList.add('is-on'); else still.onload = () => wrap.classList.add('is-on');
+          if (!videoOk) return;
+          if (!p.video) { video.pause(); video.removeAttribute('src'); video.load(); return; }
+          video.src = p.video;
+          const tryPlay = video.play();
+          if (tryPlay) tryPlay.then(() => wrap.classList.add('is-on')).catch((e) => { if (e && e.name === 'NotAllowedError') videoOk = false; });
+        }
+
+        // If autoplay was refused, one tap anywhere is a user gesture: try the video again.
+        addEventListener('touchend', () => {
+          if (videoOk || saveData || !current) return;
+          if (!current.video) return;
+          videoOk = true; video.src = current.video;
+          video.play().catch((e) => { if (e && e.name === 'NotAllowedError') videoOk = false; });
+        }, { once: true, passive: true });
+
+        // while a project popup is open, the backdrop stays on that project
+        let pinned = false;
+        document.addEventListener('project:open', (e) => {
+          pinned = true;
+          clearTimeout(cycleTimer);
+          const p = local.find((l) => l.id === e.detail);
+          if (p) load(p);
+          if (reduce) setTimeout(draw, 50);
+        });
+        document.addEventListener('project:close', () => { pinned = false; cycle(); });
+
+        function cycle() {
+          clearTimeout(cycleTimer);
+          if (pinned) return;
+          cycleTimer = setTimeout(() => {
+            const i = local.indexOf(current);
+            load(local[(i + 1) % local.length]);
+            cycle();
+          }, 9000);
+        }
+
+        // follow whichever card becomes active (hover, focus, or centred on the wall)
+        let hoverTimer = 0;
+        document.addEventListener('project:hover', (e) => {
+          if (pinned) return;
+          clearTimeout(hoverTimer);
+          const p = local.find((l) => l.id === e.detail);
+          if (p) { load(p); clearTimeout(cycleTimer); }
+          if (reduce) setTimeout(draw, 50);
+        });
+        document.addEventListener('project:unhover', () => { if (pinned) return; clearTimeout(hoverTimer); hoverTimer = setTimeout(cycle, 400); });
+
+        document.addEventListener('visibilitychange', () => {
+          visible = !document.hidden;
+          if (!videoOk) return;
+          if (visible && !reduce) video.play().catch(() => {}); else video.pause();
+        });
+
+        function draw(t = 0) {
+          let el = null, ew = 0, eh = 0, still = false;
+          if (videoOk && current && current.video && video.readyState >= 2 && video.videoWidth) { el = video; ew = video.videoWidth; eh = video.videoHeight; }
+          else if (current) { const im = poster(current); if (im.complete && im.naturalWidth) { el = im; ew = im.naturalWidth; eh = im.naturalHeight; still = true; } }
+          if (!el) return;
+          // a still has no motion of its own: drift slowly across it and glitch more often so it never freezes
+          const move = still && !reduce;
+          const zoom = move ? 1.1 + 0.04 * Math.sin(t / 5200) : 1;
+          const s = Math.max(W / ew, H / eh) * zoom, dw = ew * s, dh = eh * s;
+          const panX = move ? Math.sin(t / 7300) * (dw - W) * 0.45 : 0;
+          const panY = move ? Math.cos(t / 6100) * (dh - H) * 0.45 : 0;
+          if (!render) { out.drawImage(el, (W - dw) / 2 + panX, (H - dh) / 2 + panY, dw, dh); return; }
+          if (!reduce && burst === 0 && Math.random() < (still ? 0.05 : 0.012)) burst = 4 + ((Math.random() * 5) | 0);
+          const g = burst > 0;
+          render(el, ew, eh, {
+            zoom, panX, panY,
+            split: g ? 2 + ((Math.random() * 6) | 0) : 1, burst: g,
+            roll: move ? ((t / 22) % (H + 40)) - 20 : null, // rolling tracking band on stills, like a worn tape
+            mono: true, bright: 0.72, contrast: 1.15, grain: reduce ? 0 : 18,
+          });
+          if (burst > 0) burst--;
+        }
+
+        function frame(t) {
+          requestAnimationFrame(frame);
+          if (!visible || t - last < 1000 / 24) return;
+          last = t;
+          draw(t);
+        }
+
+        if (reduce) {
+          videoOk = false; // still image only, no motion
+          load(local[0], false);
+          const im = poster(local[0]);
+          const once = () => draw();
+          if (im.complete) once(); else im.addEventListener('load', once, { once: true });
+        } else {
+          load(local[0], false);
+          cycle();
+          requestAnimationFrame(frame);
+        }
+      })();
+</script>
