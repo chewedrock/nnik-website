@@ -144,7 +144,8 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
       .wall .card-title, .wall .card-sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
       .wall-hint { display: flex; justify-content: space-between; gap: 16px; margin-top: 18px; }
       .wall-hint .br { color: var(--accent); font-weight: 700; margin: 0 .35em; }
-      .wall:not(.is-live) + .wall-hint .wall-how { visibility: hidden; }
+      .wall:not(.is-live) + .wall-hint .wall-how, .wall.is-static + .wall-hint .wall-how { visibility: hidden; }
+      .wall.is-static { cursor: default; touch-action: auto; }
 
       /* filters sit top left, in the nav's mono style; the chosen one gets the green brackets */
       .topbar { justify-content: space-between; align-items: baseline; gap: 18px; }
@@ -1048,7 +1049,7 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
         const pool = Array.from(wall.querySelectorAll('.project-card')).sort((a, b) => order.get(a.dataset.id) - order.get(b.dataset.id));
         const mod = (a, n) => ((a % n) + n) % n;
         let rows = [];            // [{ el, set, w, items: [{ card, left, width }] }]
-        let x = 0, v = 0, raf = 0, filter = '';
+        let x = 0, v = 0, raf = 0, filter = '', isStatic = false;
         let hovered = null, centred = null;
         let drag = null, moved = 0;
         const wallDragging = () => !!(drag && drag.on);
@@ -1079,26 +1080,38 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
         const hintEl = document.querySelector('.wall-hint');
         function fit() {
           wall.style.removeProperty('--th');
-          const thumb = wall.querySelector('.wall-row:not([hidden]) .thumb');
-          if (!thumb || !hintEl) return;
-          const th = thumb.getBoundingClientRect().height;
-          const bottom = hintEl.getBoundingClientRect().bottom + scrollY;
-          const spill = bottom + 20 - innerHeight;
-          if (spill > 0) wall.style.setProperty('--th', Math.max(96, Math.floor(th - spill / 2)) + 'px');
+          const card = wall.querySelector('.wall-row:not([hidden]) .card');
+          if (!card || !hintEl) return;
+          const th = card.querySelector('.thumb').getBoundingClientRect().height;
+          const textH = card.getBoundingClientRect().height - th;          // title + subtitle under each tile
+          const gap = parseFloat(getComputedStyle(wall.querySelector('.wall-rows')).rowGap) || 22;
+          const hintH = hintEl.getBoundingClientRect().height + parseFloat(getComputedStyle(hintEl).marginTop);
+          const top = wall.getBoundingClientRect().top + scrollY;
+          // always sized for two rows, so a filter showing one row keeps the same tile size
+          const room = Math.floor((innerHeight - 20 - top - 2 * textH - gap - hintH) / 2);
+          if (room < th) wall.style.setProperty('--th', Math.max(96, room) + 'px');
         }
 
         function build() {
           fit();
           if (centred) { centred._stop(); centred = null; }
           const list = pool.filter((c) => !filter || c.dataset.f === filter);
-          const sets = [list.filter((_, i) => i % 2 === 0), list.filter((_, i) => i % 2 === 1)];
+          let sets = [list.filter((_, i) => i % 2 === 0), list.filter((_, i) => i % 2 === 1)];
+          // too few works to fill the screen: show each once, standing still, no loop (Nik's rule)
+          const avail = innerWidth - 2 * pad();
+          const widthOf = (set, el) => { el.replaceChildren(...set); return el.scrollWidth; };
+          rowEls.forEach((el) => { el.hidden = false; });
+          isStatic = false;
+          if (widthOf(list, rowEls[0]) <= avail) { sets = [list, []]; isStatic = true; }
+          else if (widthOf(sets[0], rowEls[0]) <= avail && widthOf(sets[1], rowEls[1]) <= avail) isStatic = true;
+          wall.classList.toggle('is-static', isStatic);
           rows = rowEls.map((el, r) => {
             el.replaceChildren(...sets[r]);
             el.hidden = !sets[r].length;
             if (!sets[r].length) return null;
             const w = el.scrollWidth + parseFloat(getComputedStyle(el).columnGap || 14);
-            // enough copies to cover the screen at every offset
-            const copies = Math.ceil(innerWidth / w) + 1;
+            // enough copies to cover the screen at every offset (none when the works stand still)
+            const copies = isStatic ? 0 : Math.ceil(innerWidth / w) + 1;
             for (let k = 0; k < copies; k++) sets[r].forEach((c) => el.appendChild(cleanClone(c)));
             return { el, r, w };
           }).filter(Boolean);
@@ -1110,7 +1123,7 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
         }
 
         // row 0 moves left as x grows, row 1 moves right; both wrap every set width
-        const offset = (row) => (row.r === 0 ? -mod(x, row.w) : mod(x, row.w) - row.w) + pad();
+        const offset = (row) => isStatic ? pad() : (row.r === 0 ? -mod(x, row.w) : mod(x, row.w) - row.w) + pad();
         function place() {
           rows.forEach((row) => { row.off = offset(row); row.el.style.transform = `translate3d(${row.off.toFixed(1)}px,0,0)`; });
           centreUpdate();
@@ -1124,7 +1137,13 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
           if (!row) return;
           const mid = innerWidth / 2;
           let hit = null;
-          for (const it of row.items) { const l = row.off + it.left; if (l <= mid && l + it.width >= mid) { hit = it.card; break; } }
+          let best = Infinity;
+          for (const it of row.items) {
+            const l = row.off + it.left;
+            if (l <= mid && l + it.width >= mid) { hit = it.card; break; }
+            const dist = Math.abs(l + it.width / 2 - mid);
+            if (isStatic && dist < best) { best = dist; hit = it.card; }
+          }
           if (hit === centred && !force) return;
           if (centred && centred !== hit) centred._stop();
           centred = hit;
@@ -1143,7 +1162,7 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
 
         wall.addEventListener('wheel', (e) => {
           const d = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
-          if (!d) return;
+          if (!d || isStatic) return;
           e.preventDefault();
           const px = e.deltaMode === 1 ? d * 32 : d;
           if (reduceMotion) { x += px; place(); return; }
@@ -1151,7 +1170,7 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
         }, { passive: false });
 
         wall.addEventListener('pointerdown', (e) => {
-          if (e.button !== 0) return;
+          if (e.button !== 0 || isStatic) return;
           drag = { id: e.pointerId, x0: e.clientX, y0: e.clientY, last: e.clientX, t: performance.now(), on: false, vx: 0 };
           moved = 0; v = 0;
         });
@@ -1188,7 +1207,7 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
         wall.addEventListener('focusin', (e) => {
           const card = e.target.closest && e.target.closest('.project-card');
           const row = card && rows.find((r) => r.el === card.parentElement);
-          if (!row) return;
+          if (!row || isStatic) return;
           const it = row.items.find((i) => i.card === card);
           const want = innerWidth / 2 - it.left - it.width / 2 - pad();
           const off = Math.max(-row.w + 1, Math.min(0, want));
@@ -1197,7 +1216,7 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
           place();
         });
         wall.addEventListener('keydown', (e) => {
-          if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+          if (isStatic || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return;
           e.preventDefault();
           x += (e.key === 'ArrowRight' ? 1 : -1) * Math.min(420, innerWidth * 0.4);
           place();
