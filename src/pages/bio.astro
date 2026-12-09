@@ -19,8 +19,15 @@ const bio = [
 const experience = [
   { role: "Spatial audio & sound design", place: "12 Hz Sound Laboratories, Bangalore", note: "multi-channel sound systems, binaural productions, sound design and operation for touring theatre and dance", year: "2013–now" },
   { role: "Sound technician, head sound & light technician", place: "Royal Caribbean International", note: "Icon, Quantum, Explorer and Serenade of the Seas", year: "2023–2025" },
-  { role: "Recording engineer", place: "Basement Tapes Recording Studios, Bangalore", note: "", year: "2012–2017" },
-  { role: "Sound designer & engineer", place: "Freelance", note: "", year: "2009–2014" },
+  { role: "Chief recording engineer", place: "Basement Tapes Studios, Bangalore (Lucky Ali, Low Rhyders, Pralayh, Until We Last, King Jassim)", note: "", year: "2011–2017" },
+  { role: "Freelance mix engineer", place: "CounterCulture, Opus and other venues, Bangalore", note: "", year: "2012–now" },
+  { role: "Sound design & FOH mix", place: "Attakkalari community", note: "", year: "2013" },
+  { role: "Foley, sound design & mix", place: "Ramta Jogi pilot, dir. Swaroop Kanchi", note: "", year: "2013" },
+  { role: "Location sound recordist", place: "Himalayan documentary, dir. Swaroop Kanchi", note: "", year: "2011–2012" },
+  { role: "FOH mix engineer", place: "Advaita (Delhi), live in Bangalore", note: "", year: "2011" },
+  { role: "FOH mix engineer", place: "Pralayh, Bangalore", note: "", year: "2010–2012" },
+  { role: "Location recording", place: "Prapaatha, Kannada feature film, dir. Suchendra Prasad", note: "", year: "2009–2010" },
+  { role: "Foley & sound design", place: "Bangaloored, feature film, dir. Swaroop Kanchi", note: "", year: "2009" },
 ];
 
 // selected works from the CV: [title, role · with, year]
@@ -37,11 +44,15 @@ const works = [
 // [festival, country code, optional year]: with a year it sorts newest first
 const festivals = []; // e.g. ["Festival name", "DE", "2025"]; old undated festivals removed at Nik's ask
 
-// teaching (no years in the CV) + trainings & qualifications
+// teaching (no years in the CV)
 const workshops = [
-  { title: "Guest faculty, theatrical sound design", from: "National School of Drama, New Delhi", teaching: true },
-  { title: "Guest lecture, theatrical sound design", from: "The Drama School Mumbai", teaching: true },
-  { title: "Guest lecture, immersive sound design webinar", from: "New York University Abu Dhabi", teaching: true },
+  { title: "Guest faculty, theatrical sound design", from: "National School of Drama, New Delhi" },
+  { title: "Guest lecture, theatrical sound design", from: "The Drama School Mumbai" },
+  { title: "Guest lecture, immersive sound design webinar", from: "New York University Abu Dhabi" },
+];
+
+// certifications & trainings: newest first, undated ones last
+const certifications = [
   { title: "Dante Domain Manager Administrator, Dante Level 3", from: "Audinate", year: "2025" },
   { title: "Wireless Workbench 7, Axient Digital", from: "Shure", year: "2023–2024" },
   { title: "Installed Audio, Cabling and Audio Essentials", from: "HARMAN", year: "2024" },
@@ -62,8 +73,7 @@ const byYear = (a, b) => {
 const newestFirst = (list) => list.map((x, i) => ({ x, i })).sort((p, q) => byYear(p.x, q.x) || p.i - q.i).map((p) => p.x);
 const sortedAwards = newestFirst(awards);
 const sortedExperience = newestFirst(experience);
-// teaching first, then trainings newest first (undated trainings last)
-const sortedWorkshops = [...workshops.filter((w) => w.teaching), ...newestFirst(workshops.filter((w) => !w.teaching))];
+const sortedCertifications = newestFirst(certifications);
 const sortedWorks = newestFirst(works.map(([t, e, year]) => ({ t, e, year })));
 const sortedFestivals = newestFirst(festivals.map(([name, country, year]) => ({ name, country, year })));
 
@@ -87,7 +97,8 @@ const sections = [
   { id: "experience", title: "Experience", rows: sortedExperience.map((e) => ({ t: e.role, e: e.place, y: e.year })) },
   { id: "awards", title: "Awards & grants", rows: sortedAwards.map((a) => ({ t: a.title, e: a.event, y: a.year })) },
   { id: "exhibitions", title: "Theatre, exhibitions & festivals", rows: [...sortedWorks.map((w) => { const [role, withWho] = w.e.split(" · "); return { t: `${role}, ${w.t}`, e: withWho, y: w.year }; }), ...sortedFestivals.map((f) => ({ t: f.name, cc: f.country, y: f.year ?? "" }))] },
-  { id: "workshops", title: "Workshops & seminars", rows: sortedWorkshops.map((c) => ({ t: c.title, e: c.from, y: c.year ?? "" })) },
+  { id: "workshops", title: "Workshops & seminars", rows: workshops.map((c) => ({ t: c.title, e: c.from, y: "" })) },
+  { id: "certifications", title: "Certifications", rows: sortedCertifications.map((c) => ({ t: c.title, e: c.from, y: c.year ?? "" })) },
   { id: "press", title: "Press", rows: sortedPress.map((p) => ({ t: p.title, e: p.outlet, y: p.year, href: p.href })) },
 ].filter((sec) => sec.rows.length);
 
