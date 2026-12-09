@@ -149,6 +149,9 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
       .wall .thumb { aspect-ratio: auto; height: calc(var(--th) * var(--sz, 1)); }
       .wall .card-text { min-width: 0; }
       .wall .card-title, .wall .card-sub { overflow-wrap: anywhere; }
+      .wall .card { gap: 8px; }
+      .wall .card-title { font-size: 16px; line-height: 1.2; }
+      .wall .card-sub { font-size: 12px; line-height: 1.4; margin-top: 2px; }
       /* titles and subtitles wrap instead of getting cut; the script leaves room for the tallest text in each row */
       
       .wall-hint { display: flex; justify-content: space-between; gap: 16px; margin-top: 18px; }
@@ -439,6 +442,8 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
         .wall-rows { gap: 18px; }
         .wall-row { gap: 10px; }
         .card-title { font-size: 17px; }
+        .wall .card-title { font-size: 14px; }
+        .wall .card-sub { font-size: 11px; }
         footer { flex-direction: column; }
         .modal-content { padding: 24px 20px; }
         .modal-header { padding-right: 0; margin-top: 36px; }
