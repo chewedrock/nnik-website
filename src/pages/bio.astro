@@ -97,8 +97,9 @@ const sections = [
 const photos = [
   { src: "/media/about/field-recording.webp?v=3", alt: "Nikhil Nagaraj field recording with a parabolic microphone in the mountains", w: 600, h: 800, focus: "55% 70%" },
   { src: "/media/about/at-the-console.webp?v=3", alt: "Nikhil Nagaraj mixing a show at a DiGiCo console", w: 1000, h: 563, focus: "72% 50%" },
+  { src: "/media/about/performance-silhouette.webp", alt: "Nikhil Nagaraj in silhouette performing in front of a projected pattern", w: 600, h: 1068, focus: "50% 34%" },
   { src: "/media/about/stream-recording.webp?v=2", alt: "Nikhil Nagaraj recording by a stream with a microphone on a tripod", w: 520, h: 650, focus: "65% 55%" },
-  { src: "/media/about/quarry.webp?v=2", alt: "Nikhil Nagaraj holding a shotgun microphone above a quarry lake", w: 600, h: 585, focus: "55% 50%" },
+  { src: "/media/about/quarry.webp?v=2", alt: "Nikhil Nagaraj holding a shotgun microphone above a quarry lake", w: 600, h: 585, focus: "55% 30%" },
 ];
 const portrait = "/media/about/nikhil-nagaraj.webp?v=3";
 // photo grid: even square tiles, two per row; focus = where the subject sits, so it stays in frame
@@ -269,14 +270,20 @@ const portrait = "/media/about/nikhil-nagaraj.webp?v=3";
   .frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1) contrast(1.1) brightness(0.9); }
   .frame::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(to bottom, rgba(0,0,0,.35) 0 1px, transparent 1px 3px); }
 
-  /* small tiles: 3 per row on desktop (4 once there are 4+ photos), 2 per row on phones; new photos keep filling rows */
-  /* lists and photos side by side, equal weight; photos uncropped */
+  /* lists and photos side by side, equal weight; even square tiles, 2 per row (3 on desktop at 7+ photos) */
   .work { margin-top: 64px; display: grid; grid-template-columns: minmax(0, 1fr) clamp(320px, 42vw, 520px); gap: clamp(32px, 5vw, 72px); align-items: start; }
   .mosaic { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding-top: 8px; }
   .shot { position: relative; margin: 0; overflow: hidden; background: var(--surface); aspect-ratio: 1 / 1; }
   .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1) contrast(1.05); }
   .shot::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(to bottom, rgba(0,0,0,.28) 0 1px, transparent 1px 3px); }
-  @media (min-width: 861px) { .mosaic:has(> .shot:nth-child(7)) { grid-template-columns: repeat(3, 1fr); } }
+  /* no gaps, whatever the count: a photo left alone in the last row stretches wide to fill it */
+  .shot:last-child:nth-child(odd) { grid-column: span 2; aspect-ratio: 2 / 1; }
+  @media (min-width: 861px) {
+    .mosaic:has(> .shot:nth-child(7)) { grid-template-columns: repeat(3, 1fr); }
+    .mosaic:has(> .shot:nth-child(7)) > .shot:last-child { grid-column: auto; aspect-ratio: 1 / 1; }
+    .mosaic:has(> .shot:nth-child(7)) > .shot:last-child:nth-child(3n+2) { grid-column: span 2; aspect-ratio: 2 / 1; }
+    .mosaic:has(> .shot:nth-child(7)) > .shot:last-child:nth-child(3n+1) { grid-column: span 3; aspect-ratio: 3 / 1; }
+  }
   @media (max-width: 860px) { .work { grid-template-columns: 1fr; } .mosaic { order: -1; } }
   @media (max-width: 640px) { .mosaic { gap: 8px; } }
   /* +/− sections: year · role / place, one line each */
