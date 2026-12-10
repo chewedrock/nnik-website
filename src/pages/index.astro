@@ -1012,6 +1012,8 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
           if (cursor) cursor.classList.remove('is-on');
           openModal(data);
           document.title = `${data.title.toLowerCase()} · nikhil nagaraj`;
+          // count each opened project as a visit to its own page in Vercel Analytics
+          if (window.va) window.va('pageview', { route: '/works/[slug]', path: `/works/${id}` });
         }
         addEventListener('popstate', (e) => {
           const id = e.state && e.state.nnProject;
