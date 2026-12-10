@@ -19,7 +19,9 @@ const tileStyle = (id, i) => {
   let sz = SIZES[(h + i * 3) % SIZES.length], ar = RATIOS[(h >>> 8) % RATIOS.length];
   // a small size on a narrow shape is easy to miss: stand it full height and a little wider
   if (sz * sz * ar < 0.6) { sz = 1; ar = +(ar * 1.25).toFixed(2); }
-  ({ sz = sz, ar = ar } = SHAPE[id] || {});
+  if (SHAPE[id]) ({ sz, ar } = SHAPE[id]);
+  // the posters are landscape photos: never crop them narrower than 0.9 wide, so the picture keeps its framing
+  ar = Math.max(ar, 0.9);
   return `--sz:${sz};--ar:${ar}`;
 };
 const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filter((_, i) => i % 2 === 1)];
@@ -203,6 +205,7 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
         width: 100%;
         height: 100%;
         object-fit: cover;
+        object-position: var(--focus, 50% 50%);   /* per-work focus point (focus in its json) keeps the subject in frame when cropped */
         display: block;
       }
 
@@ -381,9 +384,10 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
       .modal-photos button::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0 1px, transparent 1px 3px); opacity: 0; transition: opacity .3s ease; }
       .modal-photos button:hover img, .modal-photos button:focus-visible img { filter: none; transform: scale(1.03); }
       /* scroll layers: photo tiles drift at different speeds, the image inside moves against its frame */
+      /* the drift (translate) follows the scroll frame by frame with no easing, so it never lags; only the hover zoom (scale) eases */
       .modal-photos.is-depth button { transform: translate3d(0, var(--ty, 0px), 0); will-change: transform; }
-      .modal-photos.is-depth img { transform: translate3d(0, var(--py, 0px), 0) scale(1.14); transition: filter 0.4s ease; }
-      .modal-photos.is-depth button:hover img, .modal-photos.is-depth button:focus-visible img { transform: translate3d(0, var(--py, 0px), 0) scale(1.17); }
+      .modal-photos.is-depth img { transform: none; translate: 0 var(--py, 0px); scale: 1.14; will-change: translate; transition: filter 0.4s ease, scale 0.6s ease; }
+      .modal-photos.is-depth button:hover img, .modal-photos.is-depth button:focus-visible img { transform: none; scale: 1.17; }
       .modal-photos button:hover::after, .modal-photos button:focus-visible::after { opacity: 1; }
 
       .lightbox { position: fixed; inset: 0; z-index: 200; background: rgba(6,6,6,.96); display: flex; align-items: center; justify-content: center; padding: 56px 72px; }
@@ -456,6 +460,8 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
         .wall .card-sub { font-size: 11px; }
         footer { flex-direction: column; }
         .modal-content { padding: 24px 20px; }
+        /* phones: a live blur behind a scrolling full-screen panel costs frames; a slightly denser tint instead */
+        body.modal-open .modal-content { background: rgba(12, 12, 12, 0.9); -webkit-backdrop-filter: none; backdrop-filter: none; }
         .modal-header { padding-right: 0; margin-top: 36px; }
         .modal-title { font-size: 28px; }
       }
@@ -506,7 +512,7 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
                 data-id={item.id}
                 data-f={item.filter}
                 aria-label={`${item.title}, ${item.year}. Open project details`}>
-                <div class="thumb">
+                <div class="thumb" style={item.focus ? `--focus:${item.focus}` : undefined}>
                   {item.poster ? (
                     <img src={item.poster} alt="" width="640" height="420" loading={sortedProjects.indexOf(item) < 6 ? 'eager' : 'lazy'} fetchpriority={sortedProjects.indexOf(item) === 0 ? 'high' : undefined} decoding="async" draggable="false" />
                   ) : (
@@ -606,6 +612,7 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
           // ---------- glitch layer: applies to any poster image or clip by default ----------
           const still = thumb.querySelector('img');
           let gRaf = 0, gLast = 0, gBurst = 0;
+          const focus = (thumb.style.getPropertyValue('--focus') || '50% 50%').trim().split(/\s+/).map((v) => parseFloat(v) / 100);
           function glitchSource() {
             if (video.src && !video.paused && video.readyState >= 2 && video.videoWidth) return [video, video.videoWidth, video.videoHeight];
             if (still && still.complete && still.naturalWidth) return [still, still.naturalWidth, still.naturalHeight];
@@ -618,7 +625,7 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
             const src = glitchSource();
             if (!src) return;
             if (gBurst === 0 && Math.random() < 0.06) gBurst = 3 + ((Math.random() * 6) | 0);
-            const ok = thumbGL.render(src[0], src[1], src[2], { split: gBurst > 0 ? 3 + ((Math.random() * 8) | 0) : 1, burst: gBurst > 0, grain: 22, dim: 0.78 });
+            const ok = thumbGL.render(src[0], src[1], src[2], { fx: focus[0], fy: focus[1], split: gBurst > 0 ? 3 + ((Math.random() * 8) | 0) : 1, burst: gBurst > 0, grain: 22, dim: 0.78 });
             if (gBurst > 0) gBurst--;
             if (ok && !card.classList.contains('is-glitch')) card.classList.add('is-glitch');
           }
@@ -629,6 +636,11 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
               thumb.insertBefore(thumbGL.canvas, chip);
             }
             thumbGL.owner = glitchStop;
+            // the glitch canvas takes this tile's shape, so the picture is cropped like the still, never squeezed
+            const box = thumb.getBoundingClientRect();
+            const ar = box.width && box.height ? box.width / box.height : 1.6;
+            const cw = Math.round(Math.sqrt(52000 * ar)), ch = Math.round(cw / ar);   // ~52k pixels, same cost as before
+            if (thumbGL.canvas.width !== cw || thumbGL.canvas.height !== ch) { thumbGL.canvas.width = cw; thumbGL.canvas.height = ch; }
             gBurst = 6;
             cancelAnimationFrame(gRaf);
             gRaf = requestAnimationFrame(glitchFrame);
@@ -760,24 +772,41 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
         const depthBox = modal.querySelector('.modal-content');
         const depthGrid = document.getElementById('modalPhotos');
         const SPEEDS = [0.1, -0.07, 0.14, -0.05, 0.08, -0.11];
-        let depthTiles = [], depthQueued = false;
+        // each tile's resting place is measured once (and again when the layout changes), never while it moves,
+        // so a frame only does arithmetic and writes two numbers per photo: no layout reads, no feedback, no stutter
+        let depthTiles = [], depthQueued = false, depthDirty = true;
+        const clamp = (v, m) => Math.max(-m, Math.min(m, v));
+        const depthMeasure = () => {
+          const top = depthBox.getBoundingClientRect().top - depthBox.scrollTop;
+          depthTiles.forEach((t) => {
+            const r = t.el.getBoundingClientRect();
+            t.y = r.top - top - t.ty + r.height / 2;   // centre in the scrolled content, without its current drift
+            t.h = r.height;
+          });
+          depthDirty = false;
+        };
         const depthFrame = () => {
           depthQueued = false;
-          const mid = depthBox.clientHeight / 2, top = depthBox.getBoundingClientRect().top;
-          depthTiles.forEach((b, i) => {
-            const r = b.getBoundingClientRect();
-            const off = r.top - top + r.height / 2 - mid;
-            if (Math.abs(off) > depthBox.clientHeight * 1.5) return;
-            const clamp = (v, m) => Math.max(-m, Math.min(m, v));
-            b.style.setProperty('--ty', clamp(off * SPEEDS[i % SPEEDS.length], 56).toFixed(1) + 'px');
-            b.style.setProperty('--py', clamp(off * -0.09, r.height * 0.06).toFixed(1) + 'px');
+          if (depthDirty) depthMeasure();
+          const view = depthBox.clientHeight, centre = depthBox.scrollTop + view / 2;
+          depthTiles.forEach((t, i) => {
+            const off = t.y - centre;
+            if (Math.abs(off) > view * 1.5) return;
+            const ty = clamp(off * SPEEDS[i % SPEEDS.length], 56), py = clamp(off * -0.09, t.h * 0.06);
+            if (Math.abs(ty - t.ty) < 0.1 && Math.abs(py - t.py) < 0.1) return;
+            t.ty = ty; t.py = py;
+            t.el.style.setProperty('--ty', ty.toFixed(1) + 'px');
+            t.el.style.setProperty('--py', py.toFixed(1) + 'px');
           });
         };
         const depthTick = () => { if (!depthQueued) { depthQueued = true; requestAnimationFrame(depthFrame); } };
+        const depthReset = () => { depthDirty = true; depthTick(); };
         if (!reduceMotion && depthBox && depthGrid) {
           depthGrid.classList.add('is-depth');
           depthBox.addEventListener('scroll', depthTick, { passive: true });
-          addEventListener('resize', depthTick, { passive: true });
+          addEventListener('resize', depthReset, { passive: true });
+          // text above the photos can change height (players loading, fonts): re-measure then
+          if ('ResizeObserver' in window) new ResizeObserver(depthReset).observe(depthBox.firstElementChild || depthBox);
         }
 
         function openModal(data) {
@@ -855,7 +884,7 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
             return b;
           }));
           photosSec.hidden = gal.length === 0;
-          if (depthGrid.classList.contains('is-depth')) { depthTiles = Array.from(photos.children); depthTick(); }
+          if (depthGrid.classList.contains('is-depth')) { depthTiles = Array.from(photos.children, (el) => ({ el, ty: 0, py: 0, y: 0, h: 0 })); depthReset(); }
           const audSec = document.getElementById('modalAudioSection');
           const aud = document.getElementById('modalAudio');
           if (data.spotifyShow || (data.episodes && data.episodes.length) || (data.tracks && data.tracks.length)) {
