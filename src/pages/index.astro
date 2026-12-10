@@ -11,9 +11,15 @@ const filters = FILTERS.map((f) => ({ f, n: sortedProjects.filter((p) => p.filte
 // thumbnail shapes cycle so the wall reads as a loose archive, not a strict grid
 // every work gets its own size and shape on the wall, picked from its name so it stays the same between visits
 const hash = (str) => { let h = 2166136261; for (const ch of str) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
-const SIZES = [1, 0.86, 0.94, 0.89, 0.97, 0.84, 0.92];   // smallest tile is 84% of the largest (was 70%)
-const RATIOS = [0.8, 1.6, 1, 1.85, 0.86, 1.3, 1.5, 0.76];
-const tileStyle = (id, i) => { const h = hash(id); return `--sz:${SIZES[(h + i * 3) % SIZES.length]};--ar:${RATIOS[(h >>> 8) % RATIOS.length]}`; };
+const SIZES = [1, 0.74, 0.88, 0.78, 0.95, 0.7, 0.84];
+const RATIOS = [0.72, 1.6, 1, 1.85, 0.8, 1.3, 1.5, 0.66];
+// a small size landing on a narrow shape made a few works (if we vanish, eidgah, cities of io, once upon a time) easy to miss:
+// those alone stand full height and a little wider; every other tile keeps its size
+const tileStyle = (id, i) => {
+  const h = hash(id); let sz = SIZES[(h + i * 3) % SIZES.length], ar = RATIOS[(h >>> 8) % RATIOS.length];
+  if (sz * sz * ar < 0.6) { sz = 1; ar = +(ar * 1.25).toFixed(2); }
+  return `--sz:${sz};--ar:${ar}`;
+};
 const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filter((_, i) => i % 2 === 1)];
 ---
 
