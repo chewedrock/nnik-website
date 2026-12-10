@@ -1076,7 +1076,7 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
         const pool = Array.from(wall.querySelectorAll('.project-card')).sort((a, b) => order.get(a.dataset.id) - order.get(b.dataset.id));
         const mod = (a, n) => ((a % n) + n) % n;
         let rows = [];            // [{ el, set, w, items: [{ card, left, width }] }]
-        let x = 0, v = 0, raf = 0, filter = '', isStatic = false;
+        let x = 0, v = 0, raf = 0, filter = '', isStatic = false, isBounded = false, maxX = 0;
         let hovered = null, centred = null;
         let drag = null, moved = 0;
         const wallDragging = () => !!(drag && drag.on);
@@ -1149,16 +1149,20 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
           if (filter && widthOf(list, rowEls[0]) <= avail) { sets = [list, []]; isStatic = true; }
           else if (filter && widthOf(sets[0], rowEls[0]) <= avail && widthOf(sets[1], rowEls[1]) <= avail) isStatic = true;
           wall.classList.toggle('is-static', isStatic);
+          // a filter whose rows are narrower than the screen would show the same work twice if it looped:
+          // show each work once instead and let the rows slide only as far as their last work (Nik's rule: no repeats)
+          isBounded = !!filter && !isStatic && rowEls.some((el, r) => sets[r].length && widthOf(sets[r], el) < innerWidth);
           rows = rowEls.map((el, r) => {
             el.replaceChildren(...sets[r]);
             el.hidden = !sets[r].length;
             if (!sets[r].length) return null;
             const w = el.scrollWidth + parseFloat(getComputedStyle(el).columnGap || 14);
             // enough copies to cover the screen at every offset (none when the works stand still)
-            const copies = isStatic ? 0 : Math.ceil(innerWidth / w) + 1;
+            const copies = isStatic || isBounded ? 0 : Math.ceil(innerWidth / w) + 1;
             for (let k = 0; k < copies; k++) sets[r].forEach((c) => el.appendChild(cleanClone(c)));
-            return { el, r, w };
+            return { el, r, w, max: Math.max(0, el.scrollWidth - avail) };
           }).filter(Boolean);
+          maxX = isBounded ? Math.max(...rows.map((row) => row.max)) : 0;
           cards = rows.flatMap((row) => Array.from(row.el.children));
           cards.forEach(ready);
           rows.forEach((row) => { row.items = Array.from(row.el.children).map((card) => ({ card, left: card.offsetLeft, width: card.offsetWidth })); });
@@ -1169,8 +1173,10 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
         // row 0 moves left as x grows, row 1 moves right; both wrap every set width
         // same spots as before (first work lines up with the name at rest), but always kept within one set width left of the screen edge,
         // so a tile always fills the left edge too: the wall runs edge to edge on every screen
-        const offset = (row) => isStatic ? pad() : (row.r === 0 ? -mod(x - pad(), row.w) : mod(x + pad(), row.w) - row.w);
+        // bounded filters: both rows slide left together, each stopping once its last work is in view
+        const offset = (row) => isStatic ? pad() : isBounded ? pad() - Math.min(x, row.max) : (row.r === 0 ? -mod(x - pad(), row.w) : mod(x + pad(), row.w) - row.w);
         function place() {
+          if (isBounded && (x < 0 || x > maxX)) { x = Math.max(0, Math.min(maxX, x)); v = 0; }
           rows.forEach((row) => { row.off = offset(row); row.el.style.transform = `translate3d(${row.off.toFixed(1)}px,0,0)`; });
           centreUpdate();
         }
@@ -1255,6 +1261,7 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
           const row = card && rows.find((r) => r.el === card.parentElement);
           if (!row || isStatic) return;
           const it = row.items.find((i) => i.card === card);
+          if (isBounded) { x = it.left + it.width / 2 - (innerWidth / 2 - pad()); place(); return; }
           const want = innerWidth / 2 - it.left - it.width / 2 - pad();
           const off = Math.max(-row.w + 1, Math.min(0, want));
           // solve x for that offset in this row's direction
