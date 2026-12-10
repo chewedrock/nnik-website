@@ -1165,7 +1165,9 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
         }
 
         // row 0 moves left as x grows, row 1 moves right; both wrap every set width
-        const offset = (row) => isStatic ? pad() : (row.r === 0 ? -mod(x, row.w) : mod(x, row.w) - row.w) + pad();
+        // same spots as before (first work lines up with the name at rest), but always kept within one set width left of the screen edge,
+        // so a tile always fills the left edge too: the wall runs edge to edge on every screen
+        const offset = (row) => isStatic ? pad() : (row.r === 0 ? -mod(x - pad(), row.w) : mod(x + pad(), row.w) - row.w);
         function place() {
           rows.forEach((row) => { row.off = offset(row); row.el.style.transform = `translate3d(${row.off.toFixed(1)}px,0,0)`; });
           centreUpdate();
