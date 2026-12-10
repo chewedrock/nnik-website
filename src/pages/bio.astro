@@ -261,7 +261,7 @@ const FEATURED = 4;
     </footer>
 
 
-    <script is:inline>
+    <script>
       // collapsible sections with a mono [+] / [−] toggle; a link like /bio#awards opens that one
       const setOpen = (acc, open) => {
         const b = acc.querySelector('.acc-head');
@@ -425,7 +425,6 @@ const FEATURED = 4;
   .shot { all: unset; box-sizing: border-box; cursor: zoom-in; display: block; position: relative; margin: 0; overflow: hidden; background: var(--surface); aspect-ratio: 1 / 1; }
   .shot.extra { display: none; }
   .shot:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
-  .shot img { transition: transform .5s ease, scale .5s ease, opacity .6s ease; }
   .shot:hover img { transform: scale(1.03); }
   .mosaic.is-depth .shot { transform: translate3d(0, var(--ty, 0px), 0); will-change: transform; overflow: hidden; }
   /* the drift (translate) follows the scroll with no easing, so it never trails behind; only the hover zoom (scale) eases */
@@ -442,7 +441,7 @@ const FEATURED = 4;
   .shot .more { position: absolute; inset: 0; z-index: 1; display: flex; align-items: center; justify-content: center; background: rgba(8,8,8,.62); font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; color: var(--text); text-transform: lowercase; }
   .shot .more b { color: var(--accent); font-weight: 700; margin: 0 .35em; }
   .shot:hover .more { background: rgba(8,8,8,.5); }
-  .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1) contrast(1.05); }
+  .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1) contrast(1.05); transition: transform .4s ease, scale .4s ease, opacity .4s ease; }
   .shot::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(to bottom, rgba(0,0,0,.28) 0 1px, transparent 1px 3px); }
   /* no gaps, whatever the count: a photo left alone in the last row stretches wide to fill it */
   .shot:last-child:nth-child(odd) { grid-column: span 2; aspect-ratio: 2 / 1; }
@@ -483,7 +482,7 @@ const FEATURED = 4;
   .list .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .list .sep { color: var(--accent); font-family: var(--mono); font-size: 12px; padding: 0 0.5em; }
   .list a { color: inherit; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
-  .acc-body { padding: 14px 0 36px; animation: accin .35s ease both; }
+  .acc-body { padding: 14px 0 36px; animation: accin .25s ease both; }
   @keyframes accin { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 
   footer { display: flex; justify-content: space-between; gap: 12px; margin-top: 72px; padding-top: 14px; }

@@ -90,35 +90,18 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
         color: var(--muted);
       }
 
-      .topbar {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding-bottom: 16px;
-      }
+      .topbar { display: flex; justify-content: space-between; align-items: baseline; gap: 18px; padding-bottom: 16px; }
       .topbar nav { display: flex; gap: 28px; }
       .topbar nav a { color: var(--text); }
       .topbar nav a.active { color: var(--accent); }
 
-      .name {
-        margin-top: clamp(32px, 4.5vw, 56px);
-        font-size: clamp(36px, 4.4vw, 60px);
-        line-height: 0.95;
-        font-weight: 800;
-        letter-spacing: -0.035em;
-      }
+      .name { font-size: 1em; line-height: 0.95; font-weight: 800; letter-spacing: -0.035em; }
       .name .br { color: var(--accent); }
       .name .br:first-child { margin-right: 0.14em; }
       .name .br:last-child { margin-left: 0.14em; }
       /* logo lockup: name with a spaced mono line under it, right-aligned (nik's sticker) */
       .logo { display: inline-flex; flex-direction: column; align-items: flex-end; font-size: clamp(36px, 4.4vw, 60px); margin: clamp(32px, 4.5vw, 56px) 0 clamp(24px, 3vw, 40px); }
-      .logo .name { margin-top: 0; font-size: 1em; }
       .logo-sub { margin: 0.58em -0.32em 0 0; font-size: max(11px, 0.3em); font-weight: 400; letter-spacing: 0.32em; line-height: 1; color: #8a8a8a; }
-
-
-
-
-      /* ---------- glitch backdrop (after susana moyaho; full-bleed video like felix; grid stays clean like schubert) ---------- */
 
       /* ---------- the wall: two rows that slide sideways in opposite directions and loop (after julian charrière) ---------- */
       html { overflow-x: clip; }   /* only the window clips, so the wall runs edge to edge on wide screens too */
@@ -148,9 +131,6 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
       .wall .thumb { aspect-ratio: auto; height: calc(var(--th) * var(--sz, 1)); }
       .wall .card-text { min-width: 0; }
       .wall .card-title, .wall .card-sub { overflow-wrap: anywhere; }
-      .wall .card { gap: 8px; }
-      .wall .card-title { font-size: 16px; line-height: 1.2; }
-      .wall .card-sub { font-size: 12px; line-height: 1.4; margin-top: 2px; }
       /* titles and subtitles wrap instead of getting cut; the script leaves room for the tallest text in each row */
       .wall-hint { display: flex; justify-content: flex-end; gap: 16px; margin-top: 18px; }
       @media (max-height: 600px) { .wall-hint { display: none; } } /* very short phones: the hint gives its line to the works */
@@ -159,7 +139,6 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
       .wall.is-static { cursor: default; touch-action: auto; }
 
       /* filters sit top left, in the nav's mono style; the chosen one gets the green brackets */
-      .topbar { justify-content: space-between; align-items: baseline; gap: 18px; }
       .filters { display: flex; flex-wrap: wrap; gap: 4px 16px; }
       .flt { background: none; border: 0; padding: 0; cursor: pointer; font: inherit; letter-spacing: inherit; color: var(--muted); }
       .flt .br { color: transparent; font-weight: 700; margin: 0 .2em; transition: color .2s ease; }
@@ -168,23 +147,17 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
       .flt.is-on { color: var(--text); }
       .flt.is-on .br { color: var(--accent); }
 
-      .card {
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-        cursor: none;
-        perspective: 900px;
-      }
+      .card { display: flex; flex-direction: column; gap: 8px; cursor: none; perspective: 900px; }
 
       .thumb {
         position: relative;
         aspect-ratio: 16 / 10;
         overflow: hidden;
         background: var(--surface);
-        transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-        transition: transform 0.4s ease-out;
-        will-change: transform;
+        transition: transform 0.3s ease-out;
       }
+      /* the tilt (and its GPU layer) exists only on the active tile, not on the dozens of tiles in the loop */
+      .card.is-active .thumb { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); will-change: transform; }
 
       .thumb img,
       .thumb video {
@@ -200,13 +173,13 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
       .thumb img {
         filter: grayscale(1) contrast(1.1) brightness(0.9);
         transform: scale(1.001);
-        transition: filter 0.4s ease, transform 0.6s ease;
+        transition: filter 0.25s ease, transform 0.45s ease;
       }
 
       .thumb video {
         opacity: 0;
         transform: scale(1.04);
-        transition: opacity 0.35s ease, transform 0.6s ease;
+        transition: opacity 0.2s ease, transform 0.45s ease;
       }
 
       .card.is-active .thumb { transition: transform 0.08s linear; }
@@ -216,7 +189,7 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
       /* every thumbnail (still or clip) is redrawn through a glitch layer on hover */
       .thumb canvas.thumb-glitch {
         position: absolute; inset: 0; width: 100%; height: 100%; display: block;
-        opacity: 0; transform: scale(1.04); transition: opacity 0.25s ease;
+        opacity: 0; transform: scale(1.04); transition: opacity 0.12s ease;
         image-rendering: pixelated;
       }
       .card.is-glitch .thumb canvas.thumb-glitch { opacity: 1; }
@@ -229,7 +202,7 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
         pointer-events: none;
         background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.16), transparent 45%);
         opacity: 0;
-        transition: opacity 0.3s ease;
+        transition: opacity 0.2s ease;
       }
       .card.is-active .thumb::after { opacity: 1; }
 
@@ -265,8 +238,8 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
       }
 
 
-      .card-title { font-size: 19px; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; transition: color 0.2s ease; }
-      .card-sub { font-size: 13px; line-height: 1.45; color: var(--muted); margin-top: 3px; }
+      .card-title { font-size: 16px; font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; transition: color 0.2s ease; }
+      .card-sub { font-size: 12px; line-height: 1.4; color: var(--muted); margin-top: 2px; }
       .card.is-active .card-title { color: var(--accent); }
 
       /* label that follows the pointer over a thumbnail */
@@ -348,7 +321,7 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
       .modal-video { position: relative; aspect-ratio: 16 / 9; background: #000; margin-bottom: 8px; }
       .modal-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
       .yt-cover { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: #000; cursor: pointer; overflow: hidden; }
-      .yt-cover img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1) contrast(1.1) brightness(.7); transition: filter .4s ease, transform .6s ease; }
+      .yt-cover img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1) contrast(1.1) brightness(.7); transition: filter .25s ease, transform .45s ease; }
       .yt-cover::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(0,0,0,.22) 0 1px, transparent 1px 3px); pointer-events: none; }
       .yt-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 1; color: var(--text, #e8e6e1); font-size: 12px; padding: 8px 14px; background: rgba(12,12,12,.6); }
       .yt-play .br { color: var(--accent); font-weight: 700; margin: 0 .5em; }
@@ -360,13 +333,13 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
       .credit-line { display: block; }
       .credit-line + .credit-line { margin-top: 10px; }
       .modal-text a.ext, .performance-list a.ext { color: inherit; text-decoration: underline; text-decoration-color: #3a3a3a; text-underline-offset: 3px; transition: text-decoration-color .2s ease, color .2s ease; }
-      .modal-text a.ext:hover, .modal-text a.ext:focus-visible { color: var(--accent); text-decoration-color: var(--accent); }
+      .modal-text a.ext:hover, .modal-text a.ext:focus-visible, .performance-list a.ext:hover { color: var(--accent); text-decoration-color: var(--accent); }
       .credit-line .role { display: block; margin-bottom: 2px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; color: var(--muted); }
       /* photos: plain archive grid, b&w at rest, colour on hover (like the thumbnails) */
       .modal-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
       .modal-photos button { position: relative; display: block; padding: 0; border: 0; background: #000; cursor: zoom-in; overflow: hidden; }
       .modal-photos button.wide { grid-column: 1 / -1; }
-      .modal-photos img { display: block; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.1) brightness(0.85); transition: filter 0.4s ease, transform 0.6s ease; }
+      .modal-photos img { display: block; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.1) brightness(0.85); transition: filter 0.25s ease, transform 0.45s ease; }
       .modal-photos button:not(.wide) img { aspect-ratio: 2 / 3; }
       .modal-photos button.land img { aspect-ratio: 3 / 2; }
       .modal-photos button::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0 1px, transparent 1px 3px); opacity: 0; transition: opacity .3s ease; }
@@ -374,7 +347,7 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
       /* scroll layers: photo tiles drift at different speeds, the image inside moves against its frame */
       /* the drift (translate) follows the scroll frame by frame with no easing, so it never lags; only the hover zoom (scale) eases */
       .modal-photos.is-depth button { transform: translate3d(0, var(--ty, 0px), 0); will-change: transform; }
-      .modal-photos.is-depth img { transform: none; translate: 0 var(--py, 0px); scale: 1.14; will-change: translate; transition: filter 0.4s ease, scale 0.6s ease; }
+      .modal-photos.is-depth img { transform: none; translate: 0 var(--py, 0px); scale: 1.14; will-change: translate; transition: filter 0.25s ease, scale 0.45s ease; }
       .modal-photos.is-depth button:hover img, .modal-photos.is-depth button:focus-visible img { transform: none; scale: 1.17; }
       /* where the browser supports scroll-driven animation, the drift runs on the compositor with the scroll itself (no script, no lag) */
       .modal-photos.is-sdrift button { transform: none; animation: nnDrift linear both; }
@@ -399,7 +372,7 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
 
       /* spotify player dressed like the thumbnails: b&w + scanlines at rest, colour on hover */
       .sp-player { position: relative; background: var(--bg); overflow: hidden; }
-      .sp-player iframe { display: block; width: 100%; height: 152px; border: 0; background: var(--bg); filter: grayscale(1) contrast(1.05) brightness(0.9); transition: filter 0.4s ease; }
+      .sp-player iframe { display: block; width: 100%; height: 152px; border: 0; background: var(--bg); filter: grayscale(1) contrast(1.05) brightness(0.9); transition: filter 0.25s ease; }
       .sp-player.is-bc iframe { height: 120px; }
       .sp-player.is-sc iframe { height: 166px; }
       .sp-player::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0,0,0,.16) 0 1px, transparent 1px 3px); transition: opacity .3s ease; }
@@ -432,9 +405,7 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
       @media (max-width: 560px) { .episode-list.is-tracks:not(.is-eps) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
       .performance-list { list-style: none; }
-      .performance-list a.ext { text-decoration: underline; text-decoration-color: #3a3a3a; text-underline-offset: 3px; }
       .performance-list a.ext::after { content: " ↗"; color: var(--accent); }
-      .performance-list a.ext:hover { text-decoration-color: var(--accent); }
       .performance-list li { font-size: 15px; line-height: 1.5; padding: 2px 0; }
 
 
@@ -450,9 +421,8 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
         .chip { left: 6px; bottom: 6px; padding: 2px 5px; font-size: 9px; letter-spacing: 0.04em; }   /* phones: smaller date tags */
         .wall-rows { gap: 18px; }
         .wall-row { gap: 10px; }
-        .card-title { font-size: 17px; }
-        .wall .card-title { font-size: 14px; }
-        .wall .card-sub { font-size: 11px; }
+        .card-title { font-size: 14px; }
+        .card-sub { font-size: 11px; }
         footer { flex-direction: column; }
         .modal-content { padding: 24px 20px; }
         /* phones: a live blur behind a scrolling full-screen panel costs frames; a slightly denser tint instead */
@@ -580,9 +550,12 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
     </div>
 
 
-    <script is:inline>
+    <script>
       document.addEventListener('DOMContentLoaded', () => {
         let cards = [];
+        // tile boxes cached for the tilt are dropped on scroll: one listener for every tile (the loop copies are rebuilt often)
+        const tiltRects = new Set();
+        addEventListener('scroll', () => { tiltRects.forEach((t) => { t.rect = null; }); }, { passive: true });
         const DATA = JSON.parse(document.getElementById('projects-data').textContent);
         const byId = new Map(DATA.map((p) => [p.id, p]));
         const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -590,13 +563,17 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
         const saveData = navigator.connection && navigator.connection.saveData;
         const cursor = document.querySelector('.cursor');
         // one shared GPU canvas for the thumbnail glitch, moved into whichever card is active
+        // (made just after the wall's first paint, so setting up the GPU never delays it)
         let thumbGL = null;
-        if (!reduceMotion) {
+        const makeThumbGL = () => {
           const c = document.createElement('canvas');
           c.className = 'thumb-glitch'; c.width = 288; c.height = 180; c.setAttribute('aria-hidden', 'true');
           const render = window.nnGlitch && window.nnGlitch(c);
           if (render) thumbGL = { canvas: c, render, owner: null };
-        }
+          // the work already active (centred on the wall, or under the pointer) starts its glitch now
+          const on = document.querySelector('.project-card.is-active');
+          if (on && on._glitch) on._glitch();
+        };
 
         // ---------- per-card playback ----------
         function setup(card) {
@@ -675,18 +652,21 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
 
           card._start = start;
           card._stop = stop;
+          card._glitch = glitchStart;
 
           if (canHover) {
             card.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'mouse' || wallDragging()) return; hovered = card; if (centred && centred !== card) centred._stop(); start(); });
             card.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'mouse') return; if (hovered === card) hovered = null; stop(); centreUpdate(true); });
 
             // read the pointer on move, write styles once per frame
-            let rect = null, px = 0, py = 0, tiltRaf = 0;
-            thumb.addEventListener('pointerenter', () => { rect = thumb.getBoundingClientRect(); });
-            addEventListener('scroll', () => { rect = null; }, { passive: true });
+            const box = { rect: null };
+            let px = 0, py = 0, tiltRaf = 0;
+            thumb.addEventListener('pointerenter', () => { box.rect = thumb.getBoundingClientRect(); tiltRects.add(box); });
+            thumb.addEventListener('pointerleave', () => { tiltRects.delete(box); });
             function tilt() {
               tiltRaf = 0;
-              if (!rect) rect = thumb.getBoundingClientRect();
+              if (!box.rect) box.rect = thumb.getBoundingClientRect();
+              const rect = box.rect;
               const x = (px - rect.left) / rect.width;
               const y = (py - rect.top) / rect.height;
               thumb.style.setProperty('--mx', `${x * 100}%`);
@@ -730,20 +710,18 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
         // ---------- floating "view" label ----------
         let bindCursor = () => {};
         if (canHover && cursor) {
-          let cx = 0, cy = 0, tx = 0, ty = 0, moving = false;
-          function follow() {
-            cx = tx;
-            cy = ty;
-            cursor.style.setProperty('--cx', `${cx}px`);
-            cursor.style.setProperty('--cy', `${cy}px`);
-            if (Math.abs(tx - cx) > 0.5 || Math.abs(ty - cy) > 0.5) requestAnimationFrame(follow);
-            else moving = false;
-          }
+          // the label snaps to the pointer, written once per frame
+          let tx = 0, ty = 0, moving = false;
+          const follow = () => {
+            moving = false;
+            cursor.style.setProperty('--cx', `${tx}px`);
+            cursor.style.setProperty('--cy', `${ty}px`);
+          };
           bindCursor = (t) => {
             t.addEventListener('pointerenter', (e) => {
               if (wallDragging()) return;
-              cx = tx = e.clientX; cy = ty = e.clientY;
-              cursor.style.setProperty('--cx', `${cx}px`); cursor.style.setProperty('--cy', `${cy}px`);
+              tx = e.clientX; ty = e.clientY;
+              follow();
               cursor.classList.add('is-on');
             });
             t.addEventListener('pointerleave', () => cursor.classList.remove('is-on'));
@@ -976,8 +954,7 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
               f.referrerPolicy = 'strict-origin-when-cross-origin';
               vid.replaceChildren(f);
             });
-            const f = cover;
-            vid.replaceChildren(f);
+            vid.replaceChildren(cover);
             vid.hidden = false;
           } else {
             vid.replaceChildren();
@@ -1121,7 +1098,7 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
           c.classList.remove('is-active', 'is-playing', 'is-glitch');
           c.querySelectorAll('canvas.thumb-glitch').forEach((n) => n.remove());
           const vd = c.querySelector('video'); if (vd) { vd.removeAttribute('src'); }
-          const im = c.querySelector('img'); if (im) { im.loading = 'lazy'; im.removeAttribute('fetchpriority'); }
+          const im = c.querySelector('img'); if (im) im.removeAttribute('fetchpriority');   // same file as the original, so no extra download; the copy is often the tile on screen at load
           return c;
         }
         function ready(card) {
@@ -1323,9 +1300,15 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
 
         wall.classList.add('is-live');
         build();
-        // once the fonts are in, re-check the fit; rebuild only if the tile size actually changed
-        // text wraps differently once the fonts are in: lay out again if they weren't ready yet
-        if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(build);
+        if (!reduceMotion) requestAnimationFrame(() => setTimeout(makeThumbGL, 0));
+        // text wraps differently once the fonts are in: re-check the fit, and lay out again only if the tile size changed
+        // (tile widths don't depend on the fonts, so the same size means the same layout)
+        if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(() => {
+          const was = wall.style.getPropertyValue('--th');
+          wall.style.removeProperty('--th');
+          fit();
+          if (wall.style.getPropertyValue('--th') !== was) build();
+        });
 
         // open a shared popup link: the old style nnik.in/#shizukesa still works
         const hashId = decodeURIComponent(location.hash.slice(1));
