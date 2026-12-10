@@ -1,0 +1,25 @@
+---
+// Deeper visitor stats with Umami Cloud (free plan, no cookies, ~2 KB).
+// Website ID from Nik's Umami account (EU region); it's public by design, like any tracking snippet.
+// Umami follows pop-ups on its own (they change the address to /works/<project>).
+// Extra events: "outbound" (clicks to instagram, bandcamp, press, etc.) and "contact sent".
+const id = 'be9a57a3-c3c6-4687-a3a2-17d1d9c1b4c1';
+---
+{id && (
+  <>
+    <script
+      is:inline
+      defer
+      src="https://cloud.umami.is/script.js"
+      data-website-id={id}
+      data-domains="nnik.in,www.nnik.in,nikhilnagaraj.in,www.nikhilnagaraj.in,12hz.in,www.12hz.in"
+    ></script>
+    <script is:inline>
+      document.addEventListener('click', (e) => {
+        const a = e.target.closest && e.target.closest('a[href^="http"]');
+        if (!a || a.host === location.host || !window.umami) return;
+        window.umami.track('outbound', { site: a.host.replace(/^www\./, ''), page: location.pathname });
+      }, { capture: true, passive: true });
+    </script>
+  </>
+)}

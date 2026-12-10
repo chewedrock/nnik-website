@@ -1,6 +1,9 @@
 ---
 // src/pages/bio.astro: bio text, portrait, photo grid and the collapsible lists
 import Analytics from '@vercel/analytics/astro';
+import Umami from '../components/Umami.astro';
+import { PERSON } from '../data/site.js';
+import Seo from '../components/Seo.astro';
 import { awards } from '../data/awards.js';
 
 // short, plain bio drawing on four references Nik named: felixdeufel.net/about (plain tone, collaboration, founding),
@@ -109,6 +112,12 @@ const sortedFestivals = newestFirst(festivals.map(([name, country, year]) => ({ 
 // press: { title, outlet, year, href? } — the section appears once it has an entry
 const press = [
   { title: "But is this Kafka? (Anmol Vellani on Innocence)", outlet: "Goethe-Institut", year: "2024", href: "https://www.goethe.de/ins/in/en/kul/lak/kaf/26023094.html" },
+  { title: "Shakespeare\u2019s Othello through Desdemona\u2019s eyes (on Desdemona Roopakam)", outlet: "Deccan Herald", year: "2023", href: "https://www.deccanherald.com/india/karnataka/bengaluru/shakespeare-s-othello-through-desdemona-s-eyes-1240772.html" },
+  { title: "Okkoota is exploding colonial structures from within (on Strange Undertones)", outlet: "Art Guide Australia", year: "2023", href: "https://artguide.com.au/okkoota-is-exploding-colonial-structures-from-within/" },
+  { title: "Okkoota is re-assembling the contemporary arts space (on Strange Undertones)", outlet: "Indian Link", year: "2023", href: "https://www.indianlink.com.au/okkoota-reassembling-the-contemporary-arts-space/" },
+  { title: "Curatorial takeover positions \u2018gathering\u2019 at its heart (on Okkoota)", outlet: "ArtsHub", year: "2023", href: "https://www.artshub.com.au/news/features/curatorial-takeover-positions-gathering-at-its-heart-2623116/" },
+  { title: "A play in Bengaluru explores the missing voices of women (on Desdemona Roopakam)", outlet: "The Indian Express", year: "2021", href: "https://indianexpress.com/article/lifestyle/art-and-culture/play-theatre-bengaluru-women-mythological-literature-7266651/" },
+  { title: "Desdemona Rupakam is a mix of Shakespeare, feminism and traditional art", outlet: "The Hindu", year: "2021", href: "https://www.thehindu.com/entertainment/theatre/abhishek-majumdar-desdemona-rupakam-shakespeare/article34279981.ece" },
   { title: "Desdemona Roopakam to be staged", outlet: "The Theatre Times", year: "2022", href: "https://thetheatretimes.com/desdemona-roopakam-to-be-staged/" },
   { title: "Sing me to sleep (on Songs of Sleep)", outlet: "Open", year: "2021", href: "https://openthemagazine.com/feature/sing-me-to-sleep" },
   { title: "Interweaving myth and fact (on Eidgah ke Jinnat at ITFoK, Thrissur)", outlet: "The Hindu", year: "2020", href: "https://www.inkl.com/news/interweaving-myth-and-fact-this-play-highlights-human-cost-of-kashmir-conflict" },
@@ -161,12 +170,13 @@ const FEATURED = 4;
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>bio · nikhil nagaraj</title>
-    <link rel="icon" href="/icons/nn.ico?v=9" sizes="32x32" />
-    <link rel="icon" type="image/svg+xml" href="/icons/nn.svg?v=9" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/icons/nn-180.png?v=9" />
-    <link rel="manifest" href="/site.webmanifest?v=9" />
-    <meta name="description" content="Nikhil Nagaraj is a sound designer and artist working with spatial audio, composition, field recording and live sound for theatre and dance." />
+    <Seo
+      title="bio · nikhil nagaraj"
+      description="Nikhil Nagaraj is a sound designer and artist working with spatial audio, composition, field recording and live sound for theatre and dance."
+      path="/bio"
+      type="profile"
+      jsonld={{ '@context': 'https://schema.org', '@type': 'ProfilePage', url: 'https://nnik.in/bio', mainEntity: PERSON }}
+    />
     <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
     <style is:inline>
@@ -345,6 +355,7 @@ const FEATURED = 4;
     </script>
 
     <Analytics />
+    <Umami />
   </body>
 </html>
 
