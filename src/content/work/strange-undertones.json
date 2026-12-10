@@ -6,6 +6,7 @@
   "order": 0,
   "category": "sound installation",
   "poster": "/media/posters/strange-undertones.webp",
+  "gallery": [{ "src": "/media/posters/strange-undertones.webp", "w": 800, "h": 530, "wide": true }],
   "soundcloud": "1972299571",
   "credits": [
     "concept, composition & spatial audio: nikhil nagaraj",

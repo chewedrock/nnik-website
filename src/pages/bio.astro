@@ -300,22 +300,33 @@ const FEATURED = 4;
           const SPEEDS = [0.1, -0.07, 0.13, -0.05];
           const MAX = innerWidth <= 640 ? 18 : 44;
           grid.classList.add('is-depth');
-          let queued = false;
+          // resting places are measured once (and when the layout changes, e.g. a list opens), never mid-scroll,
+          // so each frame is just arithmetic: no layout reads, no feedback from the drift itself, no stutter
+          const shots = tiles.filter((b) => !b.classList.contains('extra')).map((el) => ({ el, ty: 0, py: 0, y: 0, h: 0 }));
+          let queued = false, dirty = true;
+          const measure = () => {
+            shots.forEach((t) => { const r = t.el.getBoundingClientRect(); t.y = r.top + scrollY - t.ty + r.height / 2; t.h = r.height; });
+            dirty = false;
+          };
           const frame = () => {
             queued = false;
-            const mid = innerHeight / 2;
-            tiles.forEach((b, i) => {
-              if (b.classList.contains('extra')) return;
-              const r = b.getBoundingClientRect();
-              const off = r.top + r.height / 2 - mid;
+            if (dirty) measure();
+            const centre = scrollY + innerHeight / 2;
+            shots.forEach((t, i) => {
+              const off = t.y - centre;
               if (Math.abs(off) > innerHeight * 1.5) return;
-              b.style.setProperty('--ty', Math.max(-MAX, Math.min(MAX, off * SPEEDS[i % SPEEDS.length])).toFixed(1) + 'px');
-              b.style.setProperty('--py', Math.max(-r.height * 0.06, Math.min(r.height * 0.06, off * -0.09)).toFixed(1) + 'px');
+              const ty = Math.max(-MAX, Math.min(MAX, off * SPEEDS[i % SPEEDS.length])), py = Math.max(-t.h * 0.06, Math.min(t.h * 0.06, off * -0.09));
+              if (Math.abs(ty - t.ty) < 0.1 && Math.abs(py - t.py) < 0.1) return;
+              t.ty = ty; t.py = py;
+              t.el.style.setProperty('--ty', ty.toFixed(1) + 'px');
+              t.el.style.setProperty('--py', py.toFixed(1) + 'px');
             });
           };
           const tick = () => { if (!queued) { queued = true; requestAnimationFrame(frame); } };
+          const reset = () => { dirty = true; tick(); };
           addEventListener('scroll', tick, { passive: true });
-          addEventListener('resize', tick, { passive: true });
+          addEventListener('resize', reset, { passive: true });
+          if ('ResizeObserver' in window) new ResizeObserver(reset).observe(document.body);
           tick();
         }
         let x0 = null;
@@ -394,11 +405,12 @@ const FEATURED = 4;
   .shot { all: unset; box-sizing: border-box; cursor: zoom-in; display: block; position: relative; margin: 0; overflow: hidden; background: var(--surface); aspect-ratio: 1 / 1; }
   .shot.extra { display: none; }
   .shot:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
-  .shot img { transition: transform .5s ease, opacity .6s ease; }
+  .shot img { transition: transform .5s ease, scale .5s ease, opacity .6s ease; }
   .shot:hover img { transform: scale(1.03); }
   .mosaic.is-depth .shot { transform: translate3d(0, var(--ty, 0px), 0); will-change: transform; overflow: hidden; }
-  .mosaic.is-depth .shot img { transform: translate3d(0, var(--py, 0px), 0) scale(1.14); }
-  .mosaic.is-depth .shot:hover img { transform: translate3d(0, var(--py, 0px), 0) scale(1.17); }
+  /* the drift (translate) follows the scroll with no easing, so it never trails behind; only the hover zoom (scale) eases */
+  .mosaic.is-depth .shot img { transform: none; translate: 0 var(--py, 0px); scale: 1.14; will-change: translate; }
+  .mosaic.is-depth .shot:hover img { transform: none; scale: 1.17; }
   /* the 4th tile carries a "+ more" overlay when there are more photos than fit */
   .shot .more { position: absolute; inset: 0; z-index: 1; display: flex; align-items: center; justify-content: center; background: rgba(8,8,8,.62); font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; color: var(--text); text-transform: lowercase; }
   .shot .more b { color: var(--accent); font-weight: 700; margin: 0 .35em; }

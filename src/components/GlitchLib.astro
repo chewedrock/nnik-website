@@ -35,7 +35,7 @@
         [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]].forEach(([k, val]) => gl.texParameteri(gl.TEXTURE_2D, k, val));
         const U = {}; ['sc', 'of', 'res', 'sp', 'sd', 'bu', 'rl', 'mo', 'br', 'ct', 'gr', 'dm'].forEach((n) => { U[n] = gl.getUniformLocation(pr, n); });
         let lastEl = null, lastT = -1;
-        // o: { zoom, panX, panY (canvas px), split, burst, roll, mono, bright, contrast, grain, dim }
+        // o: { zoom, fx, fy (focus 0..1, like object-position), panX, panY (canvas px), split, burst, roll, mono, bright, contrast, grain, dim }
         return function render(el, ew, eh, o) {
           const W = canvas.width, H = canvas.height;
           // upload only when the picture changed: a new source, or a new video frame
@@ -45,7 +45,7 @@
             lastEl = el; lastT = vt;
           }
           const s = Math.max(W / ew, H / eh) * (o.zoom || 1), dw = ew * s, dh = eh * s;
-          const dx = (W - dw) / 2 + (o.panX || 0), dy = (H - dh) / 2 + (o.panY || 0);
+          const dx = (W - dw) * (o.fx == null ? 0.5 : o.fx) + (o.panX || 0), dy = (H - dh) * (o.fy == null ? 0.5 : o.fy) + (o.panY || 0);
           gl.viewport(0, 0, W, H);
           gl.uniform2f(U.sc, W / dw, H / dh); gl.uniform2f(U.of, -dx / dw, -dy / dh); gl.uniform2f(U.res, W, H);
           gl.uniform1f(U.sp, o.split || 1); gl.uniform1f(U.sd, Math.random() * 100); gl.uniform1f(U.bu, o.burst ? 1 : 0);
