@@ -40,13 +40,7 @@ const projects = await getProjects();
     </header>
 
     <main>
-      <div class="contact-head">
-        <h1 class="name"><span class="br" aria-hidden="true">[</span>Contact<span class="br" aria-hidden="true">]</span></h1>
-        <div class="spec-sheet mono">
-          <div class="spec-row"><span>human check</span><span>a moment of silence</span></div>
-          <div class="spec-row"><span>status</span><span id="sidebarStatus">waiting</span></div>
-        </div>
-      </div>
+      <h1 class="name"><span class="br" aria-hidden="true">[</span>Contact<span class="br" aria-hidden="true">]</span></h1>
 
     <form id="contactForm" action="https://formspree.io/f/mjywyjgo" method="POST" class="contact-form">
         <!-- Invisible bot honeypot -->
@@ -67,14 +61,15 @@ const projects = await getProjects();
         <section id="gateModule" class="gate-module">
           <div class="gate-header">
             <span class="gate-id mono">A moment of silence</span>
+            <span class="gate-need mono" id="gateNeed">required to send</span>
           </div>
-          <p class="gate-instruction">press and hold. when the noise settles into a ring and glows, let go.</p>
+          <p class="gate-instruction">hold the circle down, and let go once it glows green.</p>
           <div class="silence-stage">
             <canvas id="silenceField" aria-hidden="true"></canvas>
             <button type="button" id="holdBtn" class="hold-btn" aria-describedby="gateStatus">
               <span id="holdLabel">hold</span>
             </button>
-            <p id="gateStatus" class="gate-status" aria-live="polite">press and hold to quiet the room</p>
+            <p id="gateStatus" class="gate-status" aria-live="polite"></p>
           </div>
         </section>
 
@@ -89,7 +84,9 @@ const projects = await getProjects();
         </div>
 
         <div class="submit-row">
-          <button type="submit" id="submitBtn" class="submit-btn mono" disabled><span class="br" aria-hidden="true">[</span>Send<span class="br" aria-hidden="true">]</span></button>
+          <button type="submit" id="submitBtn" class="submit-btn mono" disabled aria-describedby="sendHint"><span class="br" aria-hidden="true">[</span>Send<span class="br" aria-hidden="true">]</span></button>
+          <!-- send stays locked until the human check is done: say so, and point to it -->
+          <button type="button" id="sendHint" class="send-hint mono">unlocks after the moment of silence <span class="hint-desk" aria-hidden="true">→</span><span class="hint-phone" aria-hidden="true">↑</span></button>
         </div>
       </form>
     </main>
@@ -105,7 +102,6 @@ const projects = await getProjects();
       document.addEventListener('DOMContentLoaded', () => {
         const form = document.getElementById('contactForm');
         const gateModule = document.getElementById('gateModule');
-        const sidebarStatus = document.getElementById('sidebarStatus');
         const submitBtn = document.getElementById('submitBtn');
         const tokenInput = document.getElementById('calibrationToken');
         const cv = document.getElementById('silenceField');
@@ -151,7 +147,7 @@ const projects = await getProjects();
             target = 1 - Math.pow(1 - x, 2); // eases in, so the end feels like settling
             if (x >= 1) { phase = 'ready'; silentAt = now; btn.classList.add('is-ready'); lbl.textContent = 'let go'; say('there it is. let go'); }
           } else if (phase === 'ready') {
-            if (now - silentAt > WINDOW) drift('the room stirred again. once more?');
+            if (now - silentAt > WINDOW) drift('missed it. let go while it glows');
           } else if (phase !== 'done') target = 0;
           calm += (target - calm) * Math.min(1, dt / (phase === 'holding' ? 60 : 260));
           glow += ((phase === 'ready' || phase === 'done' ? 1 : 0) - glow) * 0.08;
@@ -193,7 +189,7 @@ const projects = await getProjects();
         }
         function release() {
           btn.classList.remove('is-pressed');
-          if (phase === 'holding') drift('almost. the room was still humming');
+          if (phase === 'holding') drift('too soon. keep holding until it glows');
           else if (phase === 'ready') {
             heldFor = performance.now() - t0;
             phase = 'done'; target = 1; isVerified = true; lbl.textContent = '✓';
@@ -201,16 +197,27 @@ const projects = await getProjects();
             if (navigator.vibrate) navigator.vibrate(18);
             btn.disabled = true;
             gateModule.classList.add('is-locked');
-            say('thank you for the quiet. say hello below');
-            sidebarStatus.textContent = 'ready to send';
+            say('thank you for the quiet');
             submitBtn.disabled = false;
-            
+            sendHint.hidden = true;
+            gateNeed.textContent = 'done';
+
             tokenInput.value = `silence_${Math.round(heldFor)}ms`;
           }
         }
         function drift(msg) {
           phase = 'idle'; btn.classList.remove('is-ready', 'is-pressed'); lbl.textContent = 'hold'; say(msg);
         }
+
+        // the hint under send jumps to the human check and makes it pulse
+        const sendHint = document.getElementById('sendHint');
+        const gateNeed = document.getElementById('gateNeed');
+        sendHint.addEventListener('click', () => {
+          const r = gateModule.getBoundingClientRect();
+          if (r.top < 0 || r.bottom > innerHeight) gateModule.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+          gateModule.classList.remove('is-nudged'); void gateModule.offsetWidth; gateModule.classList.add('is-nudged');
+          btn.focus({ preventScroll: true });
+        });
 
         btn.addEventListener('pointerdown', start);
         btn.addEventListener('pointerup', release);
@@ -244,7 +251,7 @@ const projects = await getProjects();
     --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
     --pad: clamp(20px, 4vw, 40px);
     /* see-through panels over the glitch video */
-    --glass: rgba(12, 12, 12, 0.5);
+    --glass: rgba(12, 12, 12, 0.69);
     --glass-line: rgba(232, 230, 225, 0.22);
   }
 
@@ -313,14 +320,12 @@ const projects = await getProjects();
   /* contact only: the backdrop is brighter here, and the form is see-through so the video stays part of the page */
   .backdrop.is-on .backdrop-canvas { opacity: 0.48; }
 
-  .contact-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px 48px; flex-wrap: wrap; }
-  .contact-head .spec-sheet { min-width: min(320px, 100%); }
 
   /* the form takes the full width: fields on the left, the human check and send on the right */
   .contact-form {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    grid-template-areas: "name gate" "email gate" "subject gate" "message gate" ". send";
+    grid-template-areas: "name gate" "email gate" "subject gate" "message gate" "send .";
     gap: 24px clamp(24px, 4vw, 56px);
     align-items: start;
     margin-top: 48px;
@@ -331,16 +336,19 @@ const projects = await getProjects();
   .f-message { grid-area: message; }
   .gate-module { grid-area: gate; align-self: stretch; display: flex; flex-direction: column; }
   .gate-module .silence-stage { flex: 1; min-height: 240px; }
-  .submit-row { grid-area: send; justify-self: end; }
-
-  .spec-row {
-    display: flex;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 4px 0;
+  .submit-row { grid-area: send; display: flex; align-items: center; flex-wrap: wrap; gap: 4px 20px; }
+  .send-hint {
+    background: none; border: 0; padding: 4px 0; cursor: pointer; text-align: left;
+    color: var(--text);
   }
-  .spec-row span:first-child { color: var(--accent); }
-  .spec-row span:last-child { color: var(--text); }
+  .send-hint:hover, .send-hint:focus-visible { color: var(--accent); }
+  .send-hint[hidden] { display: none; }
+  .hint-phone { display: none; }
+  .gate-need { color: var(--muted); }
+  .gate-module.is-locked .gate-need { color: var(--accent); }
+  .gate-module.is-nudged { animation: nudge 1.2s ease; }
+  @keyframes nudge { 0%, 60% { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 0 28px rgba(125, 255, 155, 0.25); } 100% { box-shadow: none; } }
+
 
   .form-group { display: flex; flex-direction: column; gap: 8px; }
 
@@ -362,7 +370,7 @@ const projects = await getProjects();
     border: 1px solid var(--glass-line);
     border-radius: 0;
     padding: 13px 14px;
-    color: var(--accent);
+    color: var(--text);
     caret-color: var(--accent);
     font-family: var(--sans);
     font-size: 15px;
@@ -384,7 +392,7 @@ const projects = await getProjects();
   /* Human check: a moment of silence */
   .gate-module {
     border: 1px solid var(--glass-line);
-    background: rgba(12, 12, 12, 0.44);
+    background: rgba(12, 12, 12, 0.63);
     -webkit-backdrop-filter: blur(2px);
     backdrop-filter: blur(2px);
     padding: 1.25rem;
@@ -396,6 +404,9 @@ const projects = await getProjects();
   }
 
   .gate-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
     margin-bottom: 0.65rem;
   }
 
@@ -417,7 +428,7 @@ const projects = await getProjects();
     position: relative;
     height: 240px;
     border: 1px solid rgba(232, 230, 225, 0.12);
-    background: rgba(12, 12, 12, 0.55);
+    background: rgba(12, 12, 12, 0.71);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -512,9 +523,9 @@ const projects = await getProjects();
   .submit-btn:not(:disabled):hover { color: var(--text); }
 
   @media (max-width: 768px) {
-    .contact-head .spec-sheet { width: 100%; }
-    .contact-form { grid-template-columns: 1fr; grid-template-areas: "name" "email" "gate" "subject" "message" "send"; margin-top: 32px; }
-    .submit-row { justify-self: start; }
+    .contact-form { grid-template-columns: 1fr; grid-template-areas: "name" "email" "subject" "message" "gate" "send"; margin-top: 32px; }
+    .hint-desk { display: none; }
+    .hint-phone { display: inline; }
     .gate-module .silence-stage { flex: none; height: 240px; }
   }
 
