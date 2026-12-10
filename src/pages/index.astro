@@ -163,7 +163,6 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
       .wall .card-title { font-size: 16px; line-height: 1.2; }
       .wall .card-sub { font-size: 12px; line-height: 1.4; margin-top: 2px; }
       /* titles and subtitles wrap instead of getting cut; the script leaves room for the tallest text in each row */
-      
       .wall-hint { display: flex; justify-content: space-between; gap: 16px; margin-top: 18px; }
       @media (max-height: 600px) { .wall-hint { display: none; } } /* very short phones: the hint gives its line to the works */
       .wall-hint .br { color: var(--accent); font-weight: 700; margin: 0 .35em; }
@@ -1285,7 +1284,13 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
         wall.addEventListener('pointercancel', endDrag);
 
         // keyboard: tabbing to a work slides it into view; arrow keys move the wall
+        // only keyboard focus slides a work into view: a click or tap focuses the card too, and sliding it then
+        // moved it out from under the pointer, so the click never landed and a second click was needed
+        let pointerFocus = false;
+        wall.addEventListener('pointerdown', () => { pointerFocus = true; }, { capture: true });
+        addEventListener('keydown', () => { pointerFocus = false; }, { capture: true });
         wall.addEventListener('focusin', (e) => {
+          if (pointerFocus) return;
           const card = e.target.closest && e.target.closest('.project-card');
           const row = card && rows.find((r) => r.el === card.parentElement);
           if (!row || isStatic) return;
