@@ -44,7 +44,14 @@ const projects = await getProjects();
 
       <div class="contact-grid">
         <div class="contact-info">
-                    <div class="spec-sheet mono">
+          <!-- the glitch backdrop, shown up close: a monitor that loops through the works and links to the one on screen -->
+          <a class="monitor" id="monitor" href="/" aria-label="now looping: a project">
+            <canvas id="monitorCanvas" width="320" height="180" aria-hidden="true"></canvas>
+            <span class="monitor-lines" aria-hidden="true"></span>
+            <span class="monitor-tag mono" aria-hidden="true"><span class="rec">●</span> now looping</span>
+            <span class="monitor-title mono" id="monitorTitle"></span>
+          </a>
+          <div class="spec-sheet mono">
             <div class="spec-row"><span>human check</span><span>a moment of silence</span></div>
             <div class="spec-row"><span>status</span><span id="sidebarStatus">waiting</span></div>
           </div>
@@ -105,6 +112,35 @@ const projects = await getProjects();
     <Analytics />
 
     <script is:inline>
+      // monitor: mirror the backdrop canvas at full strength and caption the project on screen
+      (() => {
+        const src = document.querySelector('.backdrop-canvas');
+        const mon = document.getElementById('monitor');
+        const cv = document.getElementById('monitorCanvas');
+        const title = document.getElementById('monitorTitle');
+        const wrap = document.querySelector('.backdrop');
+        if (!src || !mon || !cv) return;
+        const ctx = cv.getContext('2d');
+        function show(id, t) {
+          if (!id) return;
+          mon.href = '/works/' + id;
+          mon.setAttribute('aria-label', 'now looping: ' + (t || id));
+          title.textContent = t || '';
+          mon.classList.remove('is-cut'); void mon.offsetWidth; mon.classList.add('is-cut');
+        }
+        document.addEventListener('backdrop:show', (e) => show(e.detail.id, e.detail.title));
+        if (wrap) show(wrap.dataset.id, wrap.dataset.title);
+        let last = 0;
+        function tick(t) {
+          requestAnimationFrame(tick);
+          if (document.hidden || t - last < 1000 / 24) return;
+          last = t;
+          if (cv.width !== src.width) { cv.width = src.width; cv.height = src.height; }
+          ctx.drawImage(src, 0, 0);
+        }
+        requestAnimationFrame(tick);
+      })();
+
       document.addEventListener('DOMContentLoaded', () => {
         const form = document.getElementById('contactForm');
         const gateModule = document.getElementById('gateModule');
@@ -313,6 +349,37 @@ const projects = await getProjects();
       radial-gradient(ellipse at center, transparent 35%, rgba(12,12,12,0.85) 100%);
   }
 
+  /* contact only: the backdrop sits a little brighter than on the homepage */
+  .backdrop.is-on .backdrop-canvas { opacity: 0.46; }
+
+  /* the monitor fills the left column with the glitch loop, up close and full strength */
+  .contact-info { position: sticky; top: 28px; display: flex; flex-direction: column; gap: 18px; }
+  .monitor {
+    position: relative; display: block; overflow: hidden;
+    aspect-ratio: 4 / 5;
+    max-height: calc(100vh - 140px);
+    border: 1px solid var(--line);
+    background: #000;
+  }
+  .monitor canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(1.25) contrast(1.1); }
+  .monitor-lines {
+    position: absolute; inset: 0; pointer-events: none;
+    background:
+      repeating-linear-gradient(to bottom, rgba(0,0,0,0.4) 0 1px, transparent 1px 3px),
+      linear-gradient(to bottom, rgba(0,0,0,0.55), transparent 14%, transparent 84%, rgba(0,0,0,0.65)),
+      radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,0.6) 100%);
+  }
+  .monitor-tag, .monitor-title { position: absolute; left: 14px; right: 14px; color: var(--text); text-shadow: 0 0 6px #000; }
+  .monitor-tag { top: 12px; }
+  .monitor-tag .rec { color: var(--accent); animation: rec 1.6s steps(1) infinite; }
+  .monitor-title { bottom: 12px; color: var(--accent); }
+  .monitor:hover, .monitor:focus-visible { border-color: var(--accent); }
+  .monitor:hover .monitor-title::after { content: ' →'; }
+  .monitor.is-cut canvas { animation: cut .35s steps(3) 1; }
+  @keyframes rec { 50% { opacity: 0; } }
+  @keyframes cut { 0% { transform: translateX(-3%) scaleY(1.04); } 50% { transform: translateX(2%); } 100% { transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .monitor-tag .rec, .monitor.is-cut canvas { animation: none; } }
+
   .contact-grid {
     display: grid;
     grid-template-columns: 1fr 1.65fr;
@@ -503,8 +570,11 @@ const projects = await getProjects();
   @media (max-width: 768px) {
     .contact-grid {
       grid-template-columns: 1fr;
-      gap: 40px;
+      gap: 32px;
+      margin-top: 32px;
     }
+    .contact-info { position: static; }
+    .monitor { aspect-ratio: 16 / 10; max-height: none; }
   }
 
   @media (max-width: 640px) {

@@ -2,7 +2,7 @@
 // full-page glitch video backdrop (after susana moya ho). Follows the project events:
 // project:hover / project:unhover (wall + cards), project:open / project:close (popup or project page)
 const { projects = [] } = Astro.props;
-const data = projects.map((p) => ({ id: p.id, poster: p.poster, video: p.video || null }));
+const data = projects.map((p) => ({ id: p.id, title: p.title, poster: p.poster, video: p.video || null }));
 ---
 <div class="backdrop" aria-hidden="true">
   <canvas class="backdrop-canvas"></canvas>
@@ -51,6 +51,9 @@ const data = projects.map((p) => ({ id: p.id, poster: p.poster, video: p.video |
           if (!p || p === current) return;
           current = p;
           if (glitch) burst = reduce ? 0 : 14;
+          // pages can mirror the backdrop (the contact page's monitor) and caption what is showing
+          wrap.dataset.id = p.id; wrap.dataset.title = p.title || '';
+          document.dispatchEvent(new CustomEvent('backdrop:show', { detail: { id: p.id, title: p.title } }));
           const still = poster(p);
           if (still.complete) wrap.classList.add('is-on'); else still.onload = () => wrap.classList.add('is-on');
           if (!videoOk) return;
