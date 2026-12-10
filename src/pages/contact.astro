@@ -40,61 +40,58 @@ const projects = await getProjects();
     </header>
 
     <main>
-      <h1 class="name"><span class="br" aria-hidden="true">[</span>Contact<span class="br" aria-hidden="true">]</span></h1>
+      <div class="contact-head">
+        <h1 class="name"><span class="br" aria-hidden="true">[</span>Contact<span class="br" aria-hidden="true">]</span></h1>
+        <div class="spec-sheet mono">
+          <div class="spec-row"><span>human check</span><span>a moment of silence</span></div>
+          <div class="spec-row"><span>status</span><span id="sidebarStatus">waiting</span></div>
+        </div>
+      </div>
 
-      <div class="contact-grid">
-        <div class="contact-info">
-                    <div class="spec-sheet mono">
-            <div class="spec-row"><span>human check</span><span>a moment of silence</span></div>
-            <div class="spec-row"><span>status</span><span id="sidebarStatus">waiting</span></div>
-          </div>
+    <form id="contactForm" action="https://formspree.io/f/mjywyjgo" method="POST" class="contact-form">
+        <!-- Invisible bot honeypot -->
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hp-field" aria-hidden="true" />
+        <input type="hidden" id="calibrationToken" name="calibration_verification" value="" />
+
+        <div class="form-group f-name">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" autocomplete="name" required placeholder="your name" />
         </div>
 
-        <form id="contactForm" action="https://formspree.io/f/mjywyjgo" method="POST" class="contact-form">
-          <!-- Invisible bot honeypot -->
-          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hp-field" aria-hidden="true" />
-          <input type="hidden" id="calibrationToken" name="calibration_verification" value="" />
+        <div class="form-group f-email">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" autocomplete="email" required placeholder="your@email.com" />
+        </div>
 
-          <div class="form-group">
-            <label for="name">Name</label>
-            <input type="text" id="name" name="name" autocomplete="name" required placeholder="your name" />
+        <!-- Human check: a moment of silence (visual, no sound needed) -->
+        <section id="gateModule" class="gate-module">
+          <div class="gate-header">
+            <span class="gate-id mono">A moment of silence</span>
           </div>
-
-          <div class="form-group">
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" autocomplete="email" required placeholder="your@email.com" />
+          <p class="gate-instruction">press and hold. when the noise settles into a ring and glows, let go.</p>
+          <div class="silence-stage">
+            <canvas id="silenceField" aria-hidden="true"></canvas>
+            <button type="button" id="holdBtn" class="hold-btn" aria-describedby="gateStatus">
+              <span id="holdLabel">hold</span>
+            </button>
+            <p id="gateStatus" class="gate-status" aria-live="polite">press and hold to quiet the room</p>
           </div>
+        </section>
 
-          <!-- Human check: a moment of silence (visual, no sound needed) -->
-          <section id="gateModule" class="gate-module">
-            <div class="gate-header">
-              <span class="gate-id mono">A moment of silence</span>
-            </div>
-            <p class="gate-instruction">press and hold. when the noise settles into a ring and glows, let go.</p>
-            <div class="silence-stage">
-              <canvas id="silenceField" aria-hidden="true"></canvas>
-              <button type="button" id="holdBtn" class="hold-btn" aria-describedby="gateStatus">
-                <span id="holdLabel">hold</span>
-              </button>
-              <p id="gateStatus" class="gate-status" aria-live="polite">press and hold to quiet the room</p>
-            </div>
-          </section>
+        <div class="form-group f-subject">
+          <label for="subject">Subject</label>
+          <input type="text" id="subject" name="subject" required placeholder="project, collaboration, hello" />
+        </div>
 
-          <div class="form-group">
-            <label for="subject">Subject</label>
-            <input type="text" id="subject" name="subject" required placeholder="project, collaboration, hello" />
-          </div>
+        <div class="form-group f-message">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="7" required placeholder="tell me about your project"></textarea>
+        </div>
 
-          <div class="form-group">
-            <label for="message">Message</label>
-            <textarea id="message" name="message" rows="6" required placeholder="tell me about your project"></textarea>
-          </div>
-
-          <div class="submit-row">
-            <button type="submit" id="submitBtn" class="submit-btn mono" disabled><span class="br" aria-hidden="true">[</span>Send<span class="br" aria-hidden="true">]</span></button>
-          </div>
-        </form>
-      </div>
+        <div class="submit-row">
+          <button type="submit" id="submitBtn" class="submit-btn mono" disabled><span class="br" aria-hidden="true">[</span>Send<span class="br" aria-hidden="true">]</span></button>
+        </div>
+      </form>
     </main>
 
     <footer class="mono">
@@ -238,16 +235,17 @@ const projects = await getProjects();
   /* Same tokens and type scale as the homepage (src/pages/index.astro) */
   :root {
     --bg: #0c0c0c;
-    --surface: #161616;
     --text: #e8e6e1;
     --fg: #e8e6e1;
     --muted: #8d8b86;
-    --line: #2a2a2a;
     --border: #2a2a2a;
     --accent: #7dff9b;
     --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
     --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
     --pad: clamp(20px, 4vw, 40px);
+    /* see-through panels over the glitch video */
+    --glass: rgba(12, 12, 12, 0.5);
+    --glass-line: rgba(232, 230, 225, 0.22);
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -280,11 +278,10 @@ const projects = await getProjects();
 
   .topbar {
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-end;
     align-items: center;
     padding-bottom: 16px;
   }
-  .topbar { justify-content: flex-end; }
   .topbar nav { display: flex; gap: 28px; }
   .topbar nav a { color: var(--text); }
   .topbar nav a.active { color: var(--accent); }
@@ -313,24 +310,38 @@ const projects = await getProjects();
       radial-gradient(ellipse at center, transparent 35%, rgba(12,12,12,0.85) 100%);
   }
 
-  .contact-grid {
+  /* contact only: the backdrop is brighter here, and the form is see-through so the video stays part of the page */
+  .backdrop.is-on .backdrop-canvas { opacity: 0.48; }
+
+  .contact-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px 48px; flex-wrap: wrap; }
+  .contact-head .spec-sheet { min-width: min(320px, 100%); }
+
+  /* the form takes the full width: fields on the left, the human check and send on the right */
+  .contact-form {
     display: grid;
-    grid-template-columns: 1fr 1.65fr;
-    gap: clamp(32px, 6vw, 80px);
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas: "name gate" "email gate" "subject gate" "message gate" ". send";
+    gap: 24px clamp(24px, 4vw, 56px);
     align-items: start;
     margin-top: 48px;
   }
+  .f-name { grid-area: name; }
+  .f-email { grid-area: email; }
+  .f-subject { grid-area: subject; }
+  .f-message { grid-area: message; }
+  .gate-module { grid-area: gate; align-self: stretch; display: flex; flex-direction: column; }
+  .gate-module .silence-stage { flex: 1; min-height: 240px; }
+  .submit-row { grid-area: send; justify-self: end; }
 
   .spec-row {
     display: flex;
     justify-content: space-between;
     gap: 16px;
-    padding: 7px 0;
+    padding: 4px 0;
   }
   .spec-row span:first-child { color: var(--accent); }
   .spec-row span:last-child { color: var(--text); }
 
-  .contact-form { display: flex; flex-direction: column; gap: 24px; }
   .form-group { display: flex; flex-direction: column; gap: 8px; }
 
   label {
@@ -345,10 +356,10 @@ const projects = await getProjects();
   input,
   textarea {
     width: 100%;
-    background: rgba(12, 12, 12, 0.72);
-    -webkit-backdrop-filter: blur(3px);
-    backdrop-filter: blur(3px);
-    border: 1px solid var(--line);
+    background: var(--glass);
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
+    border: 1px solid var(--glass-line);
     border-radius: 0;
     padding: 13px 14px;
     color: var(--accent);
@@ -372,10 +383,10 @@ const projects = await getProjects();
 
   /* Human check: a moment of silence */
   .gate-module {
-    border: 1px solid var(--border);
-    background: rgba(12, 12, 12, 0.72);
-    -webkit-backdrop-filter: blur(3px);
-    backdrop-filter: blur(3px);
+    border: 1px solid var(--glass-line);
+    background: rgba(12, 12, 12, 0.44);
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
     padding: 1.25rem;
     transition: border-color 0.3s ease;
   }
@@ -405,8 +416,8 @@ const projects = await getProjects();
   .silence-stage {
     position: relative;
     height: 240px;
-    border: 1px solid var(--border);
-    background: var(--bg);
+    border: 1px solid rgba(232, 230, 225, 0.12);
+    background: rgba(12, 12, 12, 0.55);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -501,10 +512,10 @@ const projects = await getProjects();
   .submit-btn:not(:disabled):hover { color: var(--text); }
 
   @media (max-width: 768px) {
-    .contact-grid {
-      grid-template-columns: 1fr;
-      gap: 40px;
-    }
+    .contact-head .spec-sheet { width: 100%; }
+    .contact-form { grid-template-columns: 1fr; grid-template-areas: "name" "email" "gate" "subject" "message" "send"; margin-top: 32px; }
+    .submit-row { justify-self: start; }
+    .gate-module .silence-stage { flex: none; height: 240px; }
   }
 
   @media (max-width: 640px) {
