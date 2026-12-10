@@ -271,9 +271,12 @@ const socials = [
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
-  html, body { background: var(--bg); color: var(--text); text-transform: lowercase; }
+  html { background: var(--bg); }
+  html, body { color: var(--text); text-transform: lowercase; }
   button, input, textarea { text-transform: inherit; }
+  /* body stays transparent so the fixed glitch backdrop shows through */
   body {
+    background: transparent;
     font-family: var(--sans);
     line-height: 1.45;
     font-feature-settings: 'ss01', 'cv11';
