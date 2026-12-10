@@ -1,6 +1,7 @@
 ---
 // src/pages/contact.astro — contact form with the 'moment of silence' human check
 import Analytics from '@vercel/analytics/astro';
+import Umami from '../components/Umami.astro';
 import GlitchLib from '../components/GlitchLib.astro';
 import Backdrop from '../components/Backdrop.astro';
 import { getProjects } from '../data/projects.js';
@@ -112,6 +113,7 @@ const socials = [
     </footer>
 
     <Analytics />
+    <Umami />
 
     <script is:inline>
       document.addEventListener('DOMContentLoaded', () => {
@@ -247,6 +249,7 @@ const socials = [
             e.preventDefault();
             return;
           }
+          if (window.umami) window.umami.track('contact sent');
         });
       });
     </script>

@@ -2,6 +2,7 @@
 // src/pages/index.astro — the archive wall: two rows of works sliding sideways in opposite directions, looping.
 // projects live in src/content/work/<slug>.json (one file each); each also has its own page at /works/<slug>
 import Analytics from '@vercel/analytics/astro';
+import Umami from '../components/Umami.astro';
 import GlitchLib from '../components/GlitchLib.astro';
 import Backdrop from '../components/Backdrop.astro';
 import { getProjects, FILTERS } from '../data/projects.js';
@@ -1336,5 +1337,6 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
 
 
     <Analytics />
+    <Umami />
   </body>
 </html>

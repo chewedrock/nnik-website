@@ -1,0 +1,26 @@
+---
+// Deeper visitor stats with Umami Cloud (free plan, no cookies, ~2 KB).
+// Turned on by setting PUBLIC_UMAMI_ID in Vercel to the site's "Website ID" from cloud.umami.is.
+// Without it, nothing is added to the page.
+// Umami follows pop-ups on its own (they change the address to /works/<project>).
+// Extra events: "outbound" (clicks to instagram, bandcamp, press, etc.) and "contact sent".
+const id = import.meta.env.PUBLIC_UMAMI_ID;
+---
+{id && (
+  <>
+    <script
+      is:inline
+      defer
+      src="https://cloud.umami.is/script.js"
+      data-website-id={id}
+      data-domains="nnik.in,www.nnik.in,nikhilnagaraj.in,www.nikhilnagaraj.in,12hz.in,www.12hz.in"
+    ></script>
+    <script is:inline>
+      document.addEventListener('click', (e) => {
+        const a = e.target.closest && e.target.closest('a[href^="http"]');
+        if (!a || a.host === location.host || !window.umami) return;
+        window.umami.track('outbound', { site: a.host.replace(/^www\./, ''), page: location.pathname });
+      }, { capture: true, passive: true });
+    </script>
+  </>
+)}

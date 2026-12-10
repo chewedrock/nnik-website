@@ -2,6 +2,7 @@
 // a page for every project at nnik.in/works/<project>, built from src/content/work/<project>.json
 // (the homepage popup shows the same thing; this is the shareable, linkable version)
 import Analytics from '@vercel/analytics/astro';
+import Umami from '../../components/Umami.astro';
 import GlitchLib from '../../components/GlitchLib.astro';
 import Backdrop from '../../components/Backdrop.astro';
 import { getProjects, linkParts, playerFor } from '../../data/projects.js';
@@ -247,5 +248,6 @@ const site = 'https://nnik.in';
       });
     </script>
     <Analytics />
+    <Umami />
   </body>
 </html>
