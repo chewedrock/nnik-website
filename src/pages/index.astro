@@ -440,8 +440,8 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
       @media (max-width: 640px) {
         .topbar nav { gap: 18px; }
         .topbar { flex-direction: column-reverse; align-items: flex-end; }
-        .filters { align-self: stretch; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 14px; margin: 0 calc(-1 * var(--pad)); padding: 0 var(--pad); }
-        .filters::-webkit-scrollbar { display: none; }
+        .filters { align-self: stretch; flex-wrap: wrap; gap: 6px 12px; font-size: 11px; letter-spacing: 0.04em; }   /* phones: every filter visible, on two short lines, no sideways scroll */
+        .flt .br { margin: 0 .1em; }
         .flt { flex: 0 0 auto; }
         .logo { margin: 22px 0 18px; }
         .wall { --th: clamp(110px, calc(50svh - 175px), 190px); --min-text: 160px; }   /* phones: the big tiles stay smaller */
