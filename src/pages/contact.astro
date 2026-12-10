@@ -6,6 +6,14 @@ import Backdrop from '../components/Backdrop.astro';
 import { getProjects } from '../data/projects.js';
 // the glitch backdrop loops through every work (no hover here, so it keeps cycling)
 const projects = await getProjects();
+
+// social links beside the heading; a link without an href is left out
+const socials = [
+  { name: 'Instagram', href: 'https://www.instagram.com/chewed.rock/' },
+  { name: 'LinkedIn', href: 'https://www.linkedin.com/in/nikhil-nagaraj-56585024a/' },
+  { name: 'SoundCloud', href: '' },
+  { name: 'Bandcamp', href: 'https://nikhilnagaraj.bandcamp.com/' },
+].filter((s) => s.href);
 ---
 
 <!doctype html>
@@ -40,9 +48,14 @@ const projects = await getProjects();
     </header>
 
     <main>
-      <h1 class="name"><span class="br" aria-hidden="true">[</span>Contact<span class="br" aria-hidden="true">]</span></h1>
+      <div class="contact-head">
+        <h1 class="name"><span class="br" aria-hidden="true">[</span>Contact<span class="br" aria-hidden="true">]</span></h1>
+        <ul class="socials mono" aria-label="elsewhere">
+          {socials.map((l) => <li><a href={l.href} target="_blank" rel="noopener"><span class="br" aria-hidden="true">[</span>{l.name}<span class="br" aria-hidden="true">]</span></a></li>)}
+        </ul>
+      </div>
 
-    <form id="contactForm" action="https://formspree.io/f/mjywyjgo" method="POST" class="contact-form">
+      <form id="contactForm" action="https://formspree.io/f/mjywyjgo" method="POST" class="contact-form">
         <!-- Invisible bot honeypot -->
         <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hp-field" aria-hidden="true" />
         <input type="hidden" id="calibrationToken" name="calibration_verification" value="" />
@@ -320,6 +333,14 @@ const projects = await getProjects();
   /* contact only: the backdrop is brighter here, and the form is see-through so the video stays part of the page */
   .backdrop.is-on .backdrop-canvas { opacity: 0.48; }
 
+
+  .contact-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px 40px; flex-wrap: wrap; }
+  .socials { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 24px; padding-bottom: 4px; }
+  .socials a { color: var(--text); font-size: 13px; }
+  .socials .br { color: var(--accent); }
+  .socials .br:first-child { margin-right: 0.4em; }
+  .socials .br:last-child { margin-left: 0.4em; }
+  .socials a:hover, .socials a:focus-visible { color: var(--accent); }
 
   /* the form takes the full width: fields on the left, the human check and send on the right */
   .contact-form {
