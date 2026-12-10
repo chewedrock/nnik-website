@@ -115,21 +115,6 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
 
 
       /* ---------- glitch backdrop (after susana moyaho; full-bleed video like felix; grid stays clean like schubert) ---------- */
-      html { background: var(--bg); }
-      body { background: transparent; }
-      .backdrop { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; background: var(--bg); }
-      .backdrop-canvas {
-        position: absolute; inset: 0; width: 100%; height: 100%;
-        object-fit: cover;
-        opacity: 0; transition: opacity 1.2s ease;
-      }
-      .backdrop.is-on .backdrop-canvas { opacity: 0.34; }
-      .backdrop-lines {
-        position: absolute; inset: 0;
-        background:
-          repeating-linear-gradient(to bottom, rgba(0,0,0,0.55) 0 1px, transparent 1px 3px),
-          radial-gradient(ellipse at center, transparent 35%, rgba(12,12,12,0.85) 100%);
-      }
 
       /* ---------- the wall: two rows that slide sideways in opposite directions and loop (after julian charrière) ---------- */
       html { overflow-x: clip; }   /* only the window clips, so the wall runs edge to edge on wide screens too */

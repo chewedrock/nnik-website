@@ -71,12 +71,6 @@ const site = 'https://nnik.in';
       .topbar nav a { color: var(--text); }
       .topbar nav a:hover { color: var(--accent); }
 
-      /* backdrop, same as the homepage */
-      .backdrop { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; background: var(--bg); }
-      .backdrop-canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1.2s ease; }
-      .backdrop.is-on .backdrop-canvas { opacity: 0.4; }
-      .backdrop-lines { position: absolute; inset: 0; background: repeating-linear-gradient(to bottom, rgba(0,0,0,0.55) 0 1px, transparent 1px 3px), radial-gradient(ellipse at center, transparent 35%, rgba(12,12,12,0.85) 100%); }
-
       .work { max-width: 760px; margin: clamp(32px, 4.5vw, 56px) 0 0; }
       .work h1 { font-size: clamp(36px, 4.4vw, 60px); font-weight: 800; letter-spacing: -0.035em; line-height: 0.98; }
       .work .sub { margin-top: 12px; }
@@ -131,7 +125,7 @@ const site = 'https://nnik.in';
   </head>
   <body>
     <GlitchLib />
-    <Backdrop projects={[p]} />
+    <Backdrop projects={[p]} opacity={0.4} />
     <header class="topbar mono">
       <a href="/"><span class="br" style="margin-left:0">[</span>← index<span class="br">]</span></a>
       <nav>

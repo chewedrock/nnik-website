@@ -6,6 +6,14 @@ import Backdrop from '../components/Backdrop.astro';
 import { getProjects } from '../data/projects.js';
 // the glitch backdrop loops through every work (no hover here, so it keeps cycling)
 const projects = await getProjects();
+
+// social links beside the heading; a link without an href is left out
+const socials = [
+  { name: 'Instagram', href: 'https://www.instagram.com/chewed.rock/' },
+  { name: 'LinkedIn', href: 'https://www.linkedin.com/in/nikhil-nagaraj-56585024a/' },
+  { name: 'SoundCloud', href: 'https://soundcloud.com/nikhilnagaraj' },
+  { name: 'Bandcamp', href: 'https://nikhilnagaraj.bandcamp.com/' },
+].filter((s) => s.href);
 ---
 
 <!doctype html>
@@ -30,19 +38,25 @@ const projects = await getProjects();
   </head>
   <body>
     <GlitchLib />
-    <Backdrop projects={projects} />
-    <header class="topbar mono">
-      <nav>
-        <a href="/">Index</a>
-        <a href="/bio">Bio</a>
-        <a href="/contact" class="active" aria-current="page">Contact</a>
-      </nav>
+    <Backdrop projects={projects} opacity={0.48} />
+    <!-- no filters on this page, so the title moves up into the top bar; the social links sit under the nav -->
+    <header class="topbar">
+      <h1 class="name"><span class="br" aria-hidden="true">[</span>Contact<span class="br" aria-hidden="true">]</span></h1>
+      <div class="topbar-right">
+        <nav class="mono">
+          <a href="/">Index</a>
+          <a href="/bio">Bio</a>
+          <a href="/contact" class="active" aria-current="page">Contact</a>
+        </nav>
+        <ul class="socials mono" aria-label="elsewhere">
+          {socials.map((l) => <li><a href={l.href} target="_blank" rel="noopener"><span class="br" aria-hidden="true">[</span>{l.name}<span class="br" aria-hidden="true">]</span></a></li>)}
+        </ul>
+      </div>
     </header>
 
     <main>
-      <h1 class="name"><span class="br" aria-hidden="true">[</span>Contact<span class="br" aria-hidden="true">]</span></h1>
 
-    <form id="contactForm" action="https://formspree.io/f/mjywyjgo" method="POST" class="contact-form">
+      <form id="contactForm" action="https://formspree.io/f/mjywyjgo" method="POST" class="contact-form">
         <!-- Invisible bot honeypot -->
         <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hp-field" aria-hidden="true" />
         <input type="hidden" id="calibrationToken" name="calibration_verification" value="" />
@@ -285,16 +299,18 @@ const projects = await getProjects();
 
   .topbar {
     display: flex;
-    justify-content: flex-end;
-    align-items: center;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
     padding-bottom: 16px;
   }
+  .topbar-right { display: flex; flex-direction: column; align-items: flex-end; gap: 18px; }
   .topbar nav { display: flex; gap: 28px; }
   .topbar nav a { color: var(--text); }
   .topbar nav a.active { color: var(--accent); }
 
   .name {
-    margin-top: clamp(32px, 4.5vw, 56px);
+    margin: 0;
     font-size: clamp(36px, 4.4vw, 60px);
     line-height: 0.95;
     font-weight: 800;
@@ -304,22 +320,15 @@ const projects = await getProjects();
   .name .br:first-child { margin-right: 0.14em; }
   .name .br:last-child { margin-left: 0.14em; }
 
-  /* the same glitch backdrop as the homepage, looping through all the works */
-  html { background: var(--bg); }
-  body { background: transparent; }
-  .backdrop { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; background: var(--bg); }
-  .backdrop-canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.2s ease; }
-  .backdrop.is-on .backdrop-canvas { opacity: 0.34; }
-  .backdrop-lines {
-    position: absolute; inset: 0;
-    background:
-      repeating-linear-gradient(to bottom, rgba(0,0,0,0.55) 0 1px, transparent 1px 3px),
-      radial-gradient(ellipse at center, transparent 35%, rgba(12,12,12,0.85) 100%);
-  }
+  /* the backdrop is brighter here (opacity prop), and the form is see-through so the video stays part of the page */
 
-  /* contact only: the backdrop is brighter here, and the form is see-through so the video stays part of the page */
-  .backdrop.is-on .backdrop-canvas { opacity: 0.48; }
 
+  .socials { list-style: none; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px 24px; }
+  .socials a { color: var(--text); font-size: 13px; }
+  .socials .br { color: var(--accent); }
+  .socials .br:first-child { margin-right: 0.4em; }
+  .socials .br:last-child { margin-left: 0.4em; }
+  .socials a:hover, .socials a:focus-visible { color: var(--accent); }
 
   /* the form takes the full width: fields on the left, the human check and send on the right */
   .contact-form {
@@ -531,6 +540,11 @@ const projects = await getProjects();
 
   @media (max-width: 640px) {
     .topbar nav { gap: 18px; }
+    /* phones: the social links drop to their own line under the title */
+    .topbar { flex-wrap: wrap; row-gap: 20px; }
+    .topbar-right { display: contents; }
+    .socials { order: 3; flex-basis: 100%; justify-content: flex-start; gap: 8px 18px; }
+    .socials { display: grid; grid-template-columns: repeat(2, max-content); column-gap: 28px; }
     footer { flex-direction: column; }
   }
 </style>

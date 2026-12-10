@@ -6,13 +6,13 @@ import { awards } from '../data/awards.js';
 // short, plain bio drawing on four references Nik named: felixdeufel.net/about (plain tone, collaboration, founding),
 // julian-charriere.net/about (themes, fieldwork, where work is shown), alexanderschubert.net/bio.php (training, influences, roles)
 // and susana-moyaho.com/ABOUT-1 (how the work starts). Festivals and awards live in the lists below.
-// No birth year / hometown line (Nik's rule).
+// No birth year / hometown line (Nik's rule). Refined 2026-12-10: Nik wants it personal, with very little name dropping.
 const bio = [
-  "Nikhil Nagaraj is a sound designer and artist whose practice spans spatial audio, composition, field recording and sound for theatre and dance. His main focus is human hearing and the role sound plays in how we experience space.",
-  "His work often begins with field recordings and with the acoustics of a particular room or site. He builds these into multichannel and binaural pieces, many of them made for dark rooms where listening is the only way in. Recent projects look at how landscapes and their soundscapes change under human influence.",
-  "Trained as a sound engineer, he brings together Indian classical, contemporary classical and electronic music, and since 2016 has worked with gestural and algorithmic composition.",
-  "Collaboration is central to his work. He works closely with theatre and dance companies, musicians and other artists, and has held almost every role in a sound team, from system designer and composer to production mix engineer.",
-  "He is a founding member of the ensemble zLLLL and of 12 Hz Sound Laboratories, and regularly leads workshops and talks on sound design and spatial audio. His work has been presented across Asia, Europe, North and South America, Africa and Australia.",
+  "Nikhil Nagaraj is a sound designer and artist working across spatial audio, composition, field recording and sound for theatre and dance. What interests him most is listening itself: how we hear, and how sound shapes the way we feel a space.",
+  "His work often begins with field recordings and with the acoustics of a specific site. He develops this material into multichannel and binaural compositions, installations and concerts, many of them presented in darkened rooms so that listening becomes the main way into the work. Recent projects deal with how landscapes and their soundscapes change under human influence, and with questions of caste and credit in South Indian classical music.",
+  "Trained as a sound engineer, he moves between Indian classical, contemporary classical and electronic music, and since 2016 has worked with gestural and algorithmic composition.",
+  "Most of what he makes is made with others. For more than fifteen years he has worked with theatre and dance companies, musicians and visual artists, and has taken on almost every role in a sound team, from composer and sound designer to system designer, live mixer and touring technician.",
+  "He is a founding member of 12 Hz Sound Laboratories and the ensemble [z]llll, and regularly leads workshops and talks on sound design and spatial audio. His work has been heard across Asia, Europe, North and South America, Africa and Australia.",
 ];
 
 // from Nik's 2025 CV (+ LinkedIn); order doesn't matter, lists sort newest first
@@ -175,8 +175,10 @@ const FEATURED = 4;
     <link rel="prefetch" href="/" />
   </head>
   <body>
-    <header class="topbar mono">
-      <nav>
+    <!-- no filters on this page, so the page title moves up into the top bar beside the nav -->
+    <header class="topbar">
+      <h1 class="name"><span class="br" aria-hidden="true">[</span>Bio<span class="br" aria-hidden="true">]</span></h1>
+      <nav class="mono">
         <a href="/">Index</a>
         <a href="/bio" class="active" aria-current="page">Bio</a>
         <a href="/contact">Contact</a>
@@ -184,7 +186,6 @@ const FEATURED = 4;
     </header>
 
     <main>
-      <h1 class="name"><span class="br" aria-hidden="true">[</span>Bio<span class="br" aria-hidden="true">]</span></h1>
       <div class="intro">
         <p>Sound designer, spatial audio, immersive experiences.</p>
       </div>
@@ -370,12 +371,12 @@ const FEATURED = 4;
   :focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; }
   .mono { font-family: var(--mono); font-size: 12px; font-weight: 400; letter-spacing: 0.06em; color: var(--muted); }
 
-  .topbar { display: flex; justify-content: flex-end; align-items: center; padding-bottom: 16px; }
+  .topbar { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; padding-bottom: 16px; }
   .topbar nav { display: flex; gap: 28px; }
   .topbar nav a { color: var(--text); }
   .topbar nav a.active { color: var(--accent); }
 
-  .name { margin-top: clamp(32px, 4.5vw, 56px); font-size: clamp(36px, 4.4vw, 60px); line-height: 0.95; font-weight: 800; letter-spacing: -0.035em; }
+  .name { margin: 0; font-size: clamp(36px, 4.4vw, 60px); line-height: 0.95; font-weight: 800; letter-spacing: -0.035em; }
   .name .br { color: var(--accent); }
   .name .br:first-child { margin-right: 0.14em; }
   .name .br:last-child { margin-left: 0.14em; }
