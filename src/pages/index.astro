@@ -444,7 +444,8 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
         .filters::-webkit-scrollbar { display: none; }
         .flt { flex: 0 0 auto; }
         .logo { margin: 22px 0 18px; }
-        .wall { --th: clamp(110px, calc(50svh - 175px), 230px); --min-text: 160px; }
+        .wall { --th: clamp(110px, calc(50svh - 175px), 190px); --min-text: 160px; }   /* phones: the big tiles stay smaller */
+        .wall .card { --tw: min(calc(var(--th) * var(--sz, 1) * var(--ar, 1)), 68vw); }   /* no tile wider than about two thirds of the screen */
         .wall-rows { gap: 18px; }
         .wall-row { gap: 10px; }
         .card-title { font-size: 17px; }
