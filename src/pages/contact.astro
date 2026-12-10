@@ -1,19 +1,16 @@
 ---
 // src/pages/contact.astro — contact form with the 'moment of silence' human check
 import Analytics from '@vercel/analytics/astro';
+import Seo from '../components/Seo.astro';
+import { SOCIALS } from '../data/site.js';
 import GlitchLib from '../components/GlitchLib.astro';
 import Backdrop from '../components/Backdrop.astro';
 import { getProjects } from '../data/projects.js';
 // the glitch backdrop loops through every work (no hover here, so it keeps cycling)
 const projects = await getProjects();
 
-// social links beside the heading; a link without an href is left out
-const socials = [
-  { name: 'Instagram', href: 'https://www.instagram.com/chewed.rock/' },
-  { name: 'LinkedIn', href: 'https://www.linkedin.com/in/nikhil-nagaraj-56585024a/' },
-  { name: 'SoundCloud', href: 'https://soundcloud.com/nikhilnagaraj' },
-  { name: 'Bandcamp', href: 'https://nikhilnagaraj.bandcamp.com/' },
-].filter((s) => s.href);
+// social links beside the heading (kept in src/data/site.js, also used for search engines)
+const socials = SOCIALS;
 ---
 
 <!doctype html>
@@ -21,12 +18,11 @@ const socials = [
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>contact · nikhil nagaraj</title>
-    <link rel="icon" href="/icons/nn.ico?v=9" sizes="32x32" />
-    <link rel="icon" type="image/svg+xml" href="/icons/nn.svg?v=9" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/icons/nn-180.png?v=9" />
-    <link rel="manifest" href="/site.webmanifest?v=9" />
-    <meta name="description" content="Get in touch with Nikhil Nagaraj, sound designer working in spatial audio." />
+    <Seo
+      title="contact · nikhil nagaraj"
+      description="Get in touch with Nikhil Nagaraj, sound designer working in spatial audio."
+      path="/contact"
+    />
     <!-- self-hosted variable fonts (latin), no render-blocking trip to google -->
     <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />

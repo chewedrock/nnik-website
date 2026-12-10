@@ -1,0 +1,47 @@
+---
+import { SITE } from '../data/site.js';
+// shared <head> tags for search engines and link previews: title, description, canonical url,
+// favicons (Google needs a square PNG/ICO of 48px or more, linked from the homepage),
+// Open Graph / Twitter cards and structured data (JSON-LD).
+// Keep the favicon URLs below stable: Google re-fetches them only now and then.
+interface Props {
+  title: string;
+  description: string;
+  path: string; // e.g. '/', '/bio', '/works/if-we-vanish'
+  image?: string; // site-relative or absolute; defaults to the [ nikhil nagaraj ] card
+  imageAlt?: string;
+  type?: 'website' | 'profile' | 'article';
+  jsonld?: object | object[];
+}
+const { title, description, path, image = '/og.png', imageAlt = 'nikhil nagaraj, sound design', type = 'website', jsonld } = Astro.props;
+const url = SITE + (path === '/' ? '/' : path.replace(/\/$/, ''));
+const img = image.startsWith('http') ? image : SITE + image;
+const ld = jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [];
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={url} />
+
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+<link rel="icon" type="image/svg+xml" href="/icons/nn.svg?v=9" />
+<link rel="icon" type="image/png" sizes="96x96" href="/icons/nn-96.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/nn-192.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/icons/nn-180.png?v=9" />
+<link rel="manifest" href="/site.webmanifest?v=9" />
+<meta name="theme-color" content="#0c0c0c" />
+
+<meta property="og:site_name" content="nikhil nagaraj" />
+<meta property="og:type" content={type} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={url} />
+<meta property="og:image" content={img} />
+<meta property="og:image:alt" content={imageAlt} />
+<meta property="og:locale" content="en_IN" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={img} />
+
+{ld.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}
