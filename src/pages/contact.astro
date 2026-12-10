@@ -40,34 +40,26 @@ const projects = await getProjects();
     </header>
 
     <main>
-      <h1 class="name"><span class="br" aria-hidden="true">[</span>Contact<span class="br" aria-hidden="true">]</span></h1>
+      <div class="contact-head">
+        <h1 class="name"><span class="br" aria-hidden="true">[</span>Contact<span class="br" aria-hidden="true">]</span></h1>
+        <div class="spec-sheet mono">
+          <div class="spec-row"><span>human check</span><span>a moment of silence</span></div>
+          <div class="spec-row"><span>status</span><span id="sidebarStatus">waiting</span></div>
+        </div>
+      </div>
 
       <div class="contact-grid">
-        <div class="contact-info">
-          <!-- the glitch backdrop, shown up close: a monitor that loops through the works and links to the one on screen -->
-          <a class="monitor" id="monitor" href="/" aria-label="now looping: a project">
-            <canvas id="monitorCanvas" width="320" height="180" aria-hidden="true"></canvas>
-            <span class="monitor-lines" aria-hidden="true"></span>
-            <span class="monitor-tag mono" aria-hidden="true"><span class="rec">●</span> now looping</span>
-            <span class="monitor-title mono" id="monitorTitle"></span>
-          </a>
-          <div class="spec-sheet mono">
-            <div class="spec-row"><span>human check</span><span>a moment of silence</span></div>
-            <div class="spec-row"><span>status</span><span id="sidebarStatus">waiting</span></div>
-          </div>
-        </div>
-
         <form id="contactForm" action="https://formspree.io/f/mjywyjgo" method="POST" class="contact-form">
           <!-- Invisible bot honeypot -->
           <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hp-field" aria-hidden="true" />
           <input type="hidden" id="calibrationToken" name="calibration_verification" value="" />
 
-          <div class="form-group">
+          <div class="form-group f-name">
             <label for="name">Name</label>
             <input type="text" id="name" name="name" autocomplete="name" required placeholder="your name" />
           </div>
 
-          <div class="form-group">
+          <div class="form-group f-email">
             <label for="email">Email</label>
             <input type="email" id="email" name="email" autocomplete="email" required placeholder="your@email.com" />
           </div>
@@ -87,14 +79,14 @@ const projects = await getProjects();
             </div>
           </section>
 
-          <div class="form-group">
+          <div class="form-group f-subject">
             <label for="subject">Subject</label>
             <input type="text" id="subject" name="subject" required placeholder="project, collaboration, hello" />
           </div>
 
-          <div class="form-group">
+          <div class="form-group f-message">
             <label for="message">Message</label>
-            <textarea id="message" name="message" rows="6" required placeholder="tell me about your project"></textarea>
+            <textarea id="message" name="message" rows="7" required placeholder="tell me about your project"></textarea>
           </div>
 
           <div class="submit-row">
@@ -112,35 +104,6 @@ const projects = await getProjects();
     <Analytics />
 
     <script is:inline>
-      // monitor: mirror the backdrop canvas at full strength and caption the project on screen
-      (() => {
-        const src = document.querySelector('.backdrop-canvas');
-        const mon = document.getElementById('monitor');
-        const cv = document.getElementById('monitorCanvas');
-        const title = document.getElementById('monitorTitle');
-        const wrap = document.querySelector('.backdrop');
-        if (!src || !mon || !cv) return;
-        const ctx = cv.getContext('2d');
-        function show(id, t) {
-          if (!id) return;
-          mon.href = '/works/' + id;
-          mon.setAttribute('aria-label', 'now looping: ' + (t || id));
-          title.textContent = t || '';
-          mon.classList.remove('is-cut'); void mon.offsetWidth; mon.classList.add('is-cut');
-        }
-        document.addEventListener('backdrop:show', (e) => show(e.detail.id, e.detail.title));
-        if (wrap) show(wrap.dataset.id, wrap.dataset.title);
-        let last = 0;
-        function tick(t) {
-          requestAnimationFrame(tick);
-          if (document.hidden || t - last < 1000 / 24) return;
-          last = t;
-          if (cv.width !== src.width) { cv.width = src.width; cv.height = src.height; }
-          ctx.drawImage(src, 0, 0);
-        }
-        requestAnimationFrame(tick);
-      })();
-
       document.addEventListener('DOMContentLoaded', () => {
         const form = document.getElementById('contactForm');
         const gateModule = document.getElementById('gateModule');
@@ -349,44 +312,29 @@ const projects = await getProjects();
       radial-gradient(ellipse at center, transparent 35%, rgba(12,12,12,0.85) 100%);
   }
 
-  /* contact only: the backdrop sits a little brighter than on the homepage */
-  .backdrop.is-on .backdrop-canvas { opacity: 0.46; }
+  /* contact only: the backdrop is brighter here, and the form is see-through so the video stays part of the page */
+  .backdrop.is-on .backdrop-canvas { opacity: 0.48; }
 
-  /* the monitor fills the left column with the glitch loop, up close and full strength */
-  .contact-info { position: sticky; top: 28px; display: flex; flex-direction: column; gap: 18px; }
-  .monitor {
-    position: relative; display: block; overflow: hidden;
-    aspect-ratio: 4 / 5;
-    max-height: calc(100vh - 140px);
-    border: 1px solid var(--line);
-    background: #000;
-  }
-  .monitor canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(1.25) contrast(1.1); }
-  .monitor-lines {
-    position: absolute; inset: 0; pointer-events: none;
-    background:
-      repeating-linear-gradient(to bottom, rgba(0,0,0,0.4) 0 1px, transparent 1px 3px),
-      linear-gradient(to bottom, rgba(0,0,0,0.55), transparent 14%, transparent 84%, rgba(0,0,0,0.65)),
-      radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,0.6) 100%);
-  }
-  .monitor-tag, .monitor-title { position: absolute; left: 14px; right: 14px; color: var(--text); text-shadow: 0 0 6px #000; }
-  .monitor-tag { top: 12px; }
-  .monitor-tag .rec { color: var(--accent); animation: rec 1.6s steps(1) infinite; }
-  .monitor-title { bottom: 12px; color: var(--accent); }
-  .monitor:hover, .monitor:focus-visible { border-color: var(--accent); }
-  .monitor:hover .monitor-title::after { content: ' →'; }
-  .monitor.is-cut canvas { animation: cut .35s steps(3) 1; }
-  @keyframes rec { 50% { opacity: 0; } }
-  @keyframes cut { 0% { transform: translateX(-3%) scaleY(1.04); } 50% { transform: translateX(2%); } 100% { transform: none; } }
-  @media (prefers-reduced-motion: reduce) { .monitor-tag .rec, .monitor.is-cut canvas { animation: none; } }
+  .contact-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px 48px; flex-wrap: wrap; }
+  .contact-head .spec-sheet { min-width: min(320px, 100%); }
+  .contact-head .spec-row { padding: 4px 0; }
 
-  .contact-grid {
+  .contact-grid { margin-top: 48px; }
+  /* the form takes the full width: fields on the left, the human check and send on the right */
+  .contact-form {
     display: grid;
-    grid-template-columns: 1fr 1.65fr;
-    gap: clamp(32px, 6vw, 80px);
+    grid-template-columns: 1fr 1fr;
+    column-gap: clamp(24px, 4vw, 56px);
+    row-gap: 24px;
     align-items: start;
-    margin-top: 48px;
   }
+  .f-name { grid-column: 1; grid-row: 1; }
+  .f-email { grid-column: 1; grid-row: 2; }
+  .f-subject { grid-column: 1; grid-row: 3; }
+  .f-message { grid-column: 1; grid-row: 4; }
+  .gate-module { grid-column: 2; grid-row: 1 / span 4; align-self: stretch; display: flex; flex-direction: column; }
+  .gate-module .silence-stage { flex: 1; min-height: 240px; }
+  .submit-row { grid-column: 2; grid-row: 5; justify-self: end; }
 
   .spec-row {
     display: flex;
@@ -397,7 +345,6 @@ const projects = await getProjects();
   .spec-row span:first-child { color: var(--accent); }
   .spec-row span:last-child { color: var(--text); }
 
-  .contact-form { display: flex; flex-direction: column; gap: 24px; }
   .form-group { display: flex; flex-direction: column; gap: 8px; }
 
   label {
@@ -412,10 +359,10 @@ const projects = await getProjects();
   input,
   textarea {
     width: 100%;
-    background: rgba(12, 12, 12, 0.72);
-    -webkit-backdrop-filter: blur(3px);
-    backdrop-filter: blur(3px);
-    border: 1px solid var(--line);
+    background: rgba(12, 12, 12, 0.38);
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
+    border: 1px solid rgba(232, 230, 225, 0.16);
     border-radius: 0;
     padding: 13px 14px;
     color: var(--accent);
@@ -439,10 +386,10 @@ const projects = await getProjects();
 
   /* Human check: a moment of silence */
   .gate-module {
-    border: 1px solid var(--border);
-    background: rgba(12, 12, 12, 0.72);
-    -webkit-backdrop-filter: blur(3px);
-    backdrop-filter: blur(3px);
+    border: 1px solid rgba(232, 230, 225, 0.16);
+    background: rgba(12, 12, 12, 0.3);
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
     padding: 1.25rem;
     transition: border-color 0.3s ease;
   }
@@ -472,8 +419,8 @@ const projects = await getProjects();
   .silence-stage {
     position: relative;
     height: 240px;
-    border: 1px solid var(--border);
-    background: var(--bg);
+    border: 1px solid rgba(232, 230, 225, 0.12);
+    background: rgba(12, 12, 12, 0.55);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -568,13 +515,12 @@ const projects = await getProjects();
   .submit-btn:not(:disabled):hover { color: var(--text); }
 
   @media (max-width: 768px) {
-    .contact-grid {
-      grid-template-columns: 1fr;
-      gap: 32px;
-      margin-top: 32px;
-    }
-    .contact-info { position: static; }
-    .monitor { aspect-ratio: 16 / 10; max-height: none; }
+    .contact-grid { margin-top: 32px; }
+    .contact-head .spec-sheet { width: 100%; }
+    .contact-form { grid-template-columns: 1fr; }
+    .f-name, .f-email, .f-subject, .f-message, .gate-module, .submit-row { grid-column: 1; grid-row: auto; }
+    .submit-row { justify-self: start; }
+    .gate-module .silence-stage { flex: none; height: 240px; }
   }
 
   @media (max-width: 640px) {
