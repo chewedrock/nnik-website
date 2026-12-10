@@ -8,12 +8,20 @@ import { getProjects, FILTERS } from '../data/projects.js';
 
 const sortedProjects = await getProjects();
 const filters = FILTERS.map((f) => ({ f, n: sortedProjects.filter((p) => p.filter === f).length })).filter((x) => x.n);
-// thumbnail shapes cycle so the wall reads as a loose archive, not a strict grid
 // every work gets its own size and shape on the wall, picked from its name so it stays the same between visits
 const hash = (str) => { let h = 2166136261; for (const ch of str) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
 const SIZES = [1, 0.74, 0.88, 0.78, 0.95, 0.7, 0.84];
 const RATIOS = [0.72, 1.6, 1, 1.85, 0.8, 1.3, 1.5, 0.66];
-const tileStyle = (id, i) => { const h = hash(id); return `--sz:${SIZES[(h + i * 3) % SIZES.length]};--ar:${RATIOS[(h >>> 8) % RATIOS.length]}`; };
+// works Nik wants bigger than their random pick (full height, wider shape)
+const SHAPE = { 'if-we-vanish': { sz: 1, ar: 1.3 } };
+const tileStyle = (id, i) => {
+  const h = hash(id);
+  let sz = SIZES[(h + i * 3) % SIZES.length], ar = RATIOS[(h >>> 8) % RATIOS.length];
+  // a small size on a narrow shape is easy to miss: stand it full height and a little wider
+  if (sz * sz * ar < 0.6) { sz = 1; ar = +(ar * 1.25).toFixed(2); }
+  ({ sz = sz, ar = ar } = SHAPE[id] || {});
+  return `--sz:${sz};--ar:${ar}`;
+};
 const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filter((_, i) => i % 2 === 1)];
 ---
 
@@ -122,7 +130,7 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
       }
 
       /* ---------- the wall: two rows that slide sideways in opposite directions and loop (after julian charrière) ---------- */
-      html, body { overflow-x: clip; }
+      html { overflow-x: clip; }   /* only the window clips, so the wall runs edge to edge on wide screens too */
       .wall {
         --th: clamp(120px, calc(50svh - 219px), 300px); /* both rows + titles fit the first screen; the script fine-tunes it */
         position: relative;
@@ -434,11 +442,13 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
       @media (max-width: 640px) {
         .topbar nav { gap: 18px; }
         .topbar { flex-direction: column-reverse; align-items: flex-end; }
-        .filters { align-self: stretch; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 14px; margin: 0 calc(-1 * var(--pad)); padding: 0 var(--pad); }
-        .filters::-webkit-scrollbar { display: none; }
+        .filters { align-self: stretch; flex-wrap: wrap; gap: 6px 12px; font-size: 11px; letter-spacing: 0.04em; }   /* phones: every filter visible, on two short lines, no sideways scroll */
+        .flt .br { margin: 0 .1em; }
         .flt { flex: 0 0 auto; }
         .logo { margin: 22px 0 18px; }
-        .wall { --th: clamp(110px, calc(50svh - 175px), 230px); --min-text: 160px; }
+        .wall { --th: clamp(110px, calc(50svh - 175px), 190px); --min-text: 160px; }   /* phones: the big tiles stay smaller */
+        .wall .card { --tw: min(calc(var(--th) * var(--sz, 1) * var(--ar, 1)), 68vw); }   /* no tile wider than about two thirds of the screen */
+        .chip { left: 6px; bottom: 6px; padding: 2px 5px; font-size: 9px; letter-spacing: 0.04em; }   /* phones: smaller date tags */
         .wall-rows { gap: 18px; }
         .wall-row { gap: 10px; }
         .card-title { font-size: 17px; }
@@ -1157,7 +1167,9 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
         }
 
         // row 0 moves left as x grows, row 1 moves right; both wrap every set width
-        const offset = (row) => isStatic ? pad() : (row.r === 0 ? -mod(x, row.w) : mod(x, row.w) - row.w) + pad();
+        // same spots as before (first work lines up with the name at rest), but always kept within one set width left of the screen edge,
+        // so a tile always fills the left edge too: the wall runs edge to edge on every screen
+        const offset = (row) => isStatic ? pad() : (row.r === 0 ? -mod(x - pad(), row.w) : mod(x + pad(), row.w) - row.w);
         function place() {
           rows.forEach((row) => { row.off = offset(row); row.el.style.transform = `translate3d(${row.off.toFixed(1)}px,0,0)`; });
           centreUpdate();
