@@ -3,6 +3,8 @@
 // (the homepage popup shows the same thing; this is the shareable, linkable version)
 import Analytics from '@vercel/analytics/astro';
 import Umami from '../../components/Umami.astro';
+import Seo from '../../components/Seo.astro';
+import { SITE } from '../../data/site.js';
 import GlitchLib from '../../components/GlitchLib.astro';
 import Backdrop from '../../components/Backdrop.astro';
 import { getProjects, linkParts, playerFor } from '../../data/projects.js';
@@ -28,8 +30,22 @@ const perfs = (p.performances || []).map((x) => (x && typeof x === 'object' && x
 const player = playerFor(p);
 const gallery = Array.isArray(p.gallery) ? p.gallery : [];
 const title = `${p.title.toLowerCase()} · nikhil nagaraj`;
-const summary = String(p.description || p.subtitle || '').split('\n')[0].slice(0, 180);
-const site = 'https://nnik.in';
+// first line of the text, cut at a word near 160 characters (what search results show)
+const first = String(p.description || p.subtitle || '').split('\n')[0];
+const summary = first.length <= 160 ? first : first.slice(0, 157).replace(/\s+\S*$/, '') + '…';
+const site = SITE;
+// structured data: this work, made by Nik
+const work = {
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  name: p.title,
+  url: `${site}/works/${p.id}`,
+  description: summary,
+  ...(p.subtitle ? { genre: p.subtitle } : {}),
+  ...(p.year ? { temporalCoverage: String(p.year).replace('–', '/') } : {}),
+  ...(p.poster ? { image: `${site}${p.poster.split('?')[0]}` } : {}),
+  creator: { '@type': 'Person', '@id': `${site}/#person`, name: 'Nikhil Nagaraj', url: `${site}/` },
+};
 ---
 
 <!doctype html>
@@ -37,18 +53,15 @@ const site = 'https://nnik.in';
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{title}</title>
-    <meta name="description" content={summary} />
-    <link rel="canonical" href={`${site}/works/${p.id}`} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={summary} />
-    {p.poster && <meta property="og:image" content={`${site}${p.poster}`} />}
-    <meta property="og:url" content={`${site}/works/${p.id}`} />
-    <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" href="/icons/nn.ico?v=9" sizes="32x32" />
-    <link rel="icon" type="image/svg+xml" href="/icons/nn.svg?v=9" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/icons/nn-180.png?v=9" />
-    <link rel="manifest" href="/site.webmanifest?v=9" />
+    <Seo
+      title={title}
+      description={summary}
+      path={`/works/${p.id}`}
+      image={p.poster ? p.poster.split('?')[0] : undefined}
+      imageAlt={p.poster ? `${p.title.toLowerCase()}, ${String(p.subtitle || '').toLowerCase()}` : undefined}
+      type="article"
+      jsonld={work}
+    />
     <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
     <style is:inline>

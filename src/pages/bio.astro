@@ -2,6 +2,8 @@
 // src/pages/bio.astro: bio text, portrait, photo grid and the collapsible lists
 import Analytics from '@vercel/analytics/astro';
 import Umami from '../components/Umami.astro';
+import { PERSON } from '../data/site.js';
+import Seo from '../components/Seo.astro';
 import { awards } from '../data/awards.js';
 
 // short, plain bio drawing on four references Nik named: felixdeufel.net/about (plain tone, collaboration, founding),
@@ -162,12 +164,13 @@ const FEATURED = 4;
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>bio · nikhil nagaraj</title>
-    <link rel="icon" href="/icons/nn.ico?v=9" sizes="32x32" />
-    <link rel="icon" type="image/svg+xml" href="/icons/nn.svg?v=9" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/icons/nn-180.png?v=9" />
-    <link rel="manifest" href="/site.webmanifest?v=9" />
-    <meta name="description" content="Nikhil Nagaraj is a sound designer and artist working with spatial audio, composition, field recording and live sound for theatre and dance." />
+    <Seo
+      title="bio · nikhil nagaraj"
+      description="Nikhil Nagaraj is a sound designer and artist working with spatial audio, composition, field recording and live sound for theatre and dance."
+      path="/bio"
+      type="profile"
+      jsonld={{ '@context': 'https://schema.org', '@type': 'ProfilePage', url: 'https://nnik.in/bio', mainEntity: PERSON }}
+    />
     <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
     <style is:inline>
