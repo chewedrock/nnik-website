@@ -175,8 +175,10 @@ const FEATURED = 4;
     <link rel="prefetch" href="/" />
   </head>
   <body>
-    <header class="topbar mono">
-      <nav>
+    <!-- no filters on this page, so the page title moves up into the top bar beside the nav -->
+    <header class="topbar">
+      <h1 class="name"><span class="br" aria-hidden="true">[</span>Bio<span class="br" aria-hidden="true">]</span></h1>
+      <nav class="mono">
         <a href="/">Index</a>
         <a href="/bio" class="active" aria-current="page">Bio</a>
         <a href="/contact">Contact</a>
@@ -184,7 +186,6 @@ const FEATURED = 4;
     </header>
 
     <main>
-      <h1 class="name"><span class="br" aria-hidden="true">[</span>Bio<span class="br" aria-hidden="true">]</span></h1>
       <div class="intro">
         <p>Sound designer, spatial audio, immersive experiences.</p>
       </div>
@@ -370,12 +371,12 @@ const FEATURED = 4;
   :focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; }
   .mono { font-family: var(--mono); font-size: 12px; font-weight: 400; letter-spacing: 0.06em; color: var(--muted); }
 
-  .topbar { display: flex; justify-content: flex-end; align-items: center; padding-bottom: 16px; }
+  .topbar { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; padding-bottom: 16px; }
   .topbar nav { display: flex; gap: 28px; }
   .topbar nav a { color: var(--text); }
   .topbar nav a.active { color: var(--accent); }
 
-  .name { margin-top: clamp(32px, 4.5vw, 56px); font-size: clamp(36px, 4.4vw, 60px); line-height: 0.95; font-weight: 800; letter-spacing: -0.035em; }
+  .name { margin: 0; font-size: clamp(36px, 4.4vw, 60px); line-height: 0.95; font-weight: 800; letter-spacing: -0.035em; }
   .name .br { color: var(--accent); }
   .name .br:first-child { margin-right: 0.14em; }
   .name .br:last-child { margin-left: 0.14em; }
