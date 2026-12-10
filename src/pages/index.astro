@@ -148,7 +148,7 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
       .wall .card-title { font-size: 16px; line-height: 1.2; }
       .wall .card-sub { font-size: 12px; line-height: 1.4; margin-top: 2px; }
       /* titles and subtitles wrap instead of getting cut; the script leaves room for the tallest text in each row */
-      .wall-hint { display: flex; justify-content: space-between; gap: 16px; margin-top: 18px; }
+      .wall-hint { display: flex; justify-content: flex-end; gap: 16px; margin-top: 18px; }
       @media (max-height: 600px) { .wall-hint { display: none; } } /* very short phones: the hint gives its line to the works */
       .wall-hint .br { color: var(--accent); font-weight: 700; margin: 0 .35em; }
       .wall:not(.is-live) + .wall-hint .wall-how, .wall.is-static + .wall-hint .wall-how { visibility: hidden; }
@@ -372,6 +372,13 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
       .modal-photos.is-depth button { transform: translate3d(0, var(--ty, 0px), 0); will-change: transform; }
       .modal-photos.is-depth img { transform: none; translate: 0 var(--py, 0px); scale: 1.14; will-change: translate; transition: filter 0.4s ease, scale 0.6s ease; }
       .modal-photos.is-depth button:hover img, .modal-photos.is-depth button:focus-visible img { transform: none; scale: 1.17; }
+      /* where the browser supports scroll-driven animation, the drift runs on the compositor with the scroll itself (no script, no lag) */
+      .modal-photos.is-sdrift button { transform: none; animation: nnDrift linear both; }
+      .modal-photos.is-sdrift img { animation: nnPan linear both; }
+      .modal-photos.is-sdrift.is-sdrift button { animation-timeline: view(); view-timeline-name: --tile; }
+      .modal-photos.is-sdrift.is-sdrift button img { animation-timeline: --tile; }   /* the frame clips (so it scrolls), so the picture follows its frame's timeline */   /* own rule: a minifier would fold it into the shorthand, where browsers drop it */
+      @keyframes nnDrift { from { translate: 0 var(--d, 0px); } to { translate: 0 calc(-1 * var(--d, 0px)); } }
+      @keyframes nnPan { from { translate: 0 -6%; } to { translate: 0 6%; } }
       .modal-photos button:hover::after, .modal-photos button:focus-visible::after { opacity: 1; }
 
       .lightbox { position: fixed; inset: 0; z-index: 200; background: rgba(6,6,6,.96); display: flex; align-items: center; justify-content: center; padding: 56px 72px; }
@@ -515,7 +522,7 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
         ))}
       </div>
     </main>
-    <p class="wall-hint mono"><span>newest first</span><span class="wall-how"><span class="br">[</span>⇄<span class="br">]</span> scroll, swipe or drag</span></p>
+    <p class="wall-hint mono"><span class="wall-how"><span class="br">[</span>⇄<span class="br">]</span> scroll, swipe or drag</span></p>
     <script type="application/json" id="projects-data" set:html={JSON.stringify(sortedProjects)} />
 
     <footer class="mono">
@@ -785,7 +792,9 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
         };
         const depthTick = () => { if (!depthQueued) { depthQueued = true; requestAnimationFrame(depthFrame); } };
         const depthReset = () => { depthDirty = true; depthTick(); };
-        if (!reduceMotion && depthBox && depthGrid) {
+        const sdrift = !reduceMotion && window.CSS && CSS.supports('animation-timeline: view()');
+        if (sdrift && depthGrid) depthGrid.classList.add('is-depth', 'is-sdrift');
+        else if (!reduceMotion && depthBox && depthGrid) {
           depthGrid.classList.add('is-depth');
           depthBox.addEventListener('scroll', depthTick, { passive: true });
           addEventListener('resize', depthReset, { passive: true });
@@ -868,7 +877,8 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
             return b;
           }));
           photosSec.hidden = gal.length === 0;
-          if (depthGrid.classList.contains('is-depth')) { depthTiles = Array.from(photos.children, (el) => ({ el, ty: 0, py: 0, y: 0, h: 0 })); depthReset(); }
+          if (sdrift) Array.from(photos.children).forEach((el, i) => el.style.setProperty('--d', Math.round(56 * SPEEDS[i % SPEEDS.length] / 0.14) + 'px'));
+          else if (depthGrid.classList.contains('is-depth')) { depthTiles = Array.from(photos.children, (el) => ({ el, ty: 0, py: 0, y: 0, h: 0 })); depthReset(); }
           const audSec = document.getElementById('modalAudioSection');
           const aud = document.getElementById('modalAudio');
           if (data.spotifyShow || (data.episodes && data.episodes.length) || (data.tracks && data.tracks.length)) {
