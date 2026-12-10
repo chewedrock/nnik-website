@@ -1,10 +1,9 @@
 ---
 // Deeper visitor stats with Umami Cloud (free plan, no cookies, ~2 KB).
-// Turned on by setting PUBLIC_UMAMI_ID in Vercel to the site's "Website ID" from cloud.umami.is.
-// Without it, nothing is added to the page.
+// Website ID from Nik's Umami account (EU region); it's public by design, like any tracking snippet.
 // Umami follows pop-ups on its own (they change the address to /works/<project>).
 // Extra events: "outbound" (clicks to instagram, bandcamp, press, etc.) and "contact sent".
-const id = import.meta.env.PUBLIC_UMAMI_ID;
+const id = 'be9a57a3-c3c6-4687-a3a2-17d1d9c1b4c1';
 ---
 {id && (
   <>
