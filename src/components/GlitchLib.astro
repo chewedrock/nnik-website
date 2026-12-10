@@ -1,7 +1,7 @@
 ---
 // Shared WebGL glitch renderer: window.nnGlitch(canvas) -> render(el, w, h, opts)
 ---
-    <script is:inline>
+    <script>
       // Shared GPU glitch renderer (WebGL). The old version did the glitch per pixel in JavaScript
       // and read every frame back from the canvas, which starved the page while hovering.
       window.nnGlitch = function (canvas) {

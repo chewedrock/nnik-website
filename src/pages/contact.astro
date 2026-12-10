@@ -111,7 +111,7 @@ const socials = SOCIALS;
     <Analytics />
     <Umami />
 
-    <script is:inline>
+    <script>
       document.addEventListener('DOMContentLoaded', () => {
         const form = document.getElementById('contactForm');
         const gateModule = document.getElementById('gateModule');
@@ -322,9 +322,6 @@ const socials = SOCIALS;
   .name .br { color: var(--accent); }
   .name .br:first-child { margin-right: 0.14em; }
   .name .br:last-child { margin-left: 0.14em; }
-
-  /* the backdrop is brighter here (opacity prop), and the form is see-through so the video stays part of the page */
-
 
   .socials { list-style: none; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px 24px; }
   .socials a { color: var(--text); font-size: 13px; }
@@ -546,8 +543,7 @@ const socials = SOCIALS;
     /* phones: the social links drop to their own line under the title */
     .topbar { flex-wrap: wrap; row-gap: 20px; }
     .topbar-right { display: contents; }
-    .socials { order: 3; flex-basis: 100%; justify-content: flex-start; gap: 8px 18px; }
-    .socials { display: grid; grid-template-columns: repeat(2, max-content); column-gap: 28px; }
+    .socials { order: 3; flex-basis: 100%; display: grid; justify-content: flex-start; grid-template-columns: repeat(2, max-content); gap: 8px 28px; }
     footer { flex-direction: column; }
   }
 </style>
