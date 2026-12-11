@@ -431,8 +431,8 @@ const FEATURED = 4;
   .mosaic.is-depth .shot img { transform: none; translate: 0 var(--py, 0px); scale: 1.14; will-change: translate; }
   .mosaic.is-depth .shot:hover img { transform: none; scale: 1.17; }
   /* where the browser supports scroll-driven animation, the drift runs on the compositor with the scroll itself (no script, no lag) */
-  .mosaic.is-sdrift .shot { transform: none; animation: nnDrift linear both; }
-  .mosaic.is-sdrift .shot img { animation: nnPan linear both; }
+  .mosaic.is-sdrift .shot { transform: none; animation: nnDrift linear both; will-change: translate; }
+  .mosaic.is-sdrift .shot img { animation: nnPan linear both; will-change: translate; }   /* own GPU layers up front: no repaint as they start moving */
   .mosaic.is-sdrift.is-sdrift .shot { animation-timeline: view(); view-timeline-name: --tile; }
   .mosaic.is-sdrift.is-sdrift .shot img { animation-timeline: --tile; }   /* the frame clips (so it scrolls), so the picture follows its frame's timeline */   /* own rule: a minifier would fold it into the shorthand, where browsers drop it */
   @keyframes nnDrift { from { translate: 0 var(--d, 0px); } to { translate: 0 calc(-1 * var(--d, 0px)); } }
