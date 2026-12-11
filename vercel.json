@@ -143,380 +143,6 @@
       "permanent": true
     },
     {
-      "source": "/nikhil-nagaraj",
-      "has": [
-        {
-          "type": "host",
-          "value": "12hz.in"
-        }
-      ],
-      "destination": "https://nikhilnagaraj.in/bio",
-      "permanent": true
-    },
-    {
-      "source": "/nikhil-nagaraj/",
-      "has": [
-        {
-          "type": "host",
-          "value": "12hz.in"
-        }
-      ],
-      "destination": "https://nikhilnagaraj.in/bio",
-      "permanent": true
-    },
-    {
-      "source": "/about",
-      "has": [
-        {
-          "type": "host",
-          "value": "12hz.in"
-        }
-      ],
-      "destination": "https://nikhilnagaraj.in/bio",
-      "permanent": true
-    },
-    {
-      "source": "/about/",
-      "has": [
-        {
-          "type": "host",
-          "value": "12hz.in"
-        }
-      ],
-      "destination": "https://nikhilnagaraj.in/bio",
-      "permanent": true
-    },
-    {
-      "source": "/contact",
-      "has": [
-        {
-          "type": "host",
-          "value": "12hz.in"
-        }
-      ],
-      "destination": "https://nikhilnagaraj.in/contact",
-      "permanent": true
-    },
-    {
-      "source": "/contact/",
-      "has": [
-        {
-          "type": "host",
-          "value": "12hz.in"
-        }
-      ],
-      "destination": "https://nikhilnagaraj.in/contact",
-      "permanent": true
-    },
-    {
-      "source": "/projects",
-      "has": [
-        {
-          "type": "host",
-          "value": "12hz.in"
-        }
-      ],
-      "destination": "https://nikhilnagaraj.in/",
-      "permanent": true
-    },
-    {
-      "source": "/projects/",
-      "has": [
-        {
-          "type": "host",
-          "value": "12hz.in"
-        }
-      ],
-      "destination": "https://nikhilnagaraj.in/",
-      "permanent": true
-    },
-    {
-      "source": "/eidgah-ke-jinnat",
-      "has": [
-        {
-          "type": "host",
-          "value": "12hz.in"
-        }
-      ],
-      "destination": "https://nikhilnagaraj.in/works/eidgah-ke-jinnat",
-      "permanent": true
-    },
-    {
-      "source": "/eidgah-ke-jinnat/",
-      "has": [
-        {
-          "type": "host",
-          "value": "12hz.in"
-        }
-      ],
-      "destination": "https://nikhilnagaraj.in/works/eidgah-ke-jinnat",
-      "permanent": true
-    },
-    {
-      "source": "/if-we-vanish-performance",
-      "has": [
-        {
-          "type": "host",
-          "value": "12hz.in"
-        }
-      ],
-      "destination": "https://nikhilnagaraj.in/works/if-we-vanish",
-      "permanent": true
-    },
-    {
-      "source": "/if-we-vanish-performance/",
-      "has": [
-        {
-          "type": "host",
-          "value": "12hz.in"
-        }
-      ],
-      "destination": "https://nikhilnagaraj.in/works/if-we-vanish",
-      "permanent": true
-    },
-    {
-      "source": "/if-we-vanish",
-      "has": [
-        {
-          "type": "host",
-          "value": "12hz.in"
-        }
-      ],
-      "destination": "https://nikhilnagaraj.in/works/if-we-vanish",
-      "permanent": true
-    },
-    {
-      "source": "/if-we-vanish/",
-      "has": [
-        {
-          "type": "host",
-          "value": "12hz.in"
-        }
-      ],
-      "destination": "https://nikhilnagaraj.in/works/if-we-vanish",
-      "permanent": true
-    },
-    {
-      "source": "/i-am-not-here",
-      "has": [
-        {
-          "type": "host",
-          "value": "12hz.in"
-        }
-      ],
-      "destination": "https://nikhilnagaraj.in/works/i-am-not-here",
-      "permanent": true
-    },
-    {
-      "source": "/i-am-not-here/",
-      "has": [
-        {
-          "type": "host",
-          "value": "12hz.in"
-        }
-      ],
-      "destination": "https://nikhilnagaraj.in/works/i-am-not-here",
-      "permanent": true
-    },
-    {
-      "source": "/:path*",
-      "has": [
-        {
-          "type": "host",
-          "value": "12hz.in"
-        }
-      ],
-      "destination": "https://nikhilnagaraj.in/",
-      "permanent": true
-    },
-    {
-      "source": "/nikhil-nagaraj",
-      "has": [
-        {
-          "type": "host",
-          "value": "www.12hz.in"
-        }
-      ],
-      "destination": "https://nikhilnagaraj.in/bio",
-      "permanent": true
-    },
-    {
-      "source": "/nikhil-nagaraj/",
-      "has": [
-        {
-          "type": "host",
-          "value": "www.12hz.in"
-        }
-      ],
-      "destination": "https://nikhilnagaraj.in/bio",
-      "permanent": true
-    },
-    {
-      "source": "/about",
-      "has": [
-        {
-          "type": "host",
-          "value": "www.12hz.in"
-        }
-      ],
-      "destination": "https://nikhilnagaraj.in/bio",
-      "permanent": true
-    },
-    {
-      "source": "/about/",
-      "has": [
-        {
-          "type": "host",
-          "value": "www.12hz.in"
-        }
-      ],
-      "destination": "https://nikhilnagaraj.in/bio",
-      "permanent": true
-    },
-    {
-      "source": "/contact",
-      "has": [
-        {
-          "type": "host",
-          "value": "www.12hz.in"
-        }
-      ],
-      "destination": "https://nikhilnagaraj.in/contact",
-      "permanent": true
-    },
-    {
-      "source": "/contact/",
-      "has": [
-        {
-          "type": "host",
-          "value": "www.12hz.in"
-        }
-      ],
-      "destination": "https://nikhilnagaraj.in/contact",
-      "permanent": true
-    },
-    {
-      "source": "/projects",
-      "has": [
-        {
-          "type": "host",
-          "value": "www.12hz.in"
-        }
-      ],
-      "destination": "https://nikhilnagaraj.in/",
-      "permanent": true
-    },
-    {
-      "source": "/projects/",
-      "has": [
-        {
-          "type": "host",
-          "value": "www.12hz.in"
-        }
-      ],
-      "destination": "https://nikhilnagaraj.in/",
-      "permanent": true
-    },
-    {
-      "source": "/eidgah-ke-jinnat",
-      "has": [
-        {
-          "type": "host",
-          "value": "www.12hz.in"
-        }
-      ],
-      "destination": "https://nikhilnagaraj.in/works/eidgah-ke-jinnat",
-      "permanent": true
-    },
-    {
-      "source": "/eidgah-ke-jinnat/",
-      "has": [
-        {
-          "type": "host",
-          "value": "www.12hz.in"
-        }
-      ],
-      "destination": "https://nikhilnagaraj.in/works/eidgah-ke-jinnat",
-      "permanent": true
-    },
-    {
-      "source": "/if-we-vanish-performance",
-      "has": [
-        {
-          "type": "host",
-          "value": "www.12hz.in"
-        }
-      ],
-      "destination": "https://nikhilnagaraj.in/works/if-we-vanish",
-      "permanent": true
-    },
-    {
-      "source": "/if-we-vanish-performance/",
-      "has": [
-        {
-          "type": "host",
-          "value": "www.12hz.in"
-        }
-      ],
-      "destination": "https://nikhilnagaraj.in/works/if-we-vanish",
-      "permanent": true
-    },
-    {
-      "source": "/if-we-vanish",
-      "has": [
-        {
-          "type": "host",
-          "value": "www.12hz.in"
-        }
-      ],
-      "destination": "https://nikhilnagaraj.in/works/if-we-vanish",
-      "permanent": true
-    },
-    {
-      "source": "/if-we-vanish/",
-      "has": [
-        {
-          "type": "host",
-          "value": "www.12hz.in"
-        }
-      ],
-      "destination": "https://nikhilnagaraj.in/works/if-we-vanish",
-      "permanent": true
-    },
-    {
-      "source": "/i-am-not-here",
-      "has": [
-        {
-          "type": "host",
-          "value": "www.12hz.in"
-        }
-      ],
-      "destination": "https://nikhilnagaraj.in/works/i-am-not-here",
-      "permanent": true
-    },
-    {
-      "source": "/i-am-not-here/",
-      "has": [
-        {
-          "type": "host",
-          "value": "www.12hz.in"
-        }
-      ],
-      "destination": "https://nikhilnagaraj.in/works/i-am-not-here",
-      "permanent": true
-    },
-    {
-      "source": "/:path*",
-      "has": [
-        {
-          "type": "host",
-          "value": "www.12hz.in"
-        }
-      ],
-      "destination": "https://nikhilnagaraj.in/",
-      "permanent": true
-    },
-    {
       "source": "/about",
       "destination": "/bio",
       "permanent": true
@@ -535,6 +161,66 @@
       "source": "/works/",
       "destination": "/",
       "permanent": false
+    },
+    {
+      "source": "/nikhil-nagaraj",
+      "destination": "/bio",
+      "permanent": true
+    },
+    {
+      "source": "/nikhil-nagaraj/",
+      "destination": "/bio",
+      "permanent": true
+    },
+    {
+      "source": "/projects",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/eidgah-ke-jinnat",
+      "destination": "/works/eidgah-ke-jinnat",
+      "permanent": true
+    },
+    {
+      "source": "/eidgah-ke-jinnat/",
+      "destination": "/works/eidgah-ke-jinnat",
+      "permanent": true
+    },
+    {
+      "source": "/if-we-vanish-performance",
+      "destination": "/works/if-we-vanish",
+      "permanent": true
+    },
+    {
+      "source": "/if-we-vanish-performance/",
+      "destination": "/works/if-we-vanish",
+      "permanent": true
+    },
+    {
+      "source": "/if-we-vanish",
+      "destination": "/works/if-we-vanish",
+      "permanent": true
+    },
+    {
+      "source": "/if-we-vanish/",
+      "destination": "/works/if-we-vanish",
+      "permanent": true
+    },
+    {
+      "source": "/i-am-not-here",
+      "destination": "/works/i-am-not-here",
+      "permanent": true
+    },
+    {
+      "source": "/i-am-not-here/",
+      "destination": "/works/i-am-not-here",
+      "permanent": true
     }
   ]
 }
