@@ -5,6 +5,28 @@
 // Extra events: "outbound" (clicks to instagram, bandcamp, press, etc.) and "contact sent".
 const id = 'be9a57a3-c3c6-4687-a3a2-17d1d9c1b4c1';
 ---
+<script is:inline>
+  // nnik.in/?me on any device: stop counting that device's visits (Vercel Analytics + Umami). nnik.in/?me=off counts it again.
+  // runs before both analytics scripts, then removes ?me from the address so it never shows up as a page
+  (() => {
+    const q = new URLSearchParams(location.search);
+    if (!q.has('me')) return;
+    const off = q.get('me') === 'off';
+    try {
+      if (off) { localStorage.removeItem('umami.disabled'); localStorage.removeItem('va-disable'); }
+      else { localStorage.setItem('umami.disabled', '1'); localStorage.setItem('va-disable', 'true'); }
+    } catch {}
+    q.delete('me');
+    history.replaceState(history.state, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash);
+    addEventListener('DOMContentLoaded', () => {
+      const n = document.createElement('div');
+      n.textContent = off ? 'visits from this device are counted again' : 'visits from this device are no longer counted';
+      n.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:300;padding:8px 14px;background:#7dff9b;color:#000;font:12px/1.4 "JetBrains Mono",monospace;letter-spacing:.06em;pointer-events:none;transition:opacity .3s';
+      document.body.appendChild(n);
+      setTimeout(() => { n.style.opacity = '0'; setTimeout(() => n.remove(), 400); }, 3000);
+    });
+  })();
+</script>
 {id && (
   <>
     <script

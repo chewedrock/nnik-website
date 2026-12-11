@@ -148,7 +148,12 @@ const socials = SOCIALS;
         colours(); size(); seed();
         addEventListener('resize', () => { size(); });
         matchMedia('(prefers-color-scheme: light)').addEventListener?.('change', colours);
-        new IntersectionObserver((e) => { visible = e[0].isIntersecting; }).observe(cv);
+        // the dots only animate while they're on screen and the tab is open (the loop used to run for the whole visit)
+        let raf = 0, onScreen = true;
+        const run = () => { visible = onScreen && !document.hidden; if (visible && !raf) { last = performance.now(); raf = requestAnimationFrame(frame); } };
+        new IntersectionObserver((e) => { onScreen = e[0].isIntersecting; run(); }).observe(cv);
+        document.addEventListener('visibilitychange', run);
+        addEventListener('pageshow', run);
 
         const say = (t) => { st.textContent = t; };
         const mix = (a, b, k) => a.map((v, i) => Math.round(v + (b[i] - v) * k));
@@ -189,9 +194,10 @@ const socials = SOCIALS;
               cx.lineWidth = 1.2; cx.beginPath(); cx.arc(ox, oy, r.r, 0, 7); cx.stroke();
             }
           }
-          requestAnimationFrame(frame);
+          // keep timing a hold even off screen; otherwise rest until the field is visible again
+          raf = visible || phase === 'holding' || phase === 'ready' ? requestAnimationFrame(frame) : 0;
         }
-        requestAnimationFrame(frame);
+        raf = requestAnimationFrame(frame);
 
         function start(e) {
           if (e) e.preventDefault();
@@ -355,6 +361,10 @@ const socials = SOCIALS;
   .hint-phone { display: none; }
   .gate-need { color: var(--muted); }
   .gate-module.is-locked .gate-need { color: var(--accent); }
+  /* touch screens: a live blur over the moving background costs frames on every scroll; the tint alone looks the same */
+  @media (hover: none) {
+    input, textarea, .gate-module { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  }
   .gate-module.is-nudged { animation: nudge 1.2s ease; }
   @keyframes nudge { 0%, 60% { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 0 28px rgba(125, 255, 155, 0.25); } 100% { box-shadow: none; } }
 
