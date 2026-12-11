@@ -2,7 +2,7 @@
 // src/pages/bio.astro: bio text, portrait, photo grid and the collapsible lists
 import Analytics from '@vercel/analytics/astro';
 import Umami from '../components/Umami.astro';
-import { PERSON, SITE } from '../data/site.js';
+import { profilePage } from '../data/site.js';
 import Seo from '../components/Seo.astro';
 import { awards } from '../data/awards.js';
 
@@ -21,12 +21,13 @@ const bio = [
 // from Nik's 2025 CV (+ LinkedIn); order doesn't matter, lists sort newest first
 const experience = [
   { role: "Spatial audio & sound design", place: "12 Hz Sound Laboratories, Bangalore", note: "multi-channel sound systems, binaural productions, sound design and operation for touring theatre and dance", year: "2013–now" },
-  { role: "Sound technician, head sound & light technician", place: "Royal Caribbean International", note: "Icon, Quantum, Explorer and Serenade of the Seas", year: "2023–2025" },
+  { role: "Sound technician, head sound & light technician", place: "Royal Caribbean International", note: "Icon, Quantum, Explorer and Serenade of the Seas", year: "2023–2026" },
   { role: "Recording engineer & producer", place: "Basement Tapes Studios, Bangalore", note: "", year: "2011–2017" },
 ];
 
 // selected works from the CV: [title, role · with, year]
 const works = [
+  ["Wizard of Oz & Effectors 3: The Origin Story", "Sound technician & A1 mixer · Royal Theater, Icon of the Seas", "2026"],
   ["Aqua Action", "Sound technician & mixer · AquaTheater, Icon of the Seas", "2025"],
   ["Sonic Odyssey & Sequins and Feathers", "Sound technician & mixer · Royal Theater, Quantum of the Seas", "2025"],
   ["Invitation to Dance, Fast Forward & Wild, Cool and Swingin\u2019", "Sound technician & mixer · Palace Theater, Explorer of the Seas", "2024"],
@@ -141,7 +142,8 @@ const sortedPress = newestFirst(press);
 
 // the big +/− sections on the about page, in this order; empty ones are left out
 const sections = [
-  { id: "experience", title: "Experience", rows: sortedExperience.map((e) => ({ t: e.role, e: e.place, y: e.year })) },
+  // experience hidden for now (Nik: it's on LinkedIn). To bring it back, uncomment:
+  // { id: "experience", title: "Experience", rows: sortedExperience.map((e) => ({ t: e.role, e: e.place, y: e.year })) },
   { id: "awards", title: "Awards & grants", rows: sortedAwards.map((a) => ({ t: a.title, e: a.event, y: a.year })) },
   { id: "exhibitions", title: "Theatre, concerts & exhibitions", rows: [...sortedWorks.map((w) => { const [role, withWho] = w.e.split(" · "); return { t: `${role}, ${w.t}`, e: withWho, y: w.year }; }), ...sortedFestivals.map((f) => ({ t: f.name, cc: f.country, y: f.year ?? "" }))] },
   { id: "film", title: "Film & television", rows: sortedFilm.map((w) => { const [role, withWho] = w.e.split(" · "); return { t: `${role}, ${w.t}`, e: withWho, y: w.year }; }) },
@@ -175,7 +177,7 @@ const FEATURED = 4;
       description="Nikhil Nagaraj is a sound designer and artist working with spatial audio, composition, field recording and live sound for theatre and dance."
       path="/bio"
       type="profile"
-      jsonld={{ '@context': 'https://schema.org', '@type': 'ProfilePage', url: `${SITE}/bio`, mainEntity: PERSON }}
+      jsonld={profilePage('/bio')}
     />
     <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
