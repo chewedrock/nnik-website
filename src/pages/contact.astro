@@ -361,10 +361,6 @@ const socials = SOCIALS;
   .hint-phone { display: none; }
   .gate-need { color: var(--muted); }
   .gate-module.is-locked .gate-need { color: var(--accent); }
-  /* touch screens: a live blur over the moving background costs frames on every scroll; the tint alone looks the same */
-  @media (hover: none) {
-    input, textarea, .gate-module { -webkit-backdrop-filter: none; backdrop-filter: none; }
-  }
   .gate-module.is-nudged { animation: nudge 1.2s ease; }
   @keyframes nudge { 0%, 60% { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 0 28px rgba(125, 255, 155, 0.25); } 100% { box-shadow: none; } }
 
@@ -384,8 +380,6 @@ const socials = SOCIALS;
   textarea {
     width: 100%;
     background: var(--glass);
-    -webkit-backdrop-filter: blur(2px);
-    backdrop-filter: blur(2px);
     border: 1px solid var(--glass-line);
     border-radius: 0;
     padding: 13px 14px;
@@ -412,8 +406,6 @@ const socials = SOCIALS;
   .gate-module {
     border: 1px solid var(--glass-line);
     background: rgba(12, 12, 12, 0.63);
-    -webkit-backdrop-filter: blur(2px);
-    backdrop-filter: blur(2px);
     padding: 1.25rem;
     transition: border-color 0.3s ease;
   }

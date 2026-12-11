@@ -289,7 +289,8 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
       body.modal-open .modal-backdrop { background: rgba(0, 0, 0, 0.35); }
       body.modal-open .backdrop.is-on .backdrop-canvas { opacity: 0.6; }
       body.modal-open > :not(.backdrop):not(.modal-backdrop):not(.lightbox):not(script) { visibility: hidden; }
-      body.modal-open .modal-content { background: rgba(12, 12, 12, 0.84); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+      /* no live blur behind the popup: it re-blurred the moving background on every frame and dropped frames while scrolling */
+      body.modal-open .modal-content { background: rgba(12, 12, 12, 0.84); }
       .modal-content {
         background: var(--bg);
         border: 1px solid var(--line);
@@ -350,8 +351,8 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
       .modal-photos.is-depth img { transform: none; translate: 0 var(--py, 0px); scale: 1.14; will-change: translate; transition: filter 0.25s ease, scale 0.45s ease; }
       .modal-photos.is-depth button:hover img, .modal-photos.is-depth button:focus-visible img { transform: none; scale: 1.17; }
       /* where the browser supports scroll-driven animation, the drift runs on the compositor with the scroll itself (no script, no lag) */
-      .modal-photos.is-sdrift button { transform: none; animation: nnDrift linear both; }
-      .modal-photos.is-sdrift img { animation: nnPan linear both; }
+      .modal-photos.is-sdrift button { transform: none; animation: nnDrift linear both; will-change: translate; }
+      .modal-photos.is-sdrift img { animation: nnPan linear both; will-change: translate; }   /* own GPU layers up front: no repaint as they start moving */
       .modal-photos.is-sdrift.is-sdrift button { animation-timeline: view(); view-timeline-name: --tile; }
       .modal-photos.is-sdrift.is-sdrift button img { animation-timeline: --tile; }   /* the frame clips (so it scrolls), so the picture follows its frame's timeline */   /* own rule: a minifier would fold it into the shorthand, where browsers drop it */
       @keyframes nnDrift { from { translate: 0 var(--d, 0px); } to { translate: 0 calc(-1 * var(--d, 0px)); } }
@@ -426,7 +427,7 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
         footer { flex-direction: column; }
         .modal-content { padding: 24px 20px; }
         /* phones: a live blur behind a scrolling full-screen panel costs frames; a slightly denser tint instead */
-        body.modal-open .modal-content { background: rgba(12, 12, 12, 0.9); -webkit-backdrop-filter: none; backdrop-filter: none; }
+        body.modal-open .modal-content { background: rgba(12, 12, 12, 0.9); }
         .modal-header { padding-right: 0; margin-top: 36px; }
         .modal-title { font-size: 28px; }
       }
@@ -829,6 +830,9 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
         function openModal(data) {
           document.body.classList.add('modal-open');
           document.dispatchEvent(new CustomEvent('project:open', { detail: data.id }));
+          // the tile behind the popup can't be seen: stop its clip and glitch so the popup's scrolling gets the whole frame
+          if (centred) { centred._stop(); centred = null; }
+          if (hovered) { hovered._stop(); hovered = null; }
           document.getElementById('modalTitle').textContent = data.title;
           document.getElementById('modalSub').textContent = `${data.year} · ${data.subtitle}`;
           // names in the text link out, each only at its first mention in the popup
@@ -1024,6 +1028,7 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
           }
           pushed = false;
           document.title = homeTitle;
+          requestAnimationFrame(() => centreUpdate(true));   // the centred work comes alive again
           if (lastFocus) lastFocus.focus({ preventScroll: true });
         }
         const homeTitle = document.title;

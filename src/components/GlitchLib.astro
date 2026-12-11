@@ -38,8 +38,10 @@
         // o: { zoom, fx, fy (focus 0..1, like object-position), panX, panY (canvas px), split, burst, roll, mono, bright, contrast, grain, dim }
         return function render(el, ew, eh, o) {
           const W = canvas.width, H = canvas.height;
-          // upload only when the picture changed: a new source, or a new video frame
-          const vt = el.tagName === 'VIDEO' ? (el.getVideoPlaybackQuality ? el.getVideoPlaybackQuality().totalVideoFrames : el.currentTime) : 0;
+          // upload only when the picture changed: a new source, or the clip moved on.
+          // (keyed on the clip's time: the old "frames shown" counter stops in Safari for a video that isn't on screen,
+          // which froze the background picture a second after it started while the clip kept playing underneath)
+          const vt = el.tagName === 'VIDEO' ? el.currentTime : 0;
           if (el !== lastEl || vt !== lastT) {
             try { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, el); } catch (e) { return false; }
             lastEl = el; lastT = vt;
