@@ -44,14 +44,25 @@
   ],
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/about",
       "has": [
         {
           "type": "host",
-          "value": "www.nnik.in"
+          "value": "nnik.in"
         }
       ],
-      "destination": "https://nnik.in/:path*",
+      "destination": "https://nikhilnagaraj.in/bio",
+      "permanent": true
+    },
+    {
+      "source": "/about/",
+      "has": [
+        {
+          "type": "host",
+          "value": "nnik.in"
+        }
+      ],
+      "destination": "https://nikhilnagaraj.in/bio",
       "permanent": true
     },
     {
@@ -59,10 +70,65 @@
       "has": [
         {
           "type": "host",
-          "value": "nikhilnagaraj.in"
+          "value": "nnik.in"
         }
       ],
-      "destination": "https://nnik.in/:path*",
+      "destination": "https://nikhilnagaraj.in/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/about",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.nnik.in"
+        }
+      ],
+      "destination": "https://nikhilnagaraj.in/bio",
+      "permanent": true
+    },
+    {
+      "source": "/about/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.nnik.in"
+        }
+      ],
+      "destination": "https://nikhilnagaraj.in/bio",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.nnik.in"
+        }
+      ],
+      "destination": "https://nikhilnagaraj.in/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/about",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.nikhilnagaraj.in"
+        }
+      ],
+      "destination": "https://nikhilnagaraj.in/bio",
+      "permanent": true
+    },
+    {
+      "source": "/about/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.nikhilnagaraj.in"
+        }
+      ],
+      "destination": "https://nikhilnagaraj.in/bio",
       "permanent": true
     },
     {
@@ -73,7 +139,7 @@
           "value": "www.nikhilnagaraj.in"
         }
       ],
-      "destination": "https://nnik.in/:path*",
+      "destination": "https://nikhilnagaraj.in/:path*",
       "permanent": true
     },
     {
@@ -84,7 +150,7 @@
           "value": "12hz.in"
         }
       ],
-      "destination": "https://nnik.in/bio",
+      "destination": "https://nikhilnagaraj.in/bio",
       "permanent": true
     },
     {
@@ -95,7 +161,7 @@
           "value": "12hz.in"
         }
       ],
-      "destination": "https://nnik.in/bio",
+      "destination": "https://nikhilnagaraj.in/bio",
       "permanent": true
     },
     {
@@ -106,7 +172,7 @@
           "value": "12hz.in"
         }
       ],
-      "destination": "https://nnik.in/bio",
+      "destination": "https://nikhilnagaraj.in/bio",
       "permanent": true
     },
     {
@@ -117,7 +183,7 @@
           "value": "12hz.in"
         }
       ],
-      "destination": "https://nnik.in/bio",
+      "destination": "https://nikhilnagaraj.in/bio",
       "permanent": true
     },
     {
@@ -128,7 +194,7 @@
           "value": "12hz.in"
         }
       ],
-      "destination": "https://nnik.in/contact",
+      "destination": "https://nikhilnagaraj.in/contact",
       "permanent": true
     },
     {
@@ -139,7 +205,7 @@
           "value": "12hz.in"
         }
       ],
-      "destination": "https://nnik.in/contact",
+      "destination": "https://nikhilnagaraj.in/contact",
       "permanent": true
     },
     {
@@ -150,7 +216,7 @@
           "value": "12hz.in"
         }
       ],
-      "destination": "https://nnik.in/",
+      "destination": "https://nikhilnagaraj.in/",
       "permanent": true
     },
     {
@@ -161,7 +227,7 @@
           "value": "12hz.in"
         }
       ],
-      "destination": "https://nnik.in/",
+      "destination": "https://nikhilnagaraj.in/",
       "permanent": true
     },
     {
@@ -172,7 +238,7 @@
           "value": "12hz.in"
         }
       ],
-      "destination": "https://nnik.in/works/eidgah-ke-jinnat",
+      "destination": "https://nikhilnagaraj.in/works/eidgah-ke-jinnat",
       "permanent": true
     },
     {
@@ -183,7 +249,7 @@
           "value": "12hz.in"
         }
       ],
-      "destination": "https://nnik.in/works/eidgah-ke-jinnat",
+      "destination": "https://nikhilnagaraj.in/works/eidgah-ke-jinnat",
       "permanent": true
     },
     {
@@ -194,7 +260,7 @@
           "value": "12hz.in"
         }
       ],
-      "destination": "https://nnik.in/works/if-we-vanish",
+      "destination": "https://nikhilnagaraj.in/works/if-we-vanish",
       "permanent": true
     },
     {
@@ -205,7 +271,7 @@
           "value": "12hz.in"
         }
       ],
-      "destination": "https://nnik.in/works/if-we-vanish",
+      "destination": "https://nikhilnagaraj.in/works/if-we-vanish",
       "permanent": true
     },
     {
@@ -216,7 +282,7 @@
           "value": "12hz.in"
         }
       ],
-      "destination": "https://nnik.in/works/if-we-vanish",
+      "destination": "https://nikhilnagaraj.in/works/if-we-vanish",
       "permanent": true
     },
     {
@@ -227,7 +293,7 @@
           "value": "12hz.in"
         }
       ],
-      "destination": "https://nnik.in/works/if-we-vanish",
+      "destination": "https://nikhilnagaraj.in/works/if-we-vanish",
       "permanent": true
     },
     {
@@ -238,7 +304,7 @@
           "value": "12hz.in"
         }
       ],
-      "destination": "https://nnik.in/works/i-am-not-here",
+      "destination": "https://nikhilnagaraj.in/works/i-am-not-here",
       "permanent": true
     },
     {
@@ -249,7 +315,7 @@
           "value": "12hz.in"
         }
       ],
-      "destination": "https://nnik.in/works/i-am-not-here",
+      "destination": "https://nikhilnagaraj.in/works/i-am-not-here",
       "permanent": true
     },
     {
@@ -260,7 +326,7 @@
           "value": "12hz.in"
         }
       ],
-      "destination": "https://nnik.in/",
+      "destination": "https://nikhilnagaraj.in/",
       "permanent": true
     },
     {
@@ -271,7 +337,7 @@
           "value": "www.12hz.in"
         }
       ],
-      "destination": "https://nnik.in/bio",
+      "destination": "https://nikhilnagaraj.in/bio",
       "permanent": true
     },
     {
@@ -282,7 +348,7 @@
           "value": "www.12hz.in"
         }
       ],
-      "destination": "https://nnik.in/bio",
+      "destination": "https://nikhilnagaraj.in/bio",
       "permanent": true
     },
     {
@@ -293,7 +359,7 @@
           "value": "www.12hz.in"
         }
       ],
-      "destination": "https://nnik.in/bio",
+      "destination": "https://nikhilnagaraj.in/bio",
       "permanent": true
     },
     {
@@ -304,7 +370,7 @@
           "value": "www.12hz.in"
         }
       ],
-      "destination": "https://nnik.in/bio",
+      "destination": "https://nikhilnagaraj.in/bio",
       "permanent": true
     },
     {
@@ -315,7 +381,7 @@
           "value": "www.12hz.in"
         }
       ],
-      "destination": "https://nnik.in/contact",
+      "destination": "https://nikhilnagaraj.in/contact",
       "permanent": true
     },
     {
@@ -326,7 +392,7 @@
           "value": "www.12hz.in"
         }
       ],
-      "destination": "https://nnik.in/contact",
+      "destination": "https://nikhilnagaraj.in/contact",
       "permanent": true
     },
     {
@@ -337,7 +403,7 @@
           "value": "www.12hz.in"
         }
       ],
-      "destination": "https://nnik.in/",
+      "destination": "https://nikhilnagaraj.in/",
       "permanent": true
     },
     {
@@ -348,7 +414,7 @@
           "value": "www.12hz.in"
         }
       ],
-      "destination": "https://nnik.in/",
+      "destination": "https://nikhilnagaraj.in/",
       "permanent": true
     },
     {
@@ -359,7 +425,7 @@
           "value": "www.12hz.in"
         }
       ],
-      "destination": "https://nnik.in/works/eidgah-ke-jinnat",
+      "destination": "https://nikhilnagaraj.in/works/eidgah-ke-jinnat",
       "permanent": true
     },
     {
@@ -370,7 +436,7 @@
           "value": "www.12hz.in"
         }
       ],
-      "destination": "https://nnik.in/works/eidgah-ke-jinnat",
+      "destination": "https://nikhilnagaraj.in/works/eidgah-ke-jinnat",
       "permanent": true
     },
     {
@@ -381,7 +447,7 @@
           "value": "www.12hz.in"
         }
       ],
-      "destination": "https://nnik.in/works/if-we-vanish",
+      "destination": "https://nikhilnagaraj.in/works/if-we-vanish",
       "permanent": true
     },
     {
@@ -392,7 +458,7 @@
           "value": "www.12hz.in"
         }
       ],
-      "destination": "https://nnik.in/works/if-we-vanish",
+      "destination": "https://nikhilnagaraj.in/works/if-we-vanish",
       "permanent": true
     },
     {
@@ -403,7 +469,7 @@
           "value": "www.12hz.in"
         }
       ],
-      "destination": "https://nnik.in/works/if-we-vanish",
+      "destination": "https://nikhilnagaraj.in/works/if-we-vanish",
       "permanent": true
     },
     {
@@ -414,7 +480,7 @@
           "value": "www.12hz.in"
         }
       ],
-      "destination": "https://nnik.in/works/if-we-vanish",
+      "destination": "https://nikhilnagaraj.in/works/if-we-vanish",
       "permanent": true
     },
     {
@@ -425,7 +491,7 @@
           "value": "www.12hz.in"
         }
       ],
-      "destination": "https://nnik.in/works/i-am-not-here",
+      "destination": "https://nikhilnagaraj.in/works/i-am-not-here",
       "permanent": true
     },
     {
@@ -436,7 +502,7 @@
           "value": "www.12hz.in"
         }
       ],
-      "destination": "https://nnik.in/works/i-am-not-here",
+      "destination": "https://nikhilnagaraj.in/works/i-am-not-here",
       "permanent": true
     },
     {
@@ -447,7 +513,7 @@
           "value": "www.12hz.in"
         }
       ],
-      "destination": "https://nnik.in/",
+      "destination": "https://nikhilnagaraj.in/",
       "permanent": true
     },
     {
