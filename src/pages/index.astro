@@ -1011,7 +1011,7 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
           closeBtn.focus();
         }
 
-        // the popup has its own address (nnik.in/works/<project>), so it can be shared; back closes it
+        // the popup has its own address (nikhilnagaraj.in/works/<project>), so it can be shared; back closes it
         let pushed = false;
         function closeModal(fromHistory) {
           if (!modal.classList.contains('active')) return;
@@ -1361,7 +1361,7 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
           if (wall.style.getPropertyValue('--th') !== was) build();
         });
 
-        // open a shared popup link: the old style nnik.in/#shizukesa still works
+        // open a shared popup link: the old style nikhilnagaraj.in/#shizukesa still works
         const hashId = decodeURIComponent(location.hash.slice(1));
         if (hashId && byId.has(hashId)) {
           history.replaceState(null, '', `/works/${hashId}`);

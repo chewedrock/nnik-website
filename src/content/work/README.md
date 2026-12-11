@@ -1,6 +1,6 @@
 # projects
 
-One file per project. The file name is the page address: `the-cities-of-io.json` → nnik.in/works/the-cities-of-io.
+One file per project. The file name is the page address: `the-cities-of-io.json` → nikhilnagaraj.in/works/the-cities-of-io.
 The homepage wall, the popups and the project pages all read these files.
 
 - `title`, `subtitle`, `year` ("2020" or "2019–2022"): newest first is automatic.

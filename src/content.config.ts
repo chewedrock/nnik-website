@@ -1,4 +1,4 @@
-// one file per project in src/content/work/<slug>.json; the file name is the page address (nnik.in/works/<slug>)
+// one file per project in src/content/work/<slug>.json; the file name is the page address (nikhilnagaraj.in/works/<slug>)
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 

@@ -1,4 +1,4 @@
-// nnik.in/sitemap.xml: every page search engines should know about, rebuilt on each deploy
+// nikhilnagaraj.in/sitemap.xml: every page search engines should know about, rebuilt on each deploy
 // (new projects in src/content/work show up here by themselves)
 import { getProjects } from '../data/projects.js';
 import { SITE } from '../data/site.js';

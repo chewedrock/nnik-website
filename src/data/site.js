@@ -1,5 +1,5 @@
 // the site's own address and who it's about, for canonical links, sitemap and structured data
-export const SITE = 'https://nnik.in';
+export const SITE = 'https://nikhilnagaraj.in';
 
 // profiles elsewhere that are Nik (shown on the contact page, and told to search engines as "sameAs")
 export const SOCIALS = [
@@ -29,6 +29,6 @@ export const WEBSITE = {
   '@id': `${SITE}/#website`,
   url: `${SITE}/`,
   name: 'nikhil nagaraj',
-  alternateName: ['Nikhil Nagaraj', 'nnik.in'],
+  alternateName: ['Nikhil Nagaraj', 'nikhilnagaraj.in', 'nnik.in'],
   publisher: { '@id': `${SITE}/#person` },
 };
