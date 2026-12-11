@@ -13,6 +13,9 @@ const data = projects.map((p) => ({ id: p.id, poster: p.poster, video: p.video |
 <script>
       // Glitch backdrop: the active project's clip (or its poster still when video can't autoplay,
       // e.g. iOS Low Power Mode / data saver), low-res mono with RGB-split / slice glitches and scanlines.
+      // Built to stay up for hours: one video element, a watchdog that restarts a stalled or failed clip,
+      // recovery after the GPU drops the canvas, resume after the tab or a back/forward visit,
+      // and a gentler frame rate once nobody has touched the page for a while (less heat, no slowdown later).
       (() => {
         const wrap = document.querySelector('.backdrop');
         const cv = wrap && wrap.querySelector('canvas');
@@ -23,12 +26,15 @@ const data = projects.map((p) => ({ id: p.id, poster: p.poster, video: p.video |
         const W = 320, H = 180;
         cv.width = W; cv.height = H;
         // the GPU renderer is set up just after the page's first paint, so it never holds up the first view
-        let render = null, out = null;
+        let render = null, out = null, glLost = false;
         const initGL = () => {
           render = window.nnGlitch && window.nnGlitch(cv);
           out = render ? null : cv.getContext('2d');
           if (out) cv.style.filter = 'grayscale(1) brightness(.72) contrast(1.15)';
         };
+        // phones drop GPU canvases when memory runs low or the tab sleeps: rebuild instead of going black
+        cv.addEventListener('webglcontextlost', (e) => { e.preventDefault(); glLost = true; }, false);
+        cv.addEventListener('webglcontextrestored', () => { glLost = false; render = window.nnGlitch && window.nnGlitch(cv); }, false);
 
         // every project with a thumbnail image joins the backdrop; clips play when there is one
         let local = [];
@@ -39,18 +45,42 @@ const data = projects.map((p) => ({ id: p.id, poster: p.poster, video: p.video |
         const video = document.createElement('video');
         video.muted = true; video.defaultMuted = true; video.loop = true; video.playsInline = true;
         video.setAttribute('muted', ''); video.setAttribute('playsinline', ''); video.setAttribute('webkit-playsinline', '');
+        video.disableRemotePlayback = true;
         video.preload = 'auto';
         video.style.cssText = 'position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;';
         wrap.appendChild(video);
 
+        // posters are kept to the handful in use, not every one the page has ever shown
         const posters = new Map();
         function poster(p) {
-          if (!posters.has(p.id)) { const im = new Image(); im.decoding = 'async'; im.src = p.poster; posters.set(p.id, im); }
-          return posters.get(p.id);
+          let im = posters.get(p.id);
+          if (!im) {
+            im = new Image(); im.decoding = 'async'; im.src = p.poster; posters.set(p.id, im);
+            if (posters.size > 6) { const k = posters.keys().next().value; if (!current || k !== current.id) posters.delete(k); }
+          }
+          return im;
         }
 
-        let current = null, burst = 0, cycleTimer = 0, last = 0, visible = true;
-        let videoOk = !saveData;
+        let current = null, burst = 0, cycleTimer = 0, last = 0, visible = !document.hidden;
+        let videoOk = !saveData, fails = 0;
+        const wantVideo = () => videoOk && visible && current && current.video && !reduce;
+
+        function play() {
+          if (!wantVideo()) return;
+          const pr = video.play();
+          if (pr) pr.then(() => { fails = 0; wrap.classList.add('is-on'); }).catch((e) => {
+            // refused autoplay (iOS Low Power Mode etc.): show stills and wait for the next tap to try again
+            if (e && e.name === 'NotAllowedError') { videoOk = false; armTap(); }
+          });
+        }
+        function setSrc(src) {
+          if (video.getAttribute('src') === src) return;
+          video.src = src;
+        }
+        function unload() {
+          if (!video.getAttribute('src')) return;
+          video.pause(); video.removeAttribute('src'); video.load();   // frees the decoder at once
+        }
 
         function load(p, glitch = true) {
           if (!p || p === current) return;
@@ -59,25 +89,57 @@ const data = projects.map((p) => ({ id: p.id, poster: p.poster, video: p.video |
           const still = poster(p);
           if (still.complete) wrap.classList.add('is-on'); else still.onload = () => wrap.classList.add('is-on');
           if (!videoOk) return;
-          if (!p.video) { video.pause(); video.removeAttribute('src'); video.load(); return; }
-          video.src = p.video;
-          const tryPlay = video.play();
-          if (tryPlay) tryPlay.then(() => wrap.classList.add('is-on')).catch((e) => { if (e && e.name === 'NotAllowedError') videoOk = false; });
+          if (!p.video) { unload(); return; }
+          setSrc(p.video);
+          play();
         }
 
-        // If autoplay was refused, one tap anywhere is a user gesture: try the video again.
-        addEventListener('touchend', () => {
-          if (videoOk || saveData || !current) return;
-          if (!current.video) return;
-          videoOk = true; video.src = current.video;
-          video.play().catch((e) => { if (e && e.name === 'NotAllowedError') videoOk = false; });
-        }, { once: true, passive: true });
+        // If autoplay was refused, a tap anywhere is a user gesture: try the video again (every time it's refused)
+        let tapArmed = false;
+        function armTap() {
+          if (tapArmed || saveData) return;
+          tapArmed = true;
+          const retry = () => {
+            tapArmed = false;
+            removeEventListener('touchend', retry, true); removeEventListener('click', retry, true);
+            if (videoOk) return;
+            videoOk = true;
+            if (current && current.video) { setSrc(current.video); play(); }
+          };
+          addEventListener('touchend', retry, { capture: true, passive: true });
+          addEventListener('click', retry, { capture: true, passive: true });
+        }
+
+        // a clip that errors or stops moving gets restarted; after a few failures in a row the still takes over
+        video.addEventListener('error', () => {
+          if (!current || !current.video || !video.getAttribute('src')) return;
+          fails++;
+          if (fails > 3) return;   // stay on the still until the next project
+          const src = current.video;
+          setTimeout(() => { if (current && current.video === src) { video.removeAttribute('src'); video.load(); setSrc(src); play(); } }, 800 * fails);
+        });
+        video.addEventListener('loadstart', () => { if (fails > 3) fails = 0; });
+        let lastTime = -1, stuck = 0;
+        setInterval(() => {
+          if (!wantVideo() || !video.getAttribute('src')) { stuck = 0; return; }
+          if (video.paused) { play(); return; }
+          if (video.currentTime === lastTime) {
+            if (++stuck >= 2) {   // about 4 s without a new frame: reload the clip from where it was
+              stuck = 0;
+              const t = video.currentTime, src = video.getAttribute('src');
+              video.removeAttribute('src'); video.load(); video.src = src;
+              video.addEventListener('loadedmetadata', () => { try { video.currentTime = t; } catch {} }, { once: true });
+              play();
+            }
+          } else stuck = 0;
+          lastTime = video.currentTime;
+        }, 2000);
 
         // while a project popup is open, the backdrop stays on that project
         let pinned = false;
         document.addEventListener('project:open', (e) => {
           pinned = true;
-          clearTimeout(cycleTimer);
+          clearTimeout(cycleTimer); clearTimeout(hoverTimer);
           const p = local.find((l) => l.id === e.detail);
           if (p) load(p);
           if (reduce) setTimeout(draw, 50);
@@ -95,24 +157,37 @@ const data = projects.map((p) => ({ id: p.id, poster: p.poster, video: p.video |
         }
 
         // follow whichever card becomes active (hover, focus, or centred on the wall)
+        // a short settle time, so sliding the wall past many works doesn't swap clips on every one (that stuttered the scroll)
         let hoverTimer = 0;
         document.addEventListener('project:hover', (e) => {
           if (pinned) return;
-          clearTimeout(hoverTimer);
+          clearTimeout(hoverTimer); clearTimeout(cycleTimer);
           const p = local.find((l) => l.id === e.detail);
-          if (p) { load(p); clearTimeout(cycleTimer); }
-          if (reduce) setTimeout(draw, 50);
+          if (!p) return;
+          hoverTimer = setTimeout(() => { if (!pinned) load(p); if (reduce) setTimeout(draw, 50); }, current ? 140 : 0);
         });
         document.addEventListener('project:unhover', () => { if (pinned) return; clearTimeout(hoverTimer); hoverTimer = setTimeout(cycle, 400); });
 
-        document.addEventListener('visibilitychange', () => {
+        // tab hidden: stop the clip and the drawing; back again (or back from another page): carry on
+        function wake() {
           visible = !document.hidden;
-          if (!videoOk) return;
-          if (visible && !reduce) video.play().catch(() => {}); else video.pause();
-        });
+          if (!visible) { video.pause(); return; }
+          stuck = 0; lastTime = -1; idleAt = performance.now();
+          play();
+          if (!raf && !reduce) raf = requestAnimationFrame(frame);
+        }
+        document.addEventListener('visibilitychange', wake);
+        addEventListener('pageshow', (e) => { if (e.persisted) wake(); });
+        addEventListener('pagehide', () => video.pause());
+
+        // nobody has touched the page for a while: same look, half the frame rate (24 → 12 fps), so a tab left open
+        // all day doesn't keep the processor hot (that heat is what made everything stutter later on)
+        let idleAt = performance.now();
+        const poke = () => { idleAt = performance.now(); };
+        ['pointermove', 'pointerdown', 'wheel', 'keydown', 'touchstart', 'scroll'].forEach((ev) => addEventListener(ev, poke, { passive: true, capture: true }));
 
         function draw(t = 0) {
-          if (!render && !out) return;
+          if ((!render && !out) || glLost) return;
           let el = null, ew = 0, eh = 0, still = false;
           if (videoOk && current && current.video && video.readyState >= 2 && video.videoWidth) { el = video; ew = video.videoWidth; eh = video.videoHeight; }
           else if (current) { const im = poster(current); if (im.complete && im.naturalWidth) { el = im; ew = im.naturalWidth; eh = im.naturalHeight; still = true; } }
@@ -135,9 +210,13 @@ const data = projects.map((p) => ({ id: p.id, poster: p.poster, video: p.video |
           if (burst > 0) burst--;
         }
 
+        let raf = 0;
         function frame(t) {
-          requestAnimationFrame(frame);
-          if (!visible || t - last < 1000 / 24) return;
+          raf = 0;
+          if (!visible) return;   // restarted by wake()
+          raf = requestAnimationFrame(frame);
+          const fps = t - idleAt > 120000 ? 12 : 24;
+          if (t - last < 1000 / fps - 2) return;
           last = t;
           draw(t);
         }
@@ -152,7 +231,7 @@ const data = projects.map((p) => ({ id: p.id, poster: p.poster, video: p.video |
         } else {
           load(local[0], false);
           cycle();
-          afterPaint(() => { initGL(); requestAnimationFrame(frame); });
+          afterPaint(() => { initGL(); raf = requestAnimationFrame(frame); });
         }
       })();
 </script>

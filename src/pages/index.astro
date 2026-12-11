@@ -569,11 +569,41 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
           const c = document.createElement('canvas');
           c.className = 'thumb-glitch'; c.width = 288; c.height = 180; c.setAttribute('aria-hidden', 'true');
           const render = window.nnGlitch && window.nnGlitch(c);
-          if (render) thumbGL = { canvas: c, render, owner: null };
+          if (render) thumbGL = { canvas: c, render, owner: null, lost: false };
+          // phones can drop GPU canvases (low memory, tab asleep): rebuild the renderer instead of leaving tiles blank
+          c.addEventListener('webglcontextlost', (e) => { e.preventDefault(); if (thumbGL) thumbGL.lost = true; });
+          c.addEventListener('webglcontextrestored', () => { const r = window.nnGlitch && window.nnGlitch(c); if (thumbGL && r) { thumbGL.render = r; thumbGL.lost = false; } });
           // the work already active (centred on the wall, or under the pointer) starts its glitch now
           const on = document.querySelector('.project-card.is-active');
           if (on && on._glitch) on._glitch();
         };
+
+        // nobody has touched the page for 2 minutes: the tile glitch runs at half rate (same look, far less heat over a long visit)
+        let idleAt = performance.now();
+        ['pointermove', 'pointerdown', 'wheel', 'keydown', 'touchstart'].forEach((ev) => addEventListener(ev, () => { idleAt = performance.now(); }, { passive: true, capture: true }));
+        const glitchFps = (t) => (t - idleAt > 120000 ? 12 : 24);
+
+        // ---------- clip budget ----------
+        // every tile (and every loop copy of it) has its own <video>; once played, each one kept its decoder and buffers
+        // for the rest of the visit. Over a long session that piled up until clips (and the backdrop) stopped playing
+        // and scrolling got heavy. Now only the few most recent clips stay loaded; older ones are released.
+        const KEEP = canHover ? 4 : 2;
+        const loadedClips = [];
+        function releaseClip(v) {
+          const i = loadedClips.indexOf(v); if (i >= 0) loadedClips.splice(i, 1);
+          if (!v.getAttribute('src')) return;
+          v.pause(); v.removeAttribute('src'); v.load();
+          const c = v.closest('.project-card'); if (c) c.classList.remove('is-playing');
+        }
+        function useClip(v) {
+          const i = loadedClips.indexOf(v); if (i >= 0) loadedClips.splice(i, 1);
+          loadedClips.push(v);
+          while (loadedClips.length > KEEP) {
+            const old = loadedClips.find((o) => o.paused && o !== v);
+            if (!old) break;
+            releaseClip(old);
+          }
+        }
 
         // ---------- per-card playback ----------
         function setup(card) {
@@ -592,7 +622,7 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
           }
           function glitchFrame(t) {
             gRaf = requestAnimationFrame(glitchFrame);
-            if (t - gLast < 1000 / 24) return;
+            if (thumbGL.lost || t - gLast < 1000 / glitchFps(t) - 2) return;
             gLast = t;
             const src = glitchSource();
             if (!src) return;
@@ -623,8 +653,21 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
           }
 
           function attach() {
-            if (video.src || !video.dataset.src) return;
+            if (video.getAttribute('src') || !video.dataset.src) return;
             video.src = video.dataset.src;
+          }
+
+          // the clip starts once the tile has stayed active for a moment: sliding the wall past many works
+          // no longer loads and starts a video for each one on the way (that was the scroll stutter)
+          let playTimer = 0;
+          function playClip() {
+            if (!card.classList.contains('is-active') || document.hidden) return;
+            attach();
+            useClip(video);
+            video.play().then(() => {
+              if (!card.classList.contains('is-active')) return video.pause();
+              card.classList.add('is-playing');
+            }).catch(() => {});
           }
 
           function start() {
@@ -632,17 +675,15 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
             card.classList.add('is-active');
             document.dispatchEvent(new CustomEvent('project:hover', { detail: card.dataset.id }));
             glitchStart();
-            if (saveData) return;
-            attach();
-            video.play().then(() => {
-              if (!card.classList.contains('is-active')) return video.pause();
-              card.classList.add('is-playing');
-            }).catch(() => {});
+            if (saveData || !video) return;
+            clearTimeout(playTimer);
+            playTimer = setTimeout(playClip, video.getAttribute('src') ? 0 : 120);
           }
 
           function stop() {
             if (!card.classList.contains('is-active')) return;
             card.classList.remove('is-active', 'is-playing');
+            clearTimeout(playTimer);
             document.dispatchEvent(new CustomEvent('project:unhover', { detail: card.dataset.id }));
             glitchStop();
             if (!video.paused) video.pause();
@@ -653,6 +694,7 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
           card._start = start;
           card._stop = stop;
           card._glitch = glitchStart;
+          card._resume = () => { if (card.classList.contains('is-active')) { glitchStart(); playClip(); } };
 
           if (canHover) {
             card.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'mouse' || wallDragging()) return; hovered = card; if (centred && centred !== card) centred._stop(); start(); });
@@ -689,17 +731,13 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
         // desktop: once the page has settled, quietly fetch the small hover clips so hovering starts instantly
         if (canHover && !saveData && !reduceMotion) {
           const warm = () => {
-            const vids = cards.filter((c) => !c.dataset.clone).map((c) => c.querySelector('video')).filter((v) => v && !v.src && v.dataset.src);
+            // fetched into the browser cache one by one (clips are cached for a week), not parked in a dozen loaded players
+            const srcs = [...new Set(pool.map((c) => c.querySelector('video')).filter((v) => v && v.dataset.src).map((v) => v.dataset.src))];
             let k = 0;
             const next = () => {
-              const v = vids[k++];
-              if (!v) return;
-              if (!v.src) { v.preload = 'auto'; v.src = v.dataset.src; }
-              let done = false;
-              const go = () => { if (!done) { done = true; next(); } };
-              v.addEventListener('canplaythrough', go, { once: true });
-              v.addEventListener('error', go, { once: true });
-              setTimeout(go, 4000);
+              const src = srcs[k++];
+              if (!src || document.hidden) return;
+              fetch(src, { priority: 'low' }).then((r) => r.blob()).catch(() => {}).then(() => setTimeout(next, 150));
             };
             next();
           };
@@ -732,9 +770,13 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
           };
         }
 
+        // tab hidden: pause the tile clip; back on the tab, or back from another page: the active tile plays again
+        const resumeActive = () => document.querySelectorAll('.project-card.is-active').forEach((c) => c._resume && c._resume());
         document.addEventListener('visibilitychange', () => {
           if (document.hidden) document.querySelectorAll('.thumb video').forEach((v) => v.pause());
+          else resumeActive();
         });
+        addEventListener('pageshow', (e) => { if (e.persisted) resumeActive(); });
 
         // ---------- project overlay ----------
         const modal = document.getElementById('projectModal');
@@ -1144,6 +1186,10 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
 
         function layout() {
           if (centred) { centred._stop(); centred = null; }
+          if (hovered) { hovered._stop(); hovered = null; }
+          // the old loop copies are thrown away: free their clips now rather than whenever the browser gets round to it
+          wall.querySelectorAll('.project-card[data-clone] video').forEach(releaseClip);
+          tiltRects.clear();
           const list = pool.filter((c) => !filter || c.dataset.f === filter);
           let sets = [list.filter((_, i) => i % 2 === 0), list.filter((_, i) => i % 2 === 1)];
           // too few works to fill the screen: show each once, standing still, no loop (Nik's rule)
