@@ -64,11 +64,10 @@ const works = [
 ];
 
 // film & tv: [title, role · with, year]
-// [title, role · with, year, optional trailer link]
 const film = [
   ["Clown With a Frown", "Broadcast mixer · Kappa TV", "2018"],
-  ["Love Intoxication (album)", "Mix engineer · Clown With A Frown", "2016", "https://open.spotify.com/album/4Em5Z8O3Pdh64ATdWNb37M"],
-  ["Playgrounds", "Field recording & sound effects · dir. Shamik Sen & Pallavi MD", "2014", "https://vimeo.com/115472259"],
+  ["Love Intoxication (album)", "Mix engineer · Clown With A Frown", "2016"],
+  ["Playgrounds", "Field recording & sound effects · dir. Shamik Sen & Pallavi MD", "2014"],
   ["Yeh Dil Ramta Jogi", "Sound design, re-recording mix, foley & music · dir. Swaroop Kanchi", "2014"],
   ["Kaalidas", "Re-recording mix, foley, sound design & ADR · dir. Swaroop Kanchi", "2012"],
   ["Himalayan documentary", "Location sound recordist · dir. Swaroop Kanchi", "2011–2012"],
@@ -110,13 +109,14 @@ const sortedAwards = newestFirst(awards);
 const sortedExperience = newestFirst(experience);
 const sortedCertifications = newestFirst(certifications);
 const sortedWorks = newestFirst(works.map(([t, e, year]) => ({ t, e, year })));
-const sortedFilm = newestFirst(film.map(([t, e, year, href]) => ({ t, e, year, href })));
+const sortedFilm = newestFirst(film.map(([t, e, year]) => ({ t, e, year })));
 const sortedFestivals = newestFirst(festivals.map(([name, country, year]) => ({ name, country, year })));
 
 // press: { title, outlet, year, href? } — the section appears once it has an entry
 const press = [
   { title: "Gimme Sunshine, Clown With A Frown (Music Mojo Season 5)", outlet: "Kappa TV", year: "2018", href: "https://www.youtube.com/watch?v=X4O3w4gCee8" },
   { title: "Love Intoxication, album by Clown With A Frown", outlet: "Spotify", year: "2016", href: "https://open.spotify.com/album/4Em5Z8O3Pdh64ATdWNb37M" },
+  { title: "Playgrounds, trailer", outlet: "Vimeo", year: "2014", href: "https://vimeo.com/115472259" },
   { title: "But is this Kafka? (Anmol Vellani on Innocence)", outlet: "Goethe-Institut", year: "2024", href: "https://www.goethe.de/ins/in/en/kul/lak/kaf/26023094.html" },
   { title: "Shakespeare\u2019s Othello through Desdemona\u2019s eyes (on Desdemona Roopakam)", outlet: "Deccan Herald", year: "2023", href: "https://www.deccanherald.com/india/karnataka/bengaluru/shakespeare-s-othello-through-desdemona-s-eyes-1240772.html" },
   { title: "Okkoota is exploding colonial structures from within (on Strange Undertones)", outlet: "Art Guide Australia", year: "2023", href: "https://artguide.com.au/okkoota-is-exploding-colonial-structures-from-within/" },
@@ -151,7 +151,7 @@ const sections = [
   // { id: "experience", title: "Experience", rows: sortedExperience.map((e) => ({ t: e.role, e: e.place, y: e.year })) },
   { id: "exhibitions", title: "Theatre, concerts & exhibitions", rows: [...sortedWorks.map((w) => { const [role, withWho] = w.e.split(" · "); return { t: `${role}, ${w.t}`, e: withWho, y: w.year }; }), ...sortedFestivals.map((f) => ({ t: f.name, cc: f.country, y: f.year ?? "" }))] },
   { id: "awards", title: "Awards & grants", rows: sortedAwards.map((a) => ({ t: a.title, e: a.event, y: a.year })) },
-  { id: "film", title: "Film & television", rows: sortedFilm.map((w) => { const [role, withWho] = w.e.split(" · "); return { t: `${role}, ${w.t}`, e: withWho, y: w.year, href: w.href }; }) },
+  { id: "film", title: "Film & television", rows: sortedFilm.map((w) => { const [role, withWho] = w.e.split(" · "); return { t: `${role}, ${w.t}`, e: withWho, y: w.year }; }) },
   { id: "workshops", title: "Workshops & seminars", rows: workshops.map((c) => ({ t: c.title, e: c.from, y: c.year ?? "" })) },
   { id: "certifications", title: "Certifications", rows: sortedCertifications.map((c) => ({ t: c.title, e: c.from, y: c.year ?? "" })) },
   { id: "press", title: "Press", rows: sortedPress.map((p) => ({ t: p.title, e: p.outlet, y: p.year, href: p.href })) },
