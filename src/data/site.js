@@ -21,6 +21,8 @@ export const PERSON = {
   url: `${SITE}/`,
   image: `${SITE}/media/about/nikhil-nagaraj.webp`,
   jobTitle: 'Sound designer',
+  // hidden data only (Nik keeps the location off the visible site); tells Nik apart from namesakes
+  homeLocation: { '@type': 'Place', name: 'Bangalore', address: { '@type': 'PostalAddress', addressLocality: 'Bangalore', addressRegion: 'Karnataka', addressCountry: 'IN' } },
   description: 'Sound designer and artist working in spatial audio and immersive experiences.',
   knowsAbout: ['spatial audio', 'sound design', '3D audio', 'immersive audio', 'composition', 'field recording', 'live sound'],
   sameAs: SOCIALS.map((s) => s.href),
