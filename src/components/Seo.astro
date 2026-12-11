@@ -1,5 +1,5 @@
 ---
-import { SITE } from '../data/site.js';
+import { SITE, SOCIALS } from '../data/site.js';
 // shared <head> tags for search engines and link previews: title, description, canonical url,
 // favicons (Google needs a square PNG/ICO of 48px or more, linked from the homepage),
 // Open Graph / Twitter cards and structured data (JSON-LD).
@@ -22,6 +22,8 @@ const ld = jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [];
 <title>{title}</title>
 <meta name="description" content={description} />
 <link rel="canonical" href={url} />
+<meta name="author" content="Nikhil Nagaraj" />
+{SOCIALS.map((s) => <link rel="me" href={s.href} />)}
 
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
 <link rel="icon" type="image/svg+xml" href="/icons/nn.svg?v=9" />
@@ -31,7 +33,7 @@ const ld = jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [];
 <link rel="manifest" href="/site.webmanifest?v=9" />
 <meta name="theme-color" content="#0c0c0c" />
 
-<meta property="og:site_name" content="nikhil nagaraj" />
+<meta property="og:site_name" content="Nikhil Nagaraj" />
 <meta property="og:type" content={type} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
