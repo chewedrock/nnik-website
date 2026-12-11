@@ -3,7 +3,7 @@
 // projects live in src/content/work/<slug>.json (one file each); each also has its own page at /works/<slug>
 import Analytics from '@vercel/analytics/astro';
 import Umami from '../components/Umami.astro';
-import { WEBSITE, PERSON } from '../data/site.js';
+import { WEBSITE, profilePage } from '../data/site.js';
 import Seo from '../components/Seo.astro';
 import GlitchLib from '../components/GlitchLib.astro';
 import Backdrop from '../components/Backdrop.astro';
@@ -39,7 +39,7 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
       title="nikhil nagaraj · sound design, spatial audio"
       description="Nikhil Nagaraj: spatial audio, sound design and immersive experiences for installations, theatre, dance, concerts and albums. Selected works and contact."
       path="/"
-      jsonld={[WEBSITE, PERSON]}
+      jsonld={[WEBSITE, profilePage('/')]}
     />
     <!-- self-hosted variable fonts (latin), no render-blocking trip to google -->
     <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />

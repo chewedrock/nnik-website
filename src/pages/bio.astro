@@ -2,7 +2,7 @@
 // src/pages/bio.astro: bio text, portrait, photo grid and the collapsible lists
 import Analytics from '@vercel/analytics/astro';
 import Umami from '../components/Umami.astro';
-import { PERSON, SITE } from '../data/site.js';
+import { profilePage } from '../data/site.js';
 import Seo from '../components/Seo.astro';
 import { awards } from '../data/awards.js';
 
@@ -175,7 +175,7 @@ const FEATURED = 4;
       description="Nikhil Nagaraj is a sound designer and artist working with spatial audio, composition, field recording and live sound for theatre and dance."
       path="/bio"
       type="profile"
-      jsonld={{ '@context': 'https://schema.org', '@type': 'ProfilePage', url: `${SITE}/bio`, mainEntity: PERSON }}
+      jsonld={profilePage('/bio')}
     />
     <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
