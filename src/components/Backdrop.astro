@@ -47,7 +47,8 @@ const data = projects.map((p) => ({ id: p.id, poster: p.poster, video: p.video |
         video.setAttribute('muted', ''); video.setAttribute('playsinline', ''); video.setAttribute('webkit-playsinline', '');
         video.disableRemotePlayback = true;
         video.preload = 'auto';
-        video.style.cssText = 'position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;';
+        // small but really on screen (1% opacity, bottom corner): browsers pause or stop updating a muted clip they think is invisible
+        video.style.cssText = 'position:absolute;right:0;bottom:0;width:64px;height:36px;object-fit:cover;opacity:.01;pointer-events:none;';
         wrap.appendChild(video);
 
         // posters are kept to the handful in use, not every one the page has ever shown
@@ -66,7 +67,7 @@ const data = projects.map((p) => ({ id: p.id, poster: p.poster, video: p.video |
         const wantVideo = () => videoOk && visible && current && current.video && !reduce;
 
         function play() {
-          if (!wantVideo()) return;
+          if (!wantVideo() || !video.getAttribute('src')) return;
           const pr = video.play();
           if (pr) pr.then(() => { fails = 0; wrap.classList.add('is-on'); }).catch((e) => {
             // refused autoplay (iOS Low Power Mode etc.): show stills and wait for the next tap to try again
@@ -77,10 +78,15 @@ const data = projects.map((p) => ({ id: p.id, poster: p.poster, video: p.video |
           if (video.getAttribute('src') === src) return;
           video.src = src;
         }
+        const pause = () => video.pause();
         function unload() {
           if (!video.getAttribute('src')) return;
-          video.pause(); video.removeAttribute('src'); video.load();   // frees the decoder at once
+          pause(); video.removeAttribute('src'); video.load();   // frees the decoder at once
         }
+        // the browser paused it on its own (power saving, another clip starting, a hiccup): start it again straight away
+        video.addEventListener('pause', () => { setTimeout(() => { if (video.paused && video.getAttribute('src')) play(); }, 60); });
+        // ran out of data for a moment: nudge it as soon as there's enough again
+        video.addEventListener('canplay', () => { if (video.paused && video.getAttribute('src')) play(); });
 
         function load(p, glitch = true) {
           if (!p || p === current) return;
@@ -124,7 +130,7 @@ const data = projects.map((p) => ({ id: p.id, poster: p.poster, video: p.video |
           if (!wantVideo() || !video.getAttribute('src')) { stuck = 0; return; }
           if (video.paused) { play(); return; }
           if (video.currentTime === lastTime) {
-            if (++stuck >= 2) {   // about 4 s without a new frame: reload the clip from where it was
+            if (++stuck >= 2) {   // about 2 s without moving on: reload the clip from where it was
               stuck = 0;
               const t = video.currentTime, src = video.getAttribute('src');
               video.removeAttribute('src'); video.load(); video.src = src;
@@ -133,7 +139,7 @@ const data = projects.map((p) => ({ id: p.id, poster: p.poster, video: p.video |
             }
           } else stuck = 0;
           lastTime = video.currentTime;
-        }, 2000);
+        }, 1000);
 
         // while a project popup is open, the backdrop stays on that project
         let pinned = false;
@@ -171,20 +177,23 @@ const data = projects.map((p) => ({ id: p.id, poster: p.poster, video: p.video |
         // tab hidden: stop the clip and the drawing; back again (or back from another page): carry on
         function wake() {
           visible = !document.hidden;
-          if (!visible) { video.pause(); return; }
+          if (!visible) { pause(); return; }
           stuck = 0; lastTime = -1; idleAt = performance.now();
           play();
           if (!raf && !reduce) raf = requestAnimationFrame(frame);
         }
         document.addEventListener('visibilitychange', wake);
         addEventListener('pageshow', (e) => { if (e.persisted) wake(); });
-        addEventListener('pagehide', () => video.pause());
+        addEventListener('pagehide', pause);
 
         // nobody has touched the page for a while: same look, half the frame rate (24 → 12 fps), so a tab left open
         // all day doesn't keep the processor hot (that heat is what made everything stutter later on)
-        let idleAt = performance.now();
+        // while the page is being scrolled the background also redraws at 12 fps, so the scroll gets the frame budget first
+        let idleAt = performance.now(), scrollAt = -1e9;
         const poke = () => { idleAt = performance.now(); };
-        ['pointermove', 'pointerdown', 'wheel', 'keydown', 'touchstart', 'scroll'].forEach((ev) => addEventListener(ev, poke, { passive: true, capture: true }));
+        const scrolled = () => { idleAt = scrollAt = performance.now(); };
+        ['pointermove', 'pointerdown', 'keydown', 'touchstart'].forEach((ev) => addEventListener(ev, poke, { passive: true, capture: true }));
+        ['scroll', 'wheel', 'touchmove'].forEach((ev) => addEventListener(ev, scrolled, { passive: true, capture: true }));
 
         function draw(t = 0) {
           if ((!render && !out) || glLost) return;
@@ -215,7 +224,7 @@ const data = projects.map((p) => ({ id: p.id, poster: p.poster, video: p.video |
           raf = 0;
           if (!visible) return;   // restarted by wake()
           raf = requestAnimationFrame(frame);
-          const fps = t - idleAt > 120000 ? 12 : 24;
+          const fps = t - idleAt > 120000 || t - scrollAt < 250 ? 12 : 24;
           if (t - last < 1000 / fps - 2) return;
           last = t;
           draw(t);

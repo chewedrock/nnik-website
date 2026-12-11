@@ -289,7 +289,8 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
       body.modal-open .modal-backdrop { background: rgba(0, 0, 0, 0.35); }
       body.modal-open .backdrop.is-on .backdrop-canvas { opacity: 0.6; }
       body.modal-open > :not(.backdrop):not(.modal-backdrop):not(.lightbox):not(script) { visibility: hidden; }
-      body.modal-open .modal-content { background: rgba(12, 12, 12, 0.84); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+      /* no live blur behind the popup: it re-blurred the moving background on every frame and dropped frames while scrolling */
+      body.modal-open .modal-content { background: rgba(12, 12, 12, 0.84); }
       .modal-content {
         background: var(--bg);
         border: 1px solid var(--line);
@@ -426,7 +427,7 @@ const rows = [sortedProjects.filter((_, i) => i % 2 === 0), sortedProjects.filte
         footer { flex-direction: column; }
         .modal-content { padding: 24px 20px; }
         /* phones: a live blur behind a scrolling full-screen panel costs frames; a slightly denser tint instead */
-        body.modal-open .modal-content { background: rgba(12, 12, 12, 0.9); -webkit-backdrop-filter: none; backdrop-filter: none; }
+        body.modal-open .modal-content { background: rgba(12, 12, 12, 0.9); }
         .modal-header { padding-right: 0; margin-top: 36px; }
         .modal-title { font-size: 28px; }
       }
