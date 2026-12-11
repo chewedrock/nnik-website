@@ -32,6 +32,7 @@ const works = [
   ["Sonic Odyssey & Sequins and Feathers", "Sound technician & mixer · Royal Theater, Quantum of the Seas", "2025"],
   ["Invitation to Dance, Fast Forward & Wild, Cool and Swingin\u2019", "Sound technician & mixer · Palace Theater, Explorer of the Seas", "2024"],
   ["Ultimate World Cruise shows", "Head sound & light technician · Tropical Theater, Serenade of the Seas", "2023–2024"],
+  ["Pyaare 2020-ji", "Sound designer · Deepika Arwind", "2020"],
   ["Dirty Biryani", "Composer · with Deepthi Bhaskar", "2025"],
   ["Kavan", "A1 mixer · Serendipity Arts Festival", "2025"],
   ["Desdemona Roopakam", "Sound designer · Ranga Shankara, Bangalore", "2021"],
@@ -45,7 +46,7 @@ const works = [
   ["No Rest in the Kingdom", "Sound designer · Sandbox Collective", "2017–2019"],
   ["I Am Not Here", "Sound designer · dir. Deepika Arwind, Goethe-Institut national tour", "2018–2019"],
   ["Shizukesa", "Spatial music & field recordings · Oddbird Theatre, Delhi & Ranga Shankara, Bangalore", "2020"],
-  ["Songs of Sleep", "3D binaural audio · live stream, Bangalore", "2020"],
+  ["Songs of Sleep", "Broadcast spatial audio mix · live stream, Bangalore", "2020"],
   ["C sharp C blunt", "Sound designer · Flinn Works, Berlin, multiple national & international tours", "2013–2018"],
   ["Once Upon a Time", "Sound designer · with Pia Bunglowala", "2019"],
   ["Whirlpool", "Sound designer · dir. John Britton", "2019"],
@@ -65,8 +66,10 @@ const works = [
 
 // film & tv: [title, role · with, year]
 const film = [
+  ["Clown With A Frown", "Broadcast mixer · Kappa TV", "2018"],
+  ["Love Intoxication (album)", "Mix engineer · Clown With A Frown", "2016"],
   ["Playgrounds", "Field recording & sound effects · dir. Shamik Sen & Pallavi MD", "2014"],
-  ["Yeh Dil Ramta Jogi (pilot)", "Sound design, re-recording mix, foley & music · dir. Swaroop Kanchi", "2013"],
+  ["Yeh Dil Ramta Jogi", "Sound design, re-recording mix, foley & music · dir. Swaroop Kanchi", "2014"],
   ["Kaalidas", "Re-recording mix, foley, sound design & ADR · dir. Swaroop Kanchi", "2012"],
   ["Himalayan documentary", "Location sound recordist · dir. Swaroop Kanchi", "2011–2012"],
   ["Prapaatha", "Location recording & sound effects · dir. Suchendra Prasad", "2009–2010"],
@@ -112,6 +115,10 @@ const sortedFestivals = newestFirst(festivals.map(([name, country, year]) => ({ 
 
 // press: { title, outlet, year, href? } — the section appears once it has an entry
 const press = [
+  { title: "Pyaare 2020-ji, project page", outlet: "Deepika Arwind", year: "2020", href: "https://deepikaarwind.com/theatre/pyaare-2020-ji/" },
+  { title: "Gimme Sunshine, Clown With A Frown (Music Mojo Season 5)", outlet: "Kappa TV", year: "2018", href: "https://www.youtube.com/watch?v=X4O3w4gCee8" },
+  { title: "Love Intoxication, album by Clown With A Frown", outlet: "Spotify", year: "2016", href: "https://open.spotify.com/album/4Em5Z8O3Pdh64ATdWNb37M" },
+  { title: "Playgrounds, trailer", outlet: "Vimeo", year: "2014", href: "https://vimeo.com/115472259" },
   { title: "But is this Kafka? (Anmol Vellani on Innocence)", outlet: "Goethe-Institut", year: "2024", href: "https://www.goethe.de/ins/in/en/kul/lak/kaf/26023094.html" },
   { title: "Shakespeare\u2019s Othello through Desdemona\u2019s eyes (on Desdemona Roopakam)", outlet: "Deccan Herald", year: "2023", href: "https://www.deccanherald.com/india/karnataka/bengaluru/shakespeare-s-othello-through-desdemona-s-eyes-1240772.html" },
   { title: "Okkoota is exploding colonial structures from within (on Strange Undertones)", outlet: "Art Guide Australia", year: "2023", href: "https://artguide.com.au/okkoota-is-exploding-colonial-structures-from-within/" },
